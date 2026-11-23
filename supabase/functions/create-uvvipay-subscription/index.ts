@@ -96,6 +96,16 @@ Deno.serve(async (req) => {
     : env('UVVIPAY_PLAN_ID_ANUAL');
   if (!planId) { logError('config', { missing: plan === 'mensal' ? 'UVVIPAY_PLAN_ID_MENSAL' : 'UVVIPAY_PLAN_ID_ANUAL' }); return json({ error: 'Serviço indisponível' }, 500, cors); }
 
+  // 3b. Trava: não cria uma segunda assinatura enquanto a atual está ativa ou em atraso.
+  // A UvviPay só bloqueia o mesmo plano (UVV154158). Em plano diferente ela aceita, e o upsert por usuário
+  // trocaria a linha do banco, deixando a assinatura antiga cobrando sem nenhum registro do lado do app.
+  const { data: current, error: currentErr } = await admin.from('subscriptions')
+    .select('status').eq('user_id', userId).maybeSingle();
+  if (currentErr) { logError('current_lookup', { code: currentErr.code }); return json({ error: 'Tente novamente em instantes' }, 503, cors); }
+  if (current && ['active', 'trialing', 'past_due'].includes(current.status)) {
+    return json({ error: 'Você já possui uma assinatura ativa. Cancele a atual antes de assinar de novo.' }, 409, cors);
+  }
+
   // 4. Idempotência: mesma requisição devolve o mesmo resultado
   const payloadForHash = JSON.stringify({ plan, method, name, email, phone, docType, docNumber, addr: needsAddress ? addr : null });
   const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payloadForHash));

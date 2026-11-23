@@ -188,12 +188,18 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
   }, [user, periodEndKey]);
 
+  // Acesso vale enquanto o período pago não acabou. Assinatura cancelada pelo cliente
+  // mantém o acesso até periodo_atual_fim. Estorno/chargeback grava periodo_atual_fim = agora,
+  // então o acesso cai na hora.
+  const periodEndMsForAccess = subscription?.currentPeriodEnd
+    ? new Date(subscription.currentPeriodEnd).getTime()
+    : NaN;
+  const periodStillOpen = Number.isFinite(periodEndMsForAccess) && periodEndMsForAccess > Date.now();
   const hasAccess = Boolean(
     isAdmin ||
       (subscription &&
-        ['active', 'trialing'].includes(subscription.status) &&
-        Boolean(subscription.currentPeriodEnd) &&
-        new Date(subscription.currentPeriodEnd).getTime() > Date.now())
+        ['active', 'trialing', 'canceled'].includes(subscription.status) &&
+        periodStillOpen)
   );
 
   const isPastDue = Boolean(subscription && subscription.status === 'past_due');

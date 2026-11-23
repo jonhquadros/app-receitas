@@ -24,3 +24,25 @@ export async function uvvipayGet(
     return { ok: false, status: 0, body: {} };
   }
 }
+
+// POST autenticado na UvviPay. Usado para cancelar a assinatura (mesmo endpoint de cancel-uvvipay-subscription).
+export async function uvvipayPost(
+  path: string,
+  timeoutMs = WEBHOOK_UPSTREAM_TIMEOUT_MS,
+): Promise<{ ok: boolean; status: number }> {
+  try {
+    const res = await fetch(`${UVVIPAY_BASE}${path}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'client-id': Deno.env.get('UVVIPAY_CLIENT_ID') ?? '',
+        'client-secret': Deno.env.get('UVVIPAY_CLIENT_SECRET') ?? '',
+      },
+      body: JSON.stringify({}),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    return { ok: res.ok, status: res.status };
+  } catch {
+    return { ok: false, status: 0 };
+  }
+}
