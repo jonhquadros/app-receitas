@@ -154,7 +154,6 @@ Deno.serve(async (req) => {
 
   const payload = {
     subscription_plan_id: planId,
-    grace_period_days: 3,
     transaction_idempotency_id: `sub-${userId}-${body.client_request_id}`,
     ...customerPart,
     payment_methods: { type: 'pix', pix_type: pixType, main_payment_method: true },
