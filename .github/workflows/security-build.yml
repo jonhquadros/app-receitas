@@ -17,3 +17,17 @@ jobs:
       - run: npm install
       - run: npm run lint
       - run: npm run build
+
+  # Checagem de tipo das funções da UvviPay. Não bloqueante por enquanto:
+  # serve para ver o resultado no PR antes de tornar obrigatória.
+  edge-functions-uvvipay:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: v2.x
+      - run: deno check --node-modules-dir=auto supabase/functions/create-uvvipay-subscription/index.ts
+      - run: deno check --node-modules-dir=auto supabase/functions/uvvipay-webhook/index.ts
+      - run: deno check --node-modules-dir=auto supabase/functions/cancel-uvvipay-subscription/index.ts
