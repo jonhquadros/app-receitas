@@ -1,0 +1,42 @@
+# Pendências para produção
+
+Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não só depois de publicar.
+
+## Bloqueantes de teste
+- [ ] **Pix da fatura de ponta a ponta.** Criar assinatura nova, pagar o código exato do modal, confirmar `subscription.activated`, linha `active` em `subscriptions` e linha em `renewal_charges`. *Pendente — cliente vai realizar.*
+- [ ] **Criação sem `grace_period_days`.** Criar assinatura nova e confirmar status 201. Se a UvviPay recusar, colocar `grace_period_days: 0`. *Pendente — cliente vai realizar.*
+- [ ] **Cancelamento pelo app na tela.** Confirmar pop-up, data exibida e acesso até o fim do período. *Pendente — cliente vai realizar.*
+- [ ] **Estorno e chargeback reais.** Confirmar `revocation_applied`, corte de acesso e cancelamento na UvviPay. *Pendente — cliente vai realizar.*
+- [ ] **Planos na UvviPay conferidos.** Mensal R$ 9,90 e anual R$ 89,00. O mensal pode ainda estar em R$ 0,20 de teste. *Pendente — cliente.*
+
+## Código e PR
+- [ ] Destravar o job `edge-functions-uvvipay` (tornar obrigatório) depois de confirmar verde no PR.
+- [ ] Adicionar `npm test` ao CI.
+- [ ] Trocar o texto de preços escrito à mão em `PaywallView.tsx` por `PLANS` de `types/subscription.ts`.
+- [ ] Alinhar `supabase/config.toml` com as funções reais (ver [limpeza-e-legado.md](limpeza-e-legado.md)).
+- [ ] Revisar os 25 `console.*` do front antes de produção.
+
+## Produto (decisões em aberto)
+- [ ] **Prévia de receitas para quem não assina**: mostrar ou não, e quantas. A prévia já existe no banco (`is_preview`), mas a tela não a carrega.
+- [ ] **Texto do pop-up de cancelamento.** Confirmar que o texto com a data do fim do acesso está correto.
+
+## Legal e fiscal (revisão externa)
+- [ ] Termos de uso publicados.
+- [ ] Política de privacidade publicada (coleta de CPF, endereço, telefone e e-mail: LGPD).
+- [ ] Direito de arrependimento de 7 dias (CDC, art. 49) explicado e operável.
+- [ ] Nota fiscal do serviço digital definida com contador.
+
+## Infraestrutura e operação
+- [ ] Confirmar variáveis de produção e `APP_ALLOWED_ORIGINS` com o domínio final.
+- [ ] Ligar proteção contra senha vazada (painel do Supabase, Auth).
+- [ ] Confirmar plano e política de backup do Supabase.
+- [ ] Definir alertas: erro 5xx no webhook e eventos sem processamento há mais de 5 minutos.
+- [ ] Apagar no painel as funções legadas do Stripe (`stripe-webhook`, `create-checkout-session`, `verify-checkout-session`, `create-customer-portal`).
+- [ ] Confirmar a origem da função `rls_auto_enable` (não documentada no repositório).
+- [ ] Definir branch de produção e aprovar o PR #3.
+- [ ] Ambiente de produção separado? Hoje desenvolvimento e produção apontam para o mesmo projeto Supabase.
+
+## Decisões em aberto (resumo)
+1. Prévia de receitas para visitantes.
+2. Ambiente de produção separado do de desenvolvimento.
+3. Histórico de assinaturas (hoje uma linha por usuário).
