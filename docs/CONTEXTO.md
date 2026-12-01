@@ -5,7 +5,7 @@ Atualizado em 27/11/2026, commit `e5309a5` (branch `pagamento-uvvipay`).
 
 ## O que é
 App de receitas naturais, com paywall. Quem não assina não vê receitas (a prévia de 3 receitas ainda não foi implementada). Quem assina vê tudo. A prévia existe no banco, mas não aparece na tela.
-Público de 40 a 60 anos: interface simples, texto grande, alto contraste.
+Público de 35 a 65 anos: interface simples, texto grande, alto contraste, alvos de toque amplos.
 
 ## Onde está o código
 - Repositório: `jonhquadros/app-receitas` (GitHub).

@@ -1,6 +1,6 @@
 # Seu Neco — Receitas Naturais
 
-Aplicativo (PWA) de receitas naturais (chás, sucos, infusões) para o público de 40 a 60 anos.
+Aplicativo (PWA) de receitas naturais (chás, sucos, infusões) para o público de 35 a 65 anos.
 Conteúdo vindo de um ebook com ~350 receitas, com módulos de ingredientes, medidas, técnicas, lista de compras e calendário de 30 dias.
 
 Assinatura paga via **UvviPay** (Pix Automático e Pix a cada renovação). Backend no **Supabase**. Front na **Vercel**.

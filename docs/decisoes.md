@@ -26,5 +26,14 @@ Formato: data, decisão, motivo e quem decidiu. Decisões técnicas e de produto
 | nov/2026 | Branch `pagamento-uvvipay` será a branch de produção. | Decisão do cliente. O PR #3 (base `main`) só será mesclado com aprovação explícita. | Cliente |
 | nov/2026 | Não ligar a prévia de receitas por enquanto (pendente). | A prévia existe no banco mas a tela não a usa. Decisão sobre o produto pendente. | — |
 
+| 2026-12-01 | Público-alvo: 35 a 65 anos (substitui 40 a 60). | Decisão do cliente. Afeta tamanho de texto, alvos de toque e contraste. | Cliente |
+| 2026-12-01 | Cor de destaque única: `#0b8f68` (esmeralda). Usada só no botão principal de cada tela. | Cor da marca e do ícone do app. Regra 1 do design. | Cliente |
+| 2026-12-01 | Preto da marca: preto puxado para verde escuro (não azul marinho). Substitui o `#1E2220` onde for pura neutralidade. | Não quebrar a identidade verde. Regra 3 do design. | Cliente |
+| 2026-12-01 | Telas de pagamento com tema próprio, em tons de verde claro calmo combinando com branco quente. | Distinguir o momento de pagamento. Regra 2 do design. | Cliente |
+| 2026-12-01 | Login: manter e-mail e senha e acrescentar Google. Apple fica para depois (quando o app for nativo). | Login social sem exigir conta Apple agora. | Cliente |
+| 2026-12-01 | Fundo creme (`#FAF8F5`) mantido como identidade. Removido da lista de sinais de IA. | É a cor de fundo do app, não um sinal de design genérico. | Cliente |
+| 2026-12-01 | Mascote Seu Neco: ilustração criada pelo cliente, com regras de formato e cores (ver `docs/especificacao-imagens.md`). | Personagem central da voz do app. | Cliente |
+| 2026-12-01 | Planejamento de design em fases, com aprovação antes de cada alteração (ver `docs/planejamento-design.md`). | Evitar mudanças em lote sem diagnóstico. | Cliente |
+
 ## Decisões pendentes
 Ver [pendencias.md](pendencias.md), seção "Decisões em aberto".
