@@ -39,9 +39,9 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 ## Design (ver planejamento-design.md)
 - [x] Diagnóstico da Fase 1 concluído (somente leitura).
 - [x] Decisões de design respondidas em 2026-12-01 (público, destaque, preto, tema de pagamento, login, fundo creme).
-- [ ] Especificação e entrega do mascote Seu Neco (ver especificacao-imagens.md).
-- [ ] Ilustração de login (paisagem) entregue.
-- [ ] Mockup da tela de login (390×844) aprovado.
+- [x] Mascote Seu Neco recebido e verificado (1024 × 1024, transparente, 3 cores).
+- [ ] Ilustração de login: decidir entre a cena atual (com corte) ou nova imagem com sol nascendo atrás de colinas.
+- [x] Mockup da tela de login (390×844) gerado: aguardando aprovação e decisões abertas.
 - [ ] Fase 2: implementação do login com Google (depois do mockup).
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.

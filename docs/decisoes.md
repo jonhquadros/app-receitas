@@ -35,5 +35,7 @@ Formato: data, decisão, motivo e quem decidiu. Decisões técnicas e de produto
 | 2026-12-01 | Mascote Seu Neco: ilustração criada pelo cliente, com regras de formato e cores (ver `docs/especificacao-imagens.md`). | Personagem central da voz do app. | Cliente |
 | 2026-12-01 | Planejamento de design em fases, com aprovação antes de cada alteração (ver `docs/planejamento-design.md`). | Evitar mudanças em lote sem diagnóstico. | Cliente |
 
+| 2026-12-01 | Mockup de login gerado antes de qualquer alteração no código (Fase 2). | Seguir o planejamento: aprovar o visual antes de implementar. | Técnica |
+
 ## Decisões pendentes
 Ver [pendencias.md](pendencias.md), seção "Decisões em aberto".

@@ -2,6 +2,13 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Entregas de imagens e mockup de login
+- **Recebido:** mascote Seu Neco (1024 × 1024, transparente, 3 cores) e ilustração de login (896 × 1200, JPG).
+- **Verificado:** mascote atende à especificação. Ilustração não atende proporção, resolução e conteúdo (ver `especificacao-imagens.md`, seção 6).
+- **Criado (rascunho, fora do repositório):** mockup da tela de login em 390 × 844, 1× e 3×.
+- **Decisões abertas:** ilustração de login, botão principal do login e mascote no login.
+- **Não alterado:** nenhum código do app.
+
 ## 2026-12-01 — Planejamento de design
 - **Planejado:** Fases 1 a 4 de design (`planejamento-design.md`).
 - **Decidido:** 7 decisões de design (ver `decisoes.md`): público 35 a 65 anos, destaque único `#0b8f68`, preto esverdeado, tema de pagamento verde claro, login com Google além de e-mail, Apple depois, fundo creme mantido.

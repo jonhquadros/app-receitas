@@ -48,3 +48,29 @@ Valores finais de preto e verde claro serão definidos no mockup da Fase 2, e n�
 - Nome dos arquivos: `seu-neco-mascote.svg`, `login-paisagem.svg` (ou PNG em 3×).
 - Colocar em `public/brand/` depois de aprovado. Nada entra no repositório antes da aprovação.
 - Informar as cores usadas no desenho do mascote, para conferir a regra de três cores.
+
+## 6. Entregas recebidas (2026-12-01)
+
+### Mascote Seu Neco — `Code_Generated_Image.png`
+- Dimensões: 1024 × 1024 px, RGBA, **fundo transparente**. Atende.
+- Cores principais: `#2C1E16` (contorno, olhos, camisa), `#E8B86B` (chapéu e pele), `#FAF6EE` (barba e bigode). São as três cores da paleta enviada. Atende à regra de 3 cores.
+- Tons intermediários encontrados nas bordas são anti-aliasing, não cores do desenho.
+- Pendência: o desenho não foi revisado como vetor (é imagem raster). Para o ícone de 512 px e para telas de até 200 px, serve. Se for usado em tamanhos grandes, pedir a versão SVG.
+
+### Ilustração de login — `Gemini_Generated_Image_54zs1h54zs1h54zs.jpg`
+- Dimensões: 896 × 1200 px, JPG, fundo opaco, proporção 0,75.
+- **Não atende** a especificação em três pontos:
+  1. A proporção pedida é 390:422 (0,92). É preciso cortar, e o corte perde parte da cena.
+  2. A resolução (896 px de largura) é menor que os 1170 px pedidos para 3×. Vai ser ampliada nas telas de alta densidade.
+  3. O conteúdo é uma varanda com fogão, galinhas e mesa, não o sol nascendo atrás de colinas. O sol aparece só de forma parcial, à esquerda.
+- Decisão necessária: usar esta cena (com corte), ou gerar outra imagem com o sol nascendo atrás de colinas na proporção 390:422.
+
+### Mockup da tela de login (Fase 2, rascunho)
+- Arquivos: `mockup-login-390x844.png` (1×) e `mockup-login-390x844@3x.png` (1170 × 2532).
+- Metade superior: ilustração cortada em 390 × 422. Metade inferior: botão "Continuar com Google", selo "Último usado", link "Continuar com e-mail" e rodapé com privacidade e termos em 14 px.
+- Não é código. Não foi aplicado no app.
+
+## 7. Decisões abertas a partir das entregas
+1. **Ilustração de login:** usar a cena atual (com corte) ou gerar uma nova com o sol nascendo atrás de colinas?
+2. **Botão principal do login:** o botão do Google, pela identidade visual exigida pelo Google, é neutro (branco, com o logo). A regra 1 pede que o destaque `#0b8f68` fique só no botão principal. Escolher: (a) Google neutro como principal, sem destaque; ou (b) o destaque no botão de e-mail, e o Google neutro ao lado.
+3. **Mascote no login:** a especificação não coloca o mascote na tela de login. Confirmar.
