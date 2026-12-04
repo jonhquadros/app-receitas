@@ -42,7 +42,8 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [x] Mascote Seu Neco recebido e verificado (1024 × 1024, transparente, 3 cores).
 - [ ] Ilustração de login: decidir entre a cena atual (com corte) ou nova imagem com sol nascendo atrás de colinas.
 - [x] Mockup da tela de login (390×844) gerado: aguardando aprovação e decisões abertas.
-- [ ] Fase 2: implementação do login com Google (depois do mockup).
+- [ ] Configurar o Google Cloud (OAuth Web, URI de redirecionamento) e o provedor Google no Supabase (ver configuracao-google-login.md).
+- [ ] Fase 2: implementação do login com Google (depois da configuração).
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 
