@@ -45,7 +45,8 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [ ] Configurar o Google Cloud (OAuth Web, URI de redirecionamento) e o provedor Google no Supabase (ver configuracao-google-login.md).
 - [x] Fase 2: implementação do login com Google (código pronto, ver login-google-fase2.md).
 - [ ] Substituir a letra "G" provisória pelo logo oficial do Google antes de publicar.
-- [ ] Testar o login no preview (Google e e-mail).
+- [x] Login com Google testado no preview: funciona e retorna ao preview.
+- [ ] Conferir no preview: nome no perfil, selo "Último usado", login por e-mail.
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 

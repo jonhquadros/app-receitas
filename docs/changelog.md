@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Login com Google validado no preview
+- Ajuste no Supabase: preview adicionado em Redirect URLs (`https://app-receitas-git-pagamento-uvvipay-jonhquadros-7913.vercel.app/**`).
+- Resultado: login com Google funciona e retorna ao preview.
+- Pendente de checagem: nome da conta no perfil, selo "Último usado", login por e-mail.
+
 ## 2026-12-01 — Teste da Fase 2 no preview
 - Login com Google abriu a conta corretamente.
 - Retorno caiu em `app-receitas-jonhquadros-7913.vercel.app`, não no preview. Causa provável: endereço do preview fora de Redirect URLs no Supabase (ver guia, seção de erros).
