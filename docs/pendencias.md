@@ -43,7 +43,9 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [ ] Ilustração de login: decidir entre a cena atual (com corte) ou nova imagem com sol nascendo atrás de colinas.
 - [x] Mockup da tela de login (390×844) gerado: aguardando aprovação e decisões abertas.
 - [ ] Configurar o Google Cloud (OAuth Web, URI de redirecionamento) e o provedor Google no Supabase (ver configuracao-google-login.md).
-- [ ] Fase 2: implementação do login com Google (depois da configuração).
+- [x] Fase 2: implementação do login com Google (código pronto, ver login-google-fase2.md).
+- [ ] Substituir a letra "G" provisória pelo logo oficial do Google antes de publicar.
+- [ ] Testar o login no preview (Google e e-mail).
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 

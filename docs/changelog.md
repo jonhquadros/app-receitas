@@ -2,6 +2,23 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Fase 2: tela de login implementada
+- Tela única de escolha: ilustração no topo, "Continuar com Google" e "Continuar com e-mail" (`AuthModal.tsx`).
+- Login com Google no contexto de autenticação (`AuthContext.tsx`).
+- Selo "Último usado" guardado no dispositivo.
+- Trigger de perfil aceita o nome do Google (migration aplicada, `migration_google_login_nome.sql`).
+- Ilustração aprovada em `public/brand/login-paisagem.jpg`.
+- Pendente: logo oficial do Google, testes no preview, publicação no Google Cloud.
+
+## 2026-12-01 — Decisões da tela de login
+- Ilustração atual mantida (cena da varanda, cortada em 390×422).
+- Botão do Google em estilo neutro, com destaque na borda (interpretação a confirmar).
+- Mascote confirmado fora da tela de login.
+
+## 2026-12-01 — Guia de configuração do Google
+- Criado `docs/configuracao-google-login.md`: passos no Google Cloud e no Supabase, URLs fixas do projeto, testes e erros comuns.
+- Configuração feita pelo cliente no Google Cloud e no Supabase.
+
 ## 2026-12-01 — Entregas de imagens e mockup de login
 - **Recebido:** mascote Seu Neco (1024 × 1024, transparente, 3 cores) e ilustração de login (896 × 1200, JPG).
 - **Verificado:** mascote atende à especificação. Ilustração não atende proporção, resolução e conteúdo (ver `especificacao-imagens.md`, seção 6).

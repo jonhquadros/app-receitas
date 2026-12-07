@@ -14,6 +14,7 @@ interface AuthContextType {
   signUp: (email: string, pass: string, nome?: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: string | null }>;
+  signInWithGoogle: () => Promise<{ error: string | null }>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -155,6 +156,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Login com Google (OAuth). Redireciona o navegador para o Google; o retorno chega ao app já logado.
+  const signInWithGoogle = async (): Promise<{ error: string | null }> => {
+    if (!isSupabaseConfigured() || !supabase) {
+      return { error: 'Serviço de autenticação não configurado.' };
+    }
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) return { error: error.message };
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || 'Não foi possível entrar com o Google.' };
+    }
+  };
+
   const signUp = async (
     email: string,
     pass: string,
@@ -250,6 +268,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         signUp,
         signOut,
         resetPassword,
+        signInWithGoogle,
         refreshProfile,
       }}
     >

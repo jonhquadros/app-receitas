@@ -1,6 +1,26 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Eye, EyeOff, Lock, Mail, User, X, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, User, X, ArrowRight, CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
+import { TermsPrivacyModal } from './TermsPrivacyModal';
+
+const LAST_METHOD_KEY = 'neco_last_login_method';
+
+const readLastMethod = (): 'google' | 'email' | null => {
+  try {
+    const v = localStorage.getItem(LAST_METHOD_KEY);
+    return v === 'google' || v === 'email' ? v : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeLastMethod = (m: 'google' | 'email') => {
+  try {
+    localStorage.setItem(LAST_METHOD_KEY, m);
+  } catch {
+    // Armazenamento indisponível: o selo simplesmente não aparece.
+  }
+};
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -13,9 +33,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
   initialMode = 'signin',
 }) => {
-  const { signIn, signUp, resetPassword } = useAuth();
+  const { signIn, signUp, resetPassword, signInWithGoogle } = useAuth();
 
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
+  // Tela inicial: escolha de método (sem abas). E-mail vira uma etapa própria.
+  const [view, setView] = useState<'choose' | 'email'>(initialMode === 'signin' ? 'choose' : 'email');
+  const [showTerms, setShowTerms] = useState(false);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,6 +67,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (res.error) {
           setErrorMessage(res.error);
         } else {
+          writeLastMethod('email');
           onClose();
         }
       } else if (mode === 'signup') {
@@ -93,6 +117,94 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
+  const handleGoogle = async () => {
+    setErrorMessage(null);
+    setLoading(true);
+    // Marca antes do redirecionamento, porque a página sai do app.
+    writeLastMethod('google');
+    const res = await signInWithGoogle();
+    if (res.error) {
+      setErrorMessage(res.error);
+      setLoading(false);
+    }
+  };
+
+  const lastMethod = readLastMethod();
+
+  if (view === 'choose') {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs">
+        <div className="w-full max-w-md overflow-hidden rounded-3xl bg-[#FAF8F5] dark:bg-[#121413] shadow-2xl max-h-[92vh] flex flex-col">
+          {/* Metade superior: paisagem (390:422) */}
+          <div className="relative">
+            <img src="/brand/login-paisagem.jpg" alt="" className="block w-full h-auto" />
+            <button
+              onClick={onClose}
+              className="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 text-stone-800 hover:bg-white transition-colors"
+              aria-label="Fechar janela"
+            >
+              <X className="w-5 h-5 stroke-[2.5]" />
+            </button>
+          </div>
+
+          {/* Metade inferior: botoes */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            {errorMessage && (
+              <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-3 text-red-800 dark:text-red-300">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600" />
+                <p className="text-[16px] leading-snug">{errorMessage}</p>
+              </div>
+            )}
+
+            <div className="relative">
+              {lastMethod === 'google' && (
+                <span className="absolute -top-3 right-4 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
+                  Último usado
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleGoogle}
+                disabled={loading}
+                className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-[#0b8f68] flex items-center justify-center gap-3 text-[18px] font-bold text-[#1E2220] shadow-sm hover:bg-stone-50 transition-colors disabled:opacity-60"
+              >
+                {/* TODO antes de publicar: trocar pelo logo oficial do Google (public/brand/google-g.svg). */}
+                <span className="text-[22px] font-extrabold text-[#4285F4]" aria-hidden="true">G</span>
+                <span>{loading ? 'Abrindo o Google...' : 'Continuar com Google'}</span>
+              </button>
+            </div>
+
+            <div className="relative flex justify-center">
+              {lastMethod === 'email' && (
+                <span className="absolute -top-3 right-0 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
+                  Último usado
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => { setErrorMessage(null); setMode('signin'); setView('email'); }}
+                className="min-h-[48px] px-4 text-[18px] font-semibold text-[#1E2220] underline underline-offset-4"
+              >
+                Continuar com e-mail
+              </button>
+            </div>
+
+            <footer className="pt-2 text-center text-[15px] text-stone-600 dark:text-stone-400">
+              <button type="button" onClick={() => setShowTerms(true)} className="min-h-[44px] px-2 underline underline-offset-2">
+                Política de Privacidade
+              </button>
+              <span aria-hidden="true"> · </span>
+              <button type="button" onClick={() => setShowTerms(true)} className="min-h-[44px] px-2 underline underline-offset-2">
+                Termos de Uso
+              </button>
+            </footer>
+          </div>
+        </div>
+        <TermsPrivacyModal isOpen={showTerms} onClose={() => setShowTerms(false)} />
+      </div>
+    );
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="w-full max-w-md bg-white dark:bg-[#1E2220] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
@@ -122,6 +234,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <X className="w-5 h-5 stroke-[2.5]" />
           </button>
         </div>
+
+        {initialMode === 'signin' && (
+          <button
+            type="button"
+            onClick={() => { setErrorMessage(null); setSuccessMessage(null); setView('choose'); }}
+            className="-mt-2 inline-flex items-center gap-2 min-h-[44px] text-[16px] font-semibold text-stone-700 dark:text-stone-300"
+          >
+            <ArrowLeft className="w-5 h-5" /> Voltar
+          </button>
+        )}
 
         {/* Feedback Messages */}
         {errorMessage && (
