@@ -8,7 +8,7 @@ Passo a passo para habilitar "Continuar com Google" no Seu Neco. Parte 1 fica no
 | Projeto Supabase | `alvmzypczzwzotjnvflc` |
 | URL do Supabase | `https://alvmzypczzwzotjnvflc.supabase.co` |
 | URI de redirecionamento (Google) | `https://alvmzypczzwzotjnvflc.supabase.co/auth/v1/callback` |
-| Produção (Vercel) | `https://app-receitas-kappa.vercel.app` |
+| Produção (Vercel) | `https://app-receitas-kappa.vercel.app` (domínio do projeto `app-receitas`, confirmado no Vercel) |
 | Preview da branch (Vercel) | `https://app-receitas-git-pagamento-uvvipay-jonhquadros-7913.vercel.app` |
 | Desenvolvimento local | `http://localhost:3000` (porta do `npm run dev`) |
 
@@ -70,3 +70,4 @@ Depois dos passos acima, me avise e eu implemento a Fase 2. Os testes que você 
 | `Access blocked: app not verified` ou acesso negado | App em "Teste" e conta fora da lista | Adicionar a conta em Usuários de teste ou publicar o app. |
 | Volta ao app e não loga | Redirect URL do Supabase não cadastrada | Adicionar o endereço em URL Configuration. |
 | Erro de origem no navegador | Origem JavaScript não cadastrada no Google | Adicionar a origem em Origens JavaScript autorizadas. |
+| Login funciona, mas volta para outro domínio (ex.: `app-receitas-jonhquadros-7913.vercel.app`) | O endereço do preview não está em **Redirect URLs** no Supabase, então o Supabase usa a **Site URL** | Em Authentication → URL Configuration, adicionar `https://app-receitas-git-pagamento-uvvipay-jonhquadros-7913.vercel.app/**` em Redirect URLs e conferir se a Site URL é `https://app-receitas-kappa.vercel.app`. Salvar e testar de novo. |

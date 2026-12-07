@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Teste da Fase 2 no preview
+- Login com Google abriu a conta corretamente.
+- Retorno caiu em `app-receitas-jonhquadros-7913.vercel.app`, não no preview. Causa provável: endereço do preview fora de Redirect URLs no Supabase (ver guia, seção de erros).
+- Ajuste de configuração no painel do Supabase, sem alteração de código.
+
 ## 2026-12-01 — Fase 2: tela de login implementada
 - Tela única de escolha: ilustração no topo, "Continuar com Google" e "Continuar com e-mail" (`AuthModal.tsx`).
 - Login com Google no contexto de autenticação (`AuthContext.tsx`).
