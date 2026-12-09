@@ -15,7 +15,7 @@ Plano em fases. **Nenhuma alteração no app acontece sem aprovação da fase an
 | 1. Diagnóstico | Ler a paleta, avaliar as 5 regras e os 20 sinais, levantar decisões | **Concluída** (somente leitura). Relatório: `fase1-diagnostico-design.md`. |
 | Decisões | Responder às 7 perguntas da Fase 1 | **Concluída** em 2026-12-01 (ver [decisoes.md](decisoes.md)). |
 | 1b. Especificação de imagens | Definir formato, tamanho e cores do mascote e da ilustração de login | **Em andamento** (ver [especificacao-imagens.md](especificacao-imagens.md)). |
-| 2. Tela de login | Uma tela com e-mail e senha, Google como opção, ilustração no topo, link de privacidade e termos legível | **Aguardando** a ilustração e a aprovação do mockup de 390×844. |
+| 2. Tela de login | Tela única com Google e e-mail, ilustração no topo, selo "Último usado", recuperação de senha com nova senha. | **Concluída** em 2026-12-01 (validada no preview). Pendente só o logo oficial do Google, antes de produção. |
 | 3. Regras de design | Aplicar as 5 regras tela por tela, com antes e depois | Aguardando a Fase 2. |
 | 4. Levantamento de sinais | Listar onde aparecem os sinais de IA restantes. Sem remover nada antes da aprovação. | Aguardando a Fase 3. |
 

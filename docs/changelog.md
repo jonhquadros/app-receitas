@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Fase 2 (tela de login) concluída
+- Validada no preview: login com Google, nome no perfil, selo "Último usado", login por e-mail, entradas do modal, redefinição de senha com nova senha.
+- Pendente antes de produção: logo oficial do Google (substituir a letra "G" provisória), publicação do app no Google Cloud, publicação de política de privacidade e termos.
+
 ## 2026-12-01 — Recuperação de senha: detecção no carregamento
 - Problema persistiu no preview: o link de redefinição ainda logava direto.
 - Causa: o Supabase processa o link ao criar o cliente. O evento `PASSWORD_RECOVERY` podia disparar antes do contexto escutar, e era perdido.

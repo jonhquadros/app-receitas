@@ -48,7 +48,7 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [x] Login com Google testado no preview: funciona e retorna ao preview.
 - [x] Conferido no preview: nome no perfil e selo "Último usado".
 - [x] Login por e-mail: entra normalmente.
-- [ ] Testar de novo o link de redefinição de senha (agora deve pedir a nova senha).
+- [x] Link de redefinição de senha validado no preview (pede a nova senha).
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 
