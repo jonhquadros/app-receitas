@@ -2,6 +2,13 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Recuperação de senha: tela de nova senha
+- Problema: o link de redefinição de senha logava a pessoa direto, sem pedir a nova senha.
+- Causa: o evento `PASSWORD_RECOVERY` não era tratado. A sessão criada pelo link era tratada como login normal.
+- Correção: o contexto detecta o evento e mantém `recoveryPending`. O app mostra `NewPasswordModal`, sem botão de fechar, com nova senha (mínimo 6), confirmação e "Sair da conta".
+- Arquivos: `src/context/AuthContext.tsx`, `src/components/NewPasswordModal.tsx` (novo), `src/App.tsx`.
+- Pendente: teste no preview do link de redefinição.
+
 ## 2026-12-01 — Correção: tela de login em todas as entradas
 - Problema: o botão "Cadastrar Gratuitamente" da tela de planos (aba Início) abria o formulário antigo, com "Criar Nova Conta".
 - Causa: o modal começava direto no e-mail quando a entrada era "cadastro".

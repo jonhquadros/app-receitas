@@ -15,6 +15,8 @@ interface AuthContextType {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: string | null }>;
   signInWithGoogle: () => Promise<{ error: string | null }>;
+  recoveryPending: boolean;
+  completePasswordRecovery: (newPassword: string) => Promise<{ error: string | null }>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -23,6 +25,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
+  // true quando a pessoa chegou pelo link de redefinicao de senha: precisa criar a nova senha antes de usar o app.
+  const [recoveryPending, setRecoveryPending] = useState(false);
   const [profile, setProfile] = useState<DbProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -104,7 +108,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Escutar mudanças de autenticação (login, logout, refresh de token)
       const {
         data: { subscription },
-      } = supabase.auth.onAuthStateChange(async (_event, currentSession) => {
+      } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
+        if (event === 'PASSWORD_RECOVERY') setRecoveryPending(true);
         if (!mounted) return;
         setSession(currentSession);
         setUser(currentSession?.user ?? null);
@@ -212,6 +217,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Conclui a redefinicao: grava a nova senha e libera o app.
+  const completePasswordRecovery = async (newPassword: string): Promise<{ error: string | null }> => {
+    if (!isSupabaseConfigured() || !supabase) {
+      return { error: 'Serviço de autenticação não configurado.' };
+    }
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) return { error: error.message };
+      setRecoveryPending(false);
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || 'Não foi possível salvar a nova senha.' };
+    }
+  };
+
   const signOut = async () => {
     if (isSupabaseConfigured() && supabase) {
       await supabase.auth.signOut();
@@ -269,6 +289,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         signOut,
         resetPassword,
         signInWithGoogle,
+        recoveryPending,
+        completePasswordRecovery,
         refreshProfile,
       }}
     >

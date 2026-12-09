@@ -44,9 +44,11 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [x] Mockup da tela de login (390×844) gerado: aguardando aprovação e decisões abertas.
 - [ ] Configurar o Google Cloud (OAuth Web, URI de redirecionamento) e o provedor Google no Supabase (ver configuracao-google-login.md).
 - [x] Fase 2: implementação do login com Google (código pronto, ver login-google-fase2.md).
-- [ ] Substituir a letra "G" provisória pelo logo oficial do Google antes de publicar.
+- [ ] Substituir a letra "G" provisória pelo logo oficial do Google antes de publicar (arquivo `public/brand/google-g.svg`, do kit oficial de botões do Google).
 - [x] Login com Google testado no preview: funciona e retorna ao preview.
-- [ ] Conferir no preview: nome no perfil, selo "Último usado", login por e-mail.
+- [x] Conferido no preview: nome no perfil e selo "Último usado".
+- [x] Login por e-mail: entra normalmente.
+- [ ] Testar de novo o link de redefinição de senha (agora deve pedir a nova senha).
 - [ ] Fase 3: regras de design, tela por tela, com antes e depois.
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 
