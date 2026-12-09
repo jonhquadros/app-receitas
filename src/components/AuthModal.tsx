@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Eye, EyeOff, Lock, Mail, User, X, ArrowRight, CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
 import { TermsPrivacyModal } from './TermsPrivacyModal';
@@ -37,7 +37,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
   // Tela inicial: escolha de método (sem abas). E-mail vira uma etapa própria.
-  const [view, setView] = useState<'choose' | 'email'>(initialMode === 'signin' ? 'choose' : 'email');
+  // Todas as entradas (Início, Mais, planos) começam na tela de escolha.
+  const [view, setView] = useState<'choose' | 'email'>('choose');
+
+  // A cada abertura, o modal volta à tela de escolha com o modo pedido pela entrada.
+  useEffect(() => {
+    if (isOpen) {
+      setView('choose');
+      setMode(initialMode);
+      setErrorMessage(null);
+      setSuccessMessage(null);
+    }
+  }, [isOpen, initialMode]);
   const [showTerms, setShowTerms] = useState(false);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -235,7 +246,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
         </div>
 
-        {initialMode === 'signin' && (
+        {view === 'email' && (
           <button
             type="button"
             onClick={() => { setErrorMessage(null); setSuccessMessage(null); setView('choose'); }}

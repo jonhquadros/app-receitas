@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Correção: tela de login em todas as entradas
+- Problema: o botão "Cadastrar Gratuitamente" da tela de planos (aba Início) abria o formulário antigo, com "Criar Nova Conta".
+- Causa: o modal começava direto no e-mail quando a entrada era "cadastro".
+- Correção: todas as entradas começam na tela de escolha. O modal reinicia a cada abertura. "Voltar" aparece em qualquer etapa de e-mail.
+- Arquivo: `src/components/AuthModal.tsx`.
+
 ## 2026-12-01 — Login com Google validado no preview
 - Ajuste no Supabase: preview adicionado em Redirect URLs (`https://app-receitas-git-pagamento-uvvipay-jonhquadros-7913.vercel.app/**`).
 - Resultado: login com Google funciona e retorna ao preview.
