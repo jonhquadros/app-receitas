@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Recuperação de senha: detecção no carregamento
+- Problema persistiu no preview: o link de redefinição ainda logava direto.
+- Causa: o Supabase processa o link ao criar o cliente. O evento `PASSWORD_RECOVERY` podia disparar antes do contexto escutar, e era perdido.
+- Correção: `src/lib/supabase.ts` lê o link (`type=recovery`) antes de criar o cliente e guarda em `sessionStorage`. `AuthContext` começa com `recoveryPending` a partir desse dado. A flag é limpa ao salvar a senha ou ao sair.
+- Efeito: a tela de nova senha aparece mesmo se a página for recarregada.
+
 ## 2026-12-01 — Recuperação de senha: tela de nova senha
 - Problema: o link de redefinição de senha logava a pessoa direto, sem pedir a nova senha.
 - Causa: o evento `PASSWORD_RECOVERY` não era tratado. A sessão criada pelo link era tratada como login normal.

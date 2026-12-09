@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Session } from '@supabase/supabase-js';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { supabase, isSupabaseConfigured, hasPendingRecovery, clearPendingRecovery } from '../lib/supabase';
 import { DbProfile } from '../types/database';
 
 interface AuthContextType {
@@ -26,7 +26,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   // true quando a pessoa chegou pelo link de redefinicao de senha: precisa criar a nova senha antes de usar o app.
-  const [recoveryPending, setRecoveryPending] = useState(false);
+  // Inicia true se a página foi aberta pelo link de redefinição (mesmo após recarregar).
+  const [recoveryPending, setRecoveryPending] = useState<boolean>(() => hasPendingRecovery());
   const [profile, setProfile] = useState<DbProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -225,6 +226,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) return { error: error.message };
+      clearPendingRecovery();
       setRecoveryPending(false);
       return { error: null };
     } catch (err: any) {
@@ -239,6 +241,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
     setSession(null);
     setProfile(null);
+    clearPendingRecovery();
+    setRecoveryPending(false);
   };
 
   const resetPassword = async (email: string): Promise<{ error: string | null }> => {
