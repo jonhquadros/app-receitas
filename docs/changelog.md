@@ -2,6 +2,18 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-01 — Roteiro de testes de pagamento
+- Criado `docs/roteiro-testes-pagamento.md`: Pix da fatura, cancelamento pelo app, estorno e chargeback, com o que verificar em cada um e o que registrar.
+
+## 2026-12-01 — Política de privacidade e termos: rascunho e correções
+- Revisado o texto do modal "Termos e Privacidade" contra o comportamento real do sistema. Corrigido:
+  - favoritos não são sincronizados entre aparelhos (ficam só no aparelho);
+  - CPF, CNPJ, telefone e endereço são enviados à UvviPay e não ficam no banco;
+  - "criptografia de ponta a ponta" trocado por comunicação criptografada e acesso restrito;
+  - exclusão de dados não é automática no app: pedido pelo WhatsApp, em até 15 dias;
+  - estorno segue o prazo da operadora.
+- Criados `public/privacidade.html` e `public/termos.html` (URLs públicas para o Google Cloud). Ambos são **rascunhos** com campos a preencher (razão social, CNPJ, prazo de guarda, reembolso após 7 dias, foro) e revisão jurídica pendente.
+
 ## 2026-12-01 — Fase 2 (tela de login) concluída
 - Validada no preview: login com Google, nome no perfil, selo "Último usado", login por e-mail, entradas do modal, redefinição de senha com nova senha.
 - Pendente antes de produção: logo oficial do Google (substituir a letra "G" provisória), publicação do app no Google Cloud, publicação de política de privacidade e termos.
