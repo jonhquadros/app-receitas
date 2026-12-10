@@ -21,7 +21,9 @@
 - `PastDueWarningBanner.tsx`: aviso quando a assinatura está em atraso, com acesso à renovação.
 
 **Conta e acesso**
-- `AuthModal.tsx`: login e cadastro.
+- `AuthModal.tsx`: tela única de login. Tela de escolha com ilustração no topo, "Continuar com Google" (botão neutro com borda `#0b8f68`), "Continuar com e-mail" e rodapé com privacidade e termos. Selo "Último usado" em `localStorage` (`neco_last_login_method`). A etapa de e-mail tem "Voltar", e cadastro, login e recuperação de senha. Abre sempre na tela de escolha.
+- `NewPasswordModal.tsx`: tela de nova senha, sem botão de fechar. Aparece após o link de redefinição de senha, mesmo após recarregar a página (ver `AuthContext` e `lib/supabase.ts`).
+- `TermsPrivacyModal.tsx`: termos e privacidade, com o conteúdo corrigido em 10/12/2026 (ver `public/privacidade.html` e `public/termos.html`).
 - `TermsPrivacyModal.tsx`, `LegalDisclaimerModal.tsx`, `FirstOpeningDisclaimerModal.tsx`: termos e avisos legais.
 - `InstallPwaGate.tsx`: orientação para instalar o app.
 
@@ -37,7 +39,7 @@
 ## Contextos (`src/context/`)
 | Contexto | Responsabilidade |
 |---|---|
-| `AuthContext` | Usuário logado, perfil, papel (admin ou não). |
+| `AuthContext` | Usuário logado, perfil, papel (admin ou não). Login com Google (`signInWithGoogle`), recuperação de senha (`recoveryPending`, `completePasswordRecovery`). |
 | `SubscriptionContext` | Assinatura, `hasAccess`, `isPastDue`, Pix de renovação (`pendingRenewal`), criação e cancelamento. |
 | `FavoritesContext` | Favoritos guardados no `localStorage`: uma chave para visitante (`neco_anon_favorites`) e uma por usuário (`neco_favs_<id>`). A tabela `user_favorites` existe no banco, mas o front não a usa hoje. |
 | `RecentRecipesContext` | Receitas abertas recentemente. |

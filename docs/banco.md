@@ -49,7 +49,8 @@ Verificado no banco em 27/11/2026.
 | `is_admin` | `user_id_param uuid` | SECURITY DEFINER | Verifica o papel admin. Usada nas políticas e pela regra de acesso. |
 | `consume_rate_limit` | `p_key text, p_limit int, p_window_seconds int` | SECURITY DEFINER | Conta tentativas; usada pela criação de assinatura. |
 | `cleanup_uvvipay_tables` | — | SECURITY DEFINER | Limpeza diária (pg_cron). Só `service_role` executa. |
-| `handle_new_user_profile` | — | SECURITY DEFINER | **Trigger** `on_auth_user_created` em `auth.users`: cria o perfil no cadastro. |
+| `keepalive_ping` | — | SECURITY DEFINER | Grava um ping em `keepalive_log` (job a cada 12 horas). Só `service_role` executa. |
+| `handle_new_user_profile` | — | SECURITY DEFINER | **Trigger** `on_auth_user_created` em `auth.users`: cria o perfil no cadastro. Nome por `nome`, `full_name`, `name` ou e-mail. Primeira conta vira administradora. |
 | `prevent_profile_role_escalation` | — | SECURITY DEFINER | **Trigger** `trg_prevent_role_escalation` em `profiles`: impede o usuário de se promover a admin. |
 | `recipes_search_vector` | `titulo, categoria, uso` (text) | INVOKER | Função auxiliar da busca de texto (sem acento). |
 | `immutable_unaccent`, `unaccent`, `unaccent_init`, `unaccent_lexize` | — | INVOKER | Funções da extensão `unaccent`, usadas pela busca. |
@@ -85,6 +86,8 @@ Os arquivos ficam em `supabase/`. **Estão aplicados no banco** (conferido em `s
 | `migration_uvvipay_webhook_processed_at.sql` | Coluna `processed_at` e marcação dos eventos antigos como concluídos. Aplicada. | 11 |
 | `migration_uvvipay_cleanup.sql` | Função `cleanup_uvvipay_tables` e agendamento pg_cron. Aplicada. | 12 |
 | `migration_uvvipay_acesso_cancelado.sql` | Redefine `has_active_subscription` para aceitar `canceled` até o fim do período. **Versão vigente.** Aplicada. | 13 |
+| `migration_google_login_nome.sql` | Redefine `handle_new_user_profile`: o nome vem de `nome`, `full_name`, `name` ou da parte do e-mail antes do `@`. Regra de primeira conta administradora mantida. Aplicada. | 14 |
+| `migration_keepalive.sql` | Tabela `keepalive_log`, função `keepalive_ping()` e job `supabase-keepalive` (a cada 12 horas). Aplicada. | 15 |
 
 **Atenção à ordem:** `has_active_subscription` aparece em três migrations. A versão vigente é a da última (`migration_uvvipay_acesso_cancelado.sql`). Ao recriar o banco do zero, rodar as migrations na ordem da tabela, sem pular nenhuma.
 

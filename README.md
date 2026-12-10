@@ -3,7 +3,7 @@
 Aplicativo (PWA) de receitas naturais (chás, sucos, infusões) para o público de 35 a 65 anos.
 Conteúdo vindo de um ebook com ~350 receitas, com módulos de ingredientes, medidas, técnicas, lista de compras e calendário de 30 dias.
 
-Assinatura paga via **UvviPay** (Pix Automático e Pix a cada renovação). Backend no **Supabase**. Front na **Vercel**.
+Assinatura paga via **UvviPay** (Pix Automático e Pix a cada renovação). Login com e-mail e senha ou com Google. Backend no **Supabase**. Front na **Vercel**.
 
 ## Documentação
 
@@ -23,6 +23,12 @@ Comece por **[docs/CONTEXTO.md](docs/CONTEXTO.md)** se for retomar o projeto em 
 | [docs/decisoes.md](docs/decisoes.md) | Registro de decisões de produto e técnicas, com data. |
 | [docs/pendencias.md](docs/pendencias.md) | Checklist do que falta para produção. |
 | [docs/limpeza-e-legado.md](docs/limpeza-e-legado.md) | O que é legado, o que pode ser removido e o que é ruído. |
+| [docs/changelog.md](docs/changelog.md) | Histórico de alterações, planejamento e validações, do mais recente para o mais antigo. |
+| [docs/planejamento-design.md](docs/planejamento-design.md) | Fases do planejamento de design e status de cada uma. |
+| [docs/especificacao-imagens.md](docs/especificacao-imagens.md) | Formato e tamanho do mascote e da ilustração de login. |
+| [docs/login-google-fase2.md](docs/login-google-fase2.md) | Tela de login: o que foi feito, decisões e teste no preview. |
+| [docs/configuracao-google-login.md](docs/configuracao-google-login.md) | Passo a passo do login com Google (Google Cloud e Supabase). |
+| [docs/roteiro-testes-pagamento.md](docs/roteiro-testes-pagamento.md) | Roteiro dos testes de pagamento (Pix da fatura, cancelamento, estorno). |
 
 ## Como rodar
 

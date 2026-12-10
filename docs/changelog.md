@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-10 — Atualização geral da documentação
+- `CONTEXTO.md` e `pendencias.md` reescritos com o estado atual (login, recuperação de senha, páginas legais, keep-alive, testes de pagamento).
+- `estrutura-front.md`: telas de login, `NewPasswordModal` e contexto de autenticação atualizados.
+- `banco.md`: migrations de login e keep-alive, funções `handle_new_user_profile` e `keepalive_ping`.
+- `README.md`: índice com os documentos novos.
+
 ## 2026-12-10 — Keep-alive do projeto gratuito
 - Criado job `supabase-keepalive` (a cada 12 horas) e a tabela `keepalive_log`, com a função `keepalive_ping()`. Aplicado no banco.
 - Teste de chamada HTTP via pg_net retornou 401 com as chaves do projeto; o job foi mantido só com a escrita no banco.
