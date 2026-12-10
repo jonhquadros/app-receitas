@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-10 — Keep-alive confirmado
+- Primeira execução automática do job `supabase-keepalive` às 12:00 UTC: status `succeeded`, `pings = 4`, `last_ping` gravado no mesmo horário.
+- Próxima execução prevista: 00:00 UTC. Conferência semanal do painel continua necessária.
+
 ## 2026-12-10 — Atualização geral da documentação
 - `CONTEXTO.md` e `pendencias.md` reescritos com o estado atual (login, recuperação de senha, páginas legais, keep-alive, testes de pagamento).
 - `estrutura-front.md`: telas de login, `NewPasswordModal` e contexto de autenticação atualizados.

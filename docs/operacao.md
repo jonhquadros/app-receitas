@@ -110,6 +110,7 @@ Consultas úteis em [banco.md](banco.md#ferramentas-de-consulta-úteis).
 - Pausado **não é apagado**: pode ser restaurado pelo painel em até 90 dias.
 - Proteção atual: job `supabase-keepalive` grava um ping a cada 12 horas (ver `migration_keepalive.sql`).
 - Não está documentado aqui se a escrita feita pelo pg_cron conta como atividade. Por isso, a rotina manual abaixo continua necessária.
+- Primeira execução automática confirmada em 10/12/2026, 12:00 UTC (status `succeeded`).
 - Verificar pelo menos uma vez por semana: `select last_ping from keepalive_log;` (deve ser recente) e o status do projeto no painel.
 - Se o projeto aparecer pausado: restaurar pelo painel imediatamente, antes dos 90 dias.
 - Não usar ferramentas externas de ping sem antes ler o SQL que elas executam.

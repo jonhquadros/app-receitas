@@ -26,13 +26,12 @@ Público de 35 a 65 anos: interface simples, texto grande, alto contraste, alvos
 - **Login (Fase 2 concluída):** tela única com "Continuar com Google" e "Continuar com e-mail". Selo "Último usado". Recuperação de senha pede a nova senha antes de liberar o app. Validado no preview.
 - **Design:** cor de destaque única `#0b8f68`. Mascote Seu Neco recebido (fora da tela de login). Ilustração de login aprovada (cena da varanda).
 - **Páginas legais:** `public/privacidade.html` e `public/termos.html` existem como **rascunho**, com campos a preencher e revisão jurídica pendente.
-- **Keep-alive:** job `supabase-keepalive` a cada 12 horas. Primeira execução automática prevista para 12:00 UTC de 10/12/2026. Verificação pendente.
+- **Keep-alive:** job `supabase-keepalive` a cada 12 horas. Primeira execução automática confirmada em 10/12/2026, 12:00 UTC (status `succeeded`). Conferência semanal continua necessária.
 - **CI:** job `frontend` obrigatório. Job `edge-functions-uvvipay` não bloqueante.
 - **Stripe:** removido do repositório. Funções antigas no Supabase respondem 410.
 
 ## Pendências críticas (ver pendencias.md)
 1. Testes de pagamento: Pix da fatura, cancelamento pelo app, estorno. Roteiro em `roteiro-testes-pagamento.md`.
-2. Verificar a execução do keep-alive (12:00 UTC de 10/12).
 3. Logo oficial do Google no botão (substituir a letra "G" provisória).
 4. Preencher e revisar termos e política de privacidade.
 5. Publicar o app no Google Cloud (depois dos testes de login).
