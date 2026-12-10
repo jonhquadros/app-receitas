@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-10 — Keep-alive do projeto gratuito
+- Criado job `supabase-keepalive` (a cada 12 horas) e a tabela `keepalive_log`, com a função `keepalive_ping()`. Aplicado no banco.
+- Teste de chamada HTTP via pg_net retornou 401 com as chaves do projeto; o job foi mantido só com a escrita no banco.
+- Não confirmado: se a escrita do pg_cron conta como atividade para o Supabase. A conferência semanal continua na rotina.
+
 ## 2026-12-01 — Roteiro de testes de pagamento
 - Criado `docs/roteiro-testes-pagamento.md`: Pix da fatura, cancelamento pelo app, estorno e chargeback, com o que verificar em cada um e o que registrar.
 

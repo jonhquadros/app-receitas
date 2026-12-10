@@ -33,6 +33,7 @@ Estado em 27/11/2026, commit `e5309a5`. Marcar [x] só depois de testar, não s�
 - [ ] Confirmar variáveis de produção e `APP_ALLOWED_ORIGINS` com o domínio final.
 - [ ] Ligar proteção contra senha vazada (painel do Supabase, Auth).
 - [ ] Confirmar plano e política de backup do Supabase.
+- [x] Keep-alive do projeto gratuito criado (job a cada 12 h). Conferência semanal do `last_ping` e do status do projeto no painel.
 - [ ] Definir alertas: erro 5xx no webhook e eventos sem processamento há mais de 5 minutos.
 - [ ] Apagar no painel as funções legadas do Stripe (`stripe-webhook`, `create-checkout-session`, `verify-checkout-session`, `create-customer-portal`).
 - [ ] Confirmar a origem da função `rls_auto_enable` (não documentada no repositório).

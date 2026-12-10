@@ -30,6 +30,7 @@ Projeto: `alvmzypczzwzotjnvflc`. Schema `public`. Colunas verificadas no banco e
 | `uvvipay_webhook_events` | `event_id` (pk), `event_type`, `subscription_id`, `received_at`, `processed_at` | Deduplicação e controle de processamento dos eventos. |
 | `uvvipay_creation_requests` | `user_id`, `idempotency_key`, `payload_hash`, `subscription_id`, `created_at` | Idempotência da criação de assinatura. |
 | `rate_limit_hits` | `key`, `window_start`, `hits` | Contagem para o limite de tentativas. |
+| `keepalive_log` | `id` (sempre 1), `last_ping`, `pings` | Ping do keep-alive. Só o service role acessa. |
 
 ### Colunas legadas do Stripe
 `subscriptions.stripe_customer_id` e `stripe_subscription_id` continuam no banco, sem uso. Não remover sem revisar o histórico de dados.
@@ -56,6 +57,7 @@ Verificado no banco em 27/11/2026.
 
 ## Agendamentos (pg_cron)
 - `uvvipay-cleanup`: `0 3 * * *`, chama `cleanup_uvvipay_tables()`.
+- `supabase-keepalive`: `0 */12 * * *`, chama `keepalive_ping()`. Grava um ping em `keepalive_log` para o projeto gratuito não pausar por inatividade. Ver `supabase/migration_keepalive.sql`.
   - Remove eventos processados com mais de 30 dias.
   - Remove chaves de idempotência com mais de 30 dias.
   - Remove janelas de limite com mais de 1 hora.

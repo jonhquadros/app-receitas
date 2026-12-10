@@ -105,10 +105,20 @@ Consultas úteis em [banco.md](banco.md#ferramentas-de-consulta-úteis).
 | Acesso cortado sem motivo | `past_due` ou `periodo_atual_fim` vencido | Conferir `subscriptions` do usuário. |
 | Dados de cobrança sumiram do modal de renovação | Cobrança antiga ou expirada | Ver `renewal_charges` do usuário. |
 
+## 4b. Projeto gratuito: pausa por inatividade
+- No plano gratuito, o Supabase pausa o projeto após uma semana sem atividade no banco.
+- Pausado **não é apagado**: pode ser restaurado pelo painel em até 90 dias.
+- Proteção atual: job `supabase-keepalive` grava um ping a cada 12 horas (ver `migration_keepalive.sql`).
+- Não está documentado aqui se a escrita feita pelo pg_cron conta como atividade. Por isso, a rotina manual abaixo continua necessária.
+- Verificar pelo menos uma vez por semana: `select last_ping from keepalive_log;` (deve ser recente) e o status do projeto no painel.
+- Se o projeto aparecer pausado: restaurar pelo painel imediatamente, antes dos 90 dias.
+- Não usar ferramentas externas de ping sem antes ler o SQL que elas executam.
+
 ## 5. Rotina
 - **Diária (automática):** limpeza das tabelas de apoio às 03:00 UTC.
 - **A cada alteração de código:** rodar `npm test`, `npm run lint` e `npm run build`.
 - **A cada mudança no banco:** registrar a migration em `supabase/` e atualizar [banco.md](banco.md).
+- **Semanal:** conferir o status do projeto no painel e o `last_ping` de `keepalive_log`.
 - **Mensal:** conferir alertas (quando existirem), eventos sem processamento e assinaturas `past_due`.
 
 ## 6. Segurança operacional
