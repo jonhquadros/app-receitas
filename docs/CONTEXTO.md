@@ -26,7 +26,7 @@ Público de 35 a 65 anos: interface simples, texto grande, alto contraste, alvos
 - **Login (Fase 2 concluída):** tela única com "Continuar com Google" e "Continuar com e-mail". Selo "Último usado". Recuperação de senha pede a nova senha antes de liberar o app. Validado no preview.
 - **Design:** cor de destaque única `#0b8f68`. Mascote Seu Neco recebido (fora da tela de login). Ilustração de login aprovada (cena da varanda).
 - **Páginas legais:** `public/privacidade.html` e `public/termos.html` existem como **rascunho**, com campos a preencher e revisão jurídica pendente.
-- **Keep-alive:** job `supabase-keepalive` a cada 12 horas. Primeira execução automática confirmada em 10/12/2026, 12:00 UTC (status `succeeded`). Conferência semanal continua necessária.
+- **Keep-alive:** job `supabase-keepalive` a cada 12 horas. Execuções automáticas confirmadas em 10/12/2026, 12:00 UTC, e em 11/12/2026, 00:00 UTC (ambas `succeeded`). Conferência semanal continua necessária.
 - **CI:** job `frontend` obrigatório. Job `edge-functions-uvvipay` não bloqueante.
 - **Stripe:** removido do repositório. Funções antigas no Supabase respondem 410.
 

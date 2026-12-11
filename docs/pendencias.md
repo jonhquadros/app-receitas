@@ -21,7 +21,7 @@ Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não s�
 - [ ] Decidir se o app ganha a função de excluir a conta (hoje a exclusão é manual, pelo WhatsApp).
 
 ## Operação
-- [x] **Keep-alive:** primeira execução automática confirmada em 10/12/2026, 12:00 UTC (status `succeeded`, `pings = 4`). Conferência semanal de `last_ping` e do status do projeto no painel continua necessária, porque não está confirmado que a escrita do pg_cron conta como atividade.
+- [x] **Keep-alive:** execuções automáticas confirmadas em 10/12/2026, 12:00 UTC, e em 11/12/2026, 00:00 UTC (ambas `succeeded`). Conferência semanal de `last_ping` e do status do projeto no painel continua necessária, porque não está confirmado que a escrita do pg_cron conta como atividade.
 - [ ] Confirmar variáveis de produção e `APP_ALLOWED_ORIGINS` com o domínio final.
 - [ ] Confirmar plano e política de backup do Supabase.
 - [ ] Definir alertas: erro 5xx no webhook e eventos sem processamento há mais de 5 minutos.

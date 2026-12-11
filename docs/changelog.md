@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-11 — Keep-alive: segunda execução confirmada
+- Execução automática das 00:00 UTC de 11/12/2026: status `succeeded`. O intervalo de 12 horas está funcionando.
+- Próxima execução prevista: 12:00 UTC de 11/12/2026.
+
 ## 2026-12-10 — Keep-alive confirmado
 - Primeira execução automática do job `supabase-keepalive` às 12:00 UTC: status `succeeded`, `pings = 4`, `last_ping` gravado no mesmo horário.
 - Próxima execução prevista: 00:00 UTC. Conferência semanal do painel continua necessária.
