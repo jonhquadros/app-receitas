@@ -1,0 +1,52 @@
+# Pendências para produção
+
+Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não só depois de publicar.
+
+## Pagamento (bloqueantes de teste)
+- [ ] **Pix da fatura de ponta a ponta.** Roteiro: `roteiro-testes-pagamento.md`, Teste 1. *Cliente realiza.*
+- [ ] **Criação sem `grace_period_days`.** Se a UvviPay recusar, colocar `grace_period_days: 0`. *Cliente realiza.*
+- [ ] **Cancelamento pelo app na tela.** Roteiro, Teste 2. *Cliente realiza.*
+- [ ] **Estorno e chargeback reais.** Roteiro, Teste 3. *Cliente realiza.*
+- [ ] **Plano mensal da UvviPay em R$ 9,90** (está em R$ 0,20 de teste). Anual em R$ 89,00 conferido.
+
+## Login
+- [x] Fase 2 concluída e validada no preview (Google, e-mail, selo, nome no perfil, redefinição de senha).
+- [ ] Trocar a letra "G" provisória pelo logo oficial do Google (`public/brand/google-g.svg`, do kit de botões do Google). *Cliente envia o arquivo.*
+- [ ] Publicar o app no Google Cloud (tela de consentimento em "Publicado"), depois dos testes. *Cliente.*
+
+## Páginas legais
+- [ ] Preencher em `public/termos.html` e `public/privacidade.html`: razão social, CNPJ, prazo de guarda dos dados, regra de reembolso após 7 dias, foro.
+- [ ] Revisão jurídica dos dois textos. Remover o aviso de rascunho.
+- [ ] Publicar. Endereços para o Google Cloud: `https://app-receitas-kappa.vercel.app/privacidade.html` e `/termos.html`.
+- [ ] Decidir se o app ganha a função de excluir a conta (hoje a exclusão é manual, pelo WhatsApp).
+
+## Operação
+- [x] **Keep-alive:** execuções automáticas confirmadas em 10/12/2026, 12:00 UTC, e em 11/12/2026, 00:00 UTC (ambas `succeeded`). Conferência semanal de `last_ping` e do status do projeto no painel continua necessária, porque não está confirmado que a escrita do pg_cron conta como atividade.
+- [ ] Confirmar variáveis de produção e `APP_ALLOWED_ORIGINS` com o domínio final.
+- [ ] Confirmar plano e política de backup do Supabase.
+- [ ] Definir alertas: erro 5xx no webhook e eventos sem processamento há mais de 5 minutos.
+- [ ] Apagar no painel as funções legadas do Stripe (`stripe-webhook`, `create-checkout-session`, `verify-checkout-session`, `create-customer-portal`).
+- [ ] Confirmar a origem da função `rls_auto_enable` (não documentada no repositório).
+- [ ] Definir a branch de produção e aprovar o PR #3.
+- [ ] Decidir se desenvolvimento e produção terão projetos Supabase separados (hoje usam o mesmo).
+
+## Código e qualidade
+- [ ] Tornar obrigatório o job `edge-functions-uvvipay` (depois de confirmar verde no PR).
+- [ ] Adicionar `npm test` ao CI.
+- [ ] Trocar os preços escritos à mão em `PaywallView.tsx` por `PLANS` de `types/subscription.ts`.
+- [ ] Alinhar `supabase/config.toml` com as funções publicadas.
+- [ ] Revisar os `console.*` do front antes de produção.
+
+## Design (ver `planejamento-design.md`)
+- [x] Diagnóstico da Fase 1 e decisões de design (2026-12-01).
+- [x] Mascote Seu Neco recebido e verificado.
+- [x] Ilustração de login aprovada.
+- [ ] Fase 3: regras de design, tela por tela, com antes e depois.
+- [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
+
+## Decisões em aberto
+1. Prévia de receitas para visitantes: mostrar ou não, e quantas.
+2. Ambiente de produção separado do de desenvolvimento.
+3. Histórico de assinaturas (hoje uma linha por usuário).
+4. Onde pedir o nome no primeiro acesso, já que o login com Google não coleta esse dado.
+5. Destaque do botão do Google na tela de login: confirmar a interpretação "neutro com borda `#0b8f68`".

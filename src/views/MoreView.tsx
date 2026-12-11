@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { useSubscription } from '../context/SubscriptionContext';
+import { PLANS } from '../types/subscription';
 import { IngredientGuideModal } from '../components/modules/IngredientGuideModal';
 import { MeasuresGuideModal } from '../components/modules/MeasuresGuideModal';
 import { TechniquesModal } from '../components/modules/TechniquesModal';
@@ -39,7 +40,46 @@ export const MoreView: React.FC<MoreViewProps> = ({
   onOpenPaywall,
 }) => {
   const { user, profile, isAdmin, signOut } = useAuth();
-  const { subscription, hasAccess, isPastDue } = useSubscription();
+  const { subscription, hasAccess, isPastDue, cancelSubscription } = useSubscription();
+  const [cancelStep, setCancelStep] = useState<'idle' | 'confirm' | 'loading'>('idle');
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const [cancelAcknowledged, setCancelAcknowledged] = useState(false);
+
+  const statusLabel = hasAccess
+    ? 'ACESSO ATIVO'
+    : isPastDue
+    ? 'PAGAMENTO PENDENTE'
+    : subscription?.status === 'canceled'
+    ? 'ASSINATURA CANCELADA'
+    : subscription?.status === 'incomplete'
+    ? 'AGUARDANDO PAGAMENTO'
+    : 'SEM ASSINATURA';
+
+  const canCancel = Boolean(
+    subscription &&
+      !subscription.manualOverride &&
+      !isAdmin &&
+      ['active', 'past_due', 'incomplete'].includes(subscription.status)
+  );
+
+  // Data até a qual o acesso continua (fim do período já pago). Mostrada no aviso de cancelamento.
+  const periodEndLabel = subscription?.currentPeriodEnd
+    && Number.isFinite(new Date(subscription.currentPeriodEnd).getTime())
+    && new Date(subscription.currentPeriodEnd).getTime() > Date.now()
+    ? new Date(subscription.currentPeriodEnd).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+    : null;
+
+  const handleCancelSubscription = async () => {
+    setCancelStep('loading');
+    setCancelError(null);
+    try {
+      await cancelSubscription();
+      setCancelStep('idle');
+    } catch (err: any) {
+      setCancelError(err?.message || 'Não foi possível cancelar agora. Tente novamente.');
+      setCancelStep('confirm');
+    }
+  };
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin');
 
@@ -306,7 +346,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
                 : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-400'
             }`}
           >
-            {hasAccess ? 'ACESSO ATIVO' : isPastDue ? 'PAGAMENTO PENDENTE' : 'SEM ASSINATURA'}
+            {statusLabel}
           </span>
         </div>
 
@@ -321,14 +361,14 @@ export const MoreView: React.FC<MoreViewProps> = ({
                 : subscription?.manualOverride
                 ? 'Acesso Manual (Liberado pelo Admin)'
                 : subscription?.plan === 'anual'
-                ? 'Plano Anual (R$ 97,00/ano)'
+                ? `${PLANS.anual.name} (${PLANS.anual.priceFormatted}/ano)`
                 : subscription?.plan === 'mensal'
-                ? 'Plano Mensal (R$ 19,90/mês)'
+                ? `${PLANS.mensal.name} (${PLANS.mensal.priceFormatted}/mês)`
                 : 'Nenhum plano ativo'}
             </span>
           </div>
 
-          {subscription?.currentPeriodEnd && (
+          {hasAccess && subscription?.currentPeriodEnd && (
             <div className="flex items-baseline justify-between pt-1 border-t border-stone-200/60 dark:border-stone-800">
               <span className="text-[14px] font-medium text-stone-500 dark:text-stone-400">
                 Próxima Cobrança / Validade:
@@ -339,6 +379,82 @@ export const MoreView: React.FC<MoreViewProps> = ({
             </div>
           )}
         </div>
+
+        {canCancel && (
+          <div className="space-y-3 pt-1">
+            {cancelStep === 'idle' && (
+              <button
+                type="button"
+                onClick={() => { setCancelAcknowledged(false); setCancelStep('confirm'); }}
+                className="w-full min-h-[48px] rounded-2xl border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300 font-bold text-[15px] hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              >
+                Cancelar assinatura
+              </button>
+            )}
+
+            {(cancelStep === 'confirm' || cancelStep === 'loading') && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+                onClick={() => { if (cancelStep === 'confirm') { setCancelAcknowledged(false); setCancelStep('idle'); } }}
+              >
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="cancel-subscription-title"
+                  className="w-full max-w-md rounded-2xl bg-white dark:bg-stone-900 p-5 space-y-4 shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <h2 id="cancel-subscription-title" className="text-[20px] font-bold text-stone-900 dark:text-stone-50">
+                    Cancelar assinatura?
+                  </h2>
+                  <ul className="list-disc pl-5 space-y-2 text-[15px] text-stone-800 dark:text-stone-200">
+                    <li>A renovação automática via Pix será interrompida.</li>
+                    <li>
+                      {periodEndLabel
+                        ? `Seu acesso às receitas continua até ${periodEndLabel}. Depois dessa data, o acesso será encerrado.`
+                        : 'Não há período pago em aberto. Com o cancelamento, o acesso às receitas não será liberado.'}
+                    </li>
+                    <li>Para voltar a usar o app, será preciso assinar de novo e fazer o pagamento.</li>
+                  </ul>
+                  <label className="flex items-start gap-3 text-[15px] text-stone-800 dark:text-stone-200">
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-5 w-5"
+                      checked={cancelAcknowledged}
+                      onChange={(e) => setCancelAcknowledged(e.target.checked)}
+                      disabled={cancelStep === 'loading'}
+                    />
+                    <span>Li e entendi as consequências do cancelamento.</span>
+                  </label>
+                  {cancelError && (
+                    <p role="alert" className="text-[14px] font-medium text-rose-800 dark:text-rose-300">{cancelError}</p>
+                  )}
+                  <p className="text-[13px] text-stone-600 dark:text-stone-400">
+                    Dúvidas sobre cobrança: WhatsApp (91) 98571-9332.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="button"
+                      onClick={() => { setCancelAcknowledged(false); setCancelStep('idle'); }}
+                      disabled={cancelStep === 'loading'}
+                      className="flex-1 min-h-[48px] rounded-xl border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-100 font-bold text-[15px] disabled:opacity-50"
+                    >
+                      Voltar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCancelSubscription}
+                      disabled={!cancelAcknowledged || cancelStep === 'loading'}
+                      className="flex-1 min-h-[48px] rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-[15px] disabled:opacity-50"
+                    >
+                      {cancelStep === 'loading' ? 'Cancelando...' : 'Confirmar cancelamento'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {!hasAccess && (
           <button

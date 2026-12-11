@@ -1,0 +1,134 @@
+# Changelog — histórico de alterações e planejamento
+
+Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
+
+## 2026-12-11 — Keep-alive: segunda execução confirmada
+- Execução automática das 00:00 UTC de 11/12/2026: status `succeeded`. O intervalo de 12 horas está funcionando.
+- Próxima execução prevista: 12:00 UTC de 11/12/2026.
+
+## 2026-12-10 — Keep-alive confirmado
+- Primeira execução automática do job `supabase-keepalive` às 12:00 UTC: status `succeeded`, `pings = 4`, `last_ping` gravado no mesmo horário.
+- Próxima execução prevista: 00:00 UTC. Conferência semanal do painel continua necessária.
+
+## 2026-12-10 — Atualização geral da documentação
+- `CONTEXTO.md` e `pendencias.md` reescritos com o estado atual (login, recuperação de senha, páginas legais, keep-alive, testes de pagamento).
+- `estrutura-front.md`: telas de login, `NewPasswordModal` e contexto de autenticação atualizados.
+- `banco.md`: migrations de login e keep-alive, funções `handle_new_user_profile` e `keepalive_ping`.
+- `README.md`: índice com os documentos novos.
+
+## 2026-12-10 — Keep-alive do projeto gratuito
+- Criado job `supabase-keepalive` (a cada 12 horas) e a tabela `keepalive_log`, com a função `keepalive_ping()`. Aplicado no banco.
+- Teste de chamada HTTP via pg_net retornou 401 com as chaves do projeto; o job foi mantido só com a escrita no banco.
+- Não confirmado: se a escrita do pg_cron conta como atividade para o Supabase. A conferência semanal continua na rotina.
+
+## 2026-12-01 — Roteiro de testes de pagamento
+- Criado `docs/roteiro-testes-pagamento.md`: Pix da fatura, cancelamento pelo app, estorno e chargeback, com o que verificar em cada um e o que registrar.
+
+## 2026-12-01 — Política de privacidade e termos: rascunho e correções
+- Revisado o texto do modal "Termos e Privacidade" contra o comportamento real do sistema. Corrigido:
+  - favoritos não são sincronizados entre aparelhos (ficam só no aparelho);
+  - CPF, CNPJ, telefone e endereço são enviados à UvviPay e não ficam no banco;
+  - "criptografia de ponta a ponta" trocado por comunicação criptografada e acesso restrito;
+  - exclusão de dados não é automática no app: pedido pelo WhatsApp, em até 15 dias;
+  - estorno segue o prazo da operadora.
+- Criados `public/privacidade.html` e `public/termos.html` (URLs públicas para o Google Cloud). Ambos são **rascunhos** com campos a preencher (razão social, CNPJ, prazo de guarda, reembolso após 7 dias, foro) e revisão jurídica pendente.
+
+## 2026-12-01 — Fase 2 (tela de login) concluída
+- Validada no preview: login com Google, nome no perfil, selo "Último usado", login por e-mail, entradas do modal, redefinição de senha com nova senha.
+- Pendente antes de produção: logo oficial do Google (substituir a letra "G" provisória), publicação do app no Google Cloud, publicação de política de privacidade e termos.
+
+## 2026-12-01 — Recuperação de senha: detecção no carregamento
+- Problema persistiu no preview: o link de redefinição ainda logava direto.
+- Causa: o Supabase processa o link ao criar o cliente. O evento `PASSWORD_RECOVERY` podia disparar antes do contexto escutar, e era perdido.
+- Correção: `src/lib/supabase.ts` lê o link (`type=recovery`) antes de criar o cliente e guarda em `sessionStorage`. `AuthContext` começa com `recoveryPending` a partir desse dado. A flag é limpa ao salvar a senha ou ao sair.
+- Efeito: a tela de nova senha aparece mesmo se a página for recarregada.
+
+## 2026-12-01 — Recuperação de senha: tela de nova senha
+- Problema: o link de redefinição de senha logava a pessoa direto, sem pedir a nova senha.
+- Causa: o evento `PASSWORD_RECOVERY` não era tratado. A sessão criada pelo link era tratada como login normal.
+- Correção: o contexto detecta o evento e mantém `recoveryPending`. O app mostra `NewPasswordModal`, sem botão de fechar, com nova senha (mínimo 6), confirmação e "Sair da conta".
+- Arquivos: `src/context/AuthContext.tsx`, `src/components/NewPasswordModal.tsx` (novo), `src/App.tsx`.
+- Pendente: teste no preview do link de redefinição.
+
+## 2026-12-01 — Correção: tela de login em todas as entradas
+- Problema: o botão "Cadastrar Gratuitamente" da tela de planos (aba Início) abria o formulário antigo, com "Criar Nova Conta".
+- Causa: o modal começava direto no e-mail quando a entrada era "cadastro".
+- Correção: todas as entradas começam na tela de escolha. O modal reinicia a cada abertura. "Voltar" aparece em qualquer etapa de e-mail.
+- Arquivo: `src/components/AuthModal.tsx`.
+
+## 2026-12-01 — Login com Google validado no preview
+- Ajuste no Supabase: preview adicionado em Redirect URLs (`https://app-receitas-git-pagamento-uvvipay-jonhquadros-7913.vercel.app/**`).
+- Resultado: login com Google funciona e retorna ao preview.
+- Pendente de checagem: nome da conta no perfil, selo "Último usado", login por e-mail.
+
+## 2026-12-01 — Teste da Fase 2 no preview
+- Login com Google abriu a conta corretamente.
+- Retorno caiu em `app-receitas-jonhquadros-7913.vercel.app`, não no preview. Causa provável: endereço do preview fora de Redirect URLs no Supabase (ver guia, seção de erros).
+- Ajuste de configuração no painel do Supabase, sem alteração de código.
+
+## 2026-12-01 — Fase 2: tela de login implementada
+- Tela única de escolha: ilustração no topo, "Continuar com Google" e "Continuar com e-mail" (`AuthModal.tsx`).
+- Login com Google no contexto de autenticação (`AuthContext.tsx`).
+- Selo "Último usado" guardado no dispositivo.
+- Trigger de perfil aceita o nome do Google (migration aplicada, `migration_google_login_nome.sql`).
+- Ilustração aprovada em `public/brand/login-paisagem.jpg`.
+- Pendente: logo oficial do Google, testes no preview, publicação no Google Cloud.
+
+## 2026-12-01 — Decisões da tela de login
+- Ilustração atual mantida (cena da varanda, cortada em 390×422).
+- Botão do Google em estilo neutro, com destaque na borda (interpretação a confirmar).
+- Mascote confirmado fora da tela de login.
+
+## 2026-12-01 — Guia de configuração do Google
+- Criado `docs/configuracao-google-login.md`: passos no Google Cloud e no Supabase, URLs fixas do projeto, testes e erros comuns.
+- Configuração feita pelo cliente no Google Cloud e no Supabase.
+
+## 2026-12-01 — Entregas de imagens e mockup de login
+- **Recebido:** mascote Seu Neco (1024 × 1024, transparente, 3 cores) e ilustração de login (896 × 1200, JPG).
+- **Verificado:** mascote atende à especificação. Ilustração não atende proporção, resolução e conteúdo (ver `especificacao-imagens.md`, seção 6).
+- **Criado (rascunho, fora do repositório):** mockup da tela de login em 390 × 844, 1× e 3×.
+- **Decisões abertas:** ilustração de login, botão principal do login e mascote no login.
+- **Não alterado:** nenhum código do app.
+
+## 2026-12-01 — Planejamento de design
+- **Planejado:** Fases 1 a 4 de design (`planejamento-design.md`).
+- **Decidido:** 7 decisões de design (ver `decisoes.md`): público 35 a 65 anos, destaque único `#0b8f68`, preto esverdeado, tema de pagamento verde claro, login com Google além de e-mail, Apple depois, fundo creme mantido.
+- **Documentado:** especificação das imagens do mascote e da ilustração de login (`especificacao-imagens.md`).
+- **Corrigido:** público alterado de 40 a 60 para 35 a 65 no README e no contexto.
+- **Não alterado:** nenhuma tela ou código do app.
+
+## 2026-11-27 — Diagnóstico de design (somente leitura)
+- Paleta real, avaliação das 5 regras e dos 20 sinais, estado da tela de login.
+- Relatório: `fase1-diagnostico-design.md` (fora do repositório).
+
+## 2026-11-27 — Documentação do projeto
+- Criados `README.md` e a pasta `docs/` com arquitetura, fluxos, banco, Edge Functions, operação, testes, decisões, pendências e legado.
+- Commit `f02c9f2`.
+
+## 2026-11-27 — CI e legado
+- Remoção das funções do Stripe do repositório (commit `808a60d`).
+- Job `edge-functions-uvvipay` adicionado, não bloqueante (commit `e5309a5`).
+- `.npmrc` com `legacy-peer-deps` para o CI (commit `6e2fea1`).
+- `package-lock.json` no `.gitignore`.
+
+## 2026-11-27 — Cancelamento e acesso
+- Pop-up de confirmação no cancelamento, com data do fim do acesso e caixa de leitura (commit `e5309a5`).
+- Migration `acesso_cancelado`: assinatura cancelada mantém acesso até o fim do período no banco (commit `e4cae6f`).
+
+## 2026-11-26 — Revisões de produção
+- Sem carência de 3 dias na criação de assinatura (commit `e73aa59`).
+- Testes do webhook da UvviPay: 25 testes, `npm test` (commit `e73aa59`).
+- Limpeza automática das tabelas de apoio, diária, via pg_cron.
+- Lint com zero erros de tipo (commit `7bfdabe`).
+
+## 2026-11-26 — Assinatura e webhook
+- Trava contra segunda assinatura ativa na criação.
+- Revogação em estorno e chargeback, com cancelamento na UvviPay.
+- Webhook com marca de conclusão, timeout de 8 segundos e reenvio controlado.
+- Diagnóstico de transações sem referência de fatura (log `transaction_unmapped`).
+
+## 2026-11 — Assinatura UvviPay (base)
+- Criação de assinatura com Pix Automático e Pix a cada renovação.
+- Webhook com verificação HMAC e deduplicação.
+- Cobranças de renovação em `renewal_charges`.
+- Remoção do Stripe da lógica de pagamento.
