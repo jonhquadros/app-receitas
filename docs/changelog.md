@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-14 — Análise de melhorias de UX (planejamento)
+- Analisado o checklist de micro-interações contra o código do app. Resultado em `docs/melhorias-ux.md`.
+- Nenhuma alteração de código. Itens priorizados: movimento reduzido, confirmação do favorito, organização da tela "Mais".
+- Observação de dados: 300 das 350 receitas estão com `is_preview = true`. Precisa de decisão antes de usar a prévia.
+
 ## 2026-12-11 — Keep-alive: segunda execução confirmada
 - Execução automática das 00:00 UTC de 11/12/2026: status `succeeded`. O intervalo de 12 horas está funcionando.
 - Próxima execução prevista: 12:00 UTC de 11/12/2026.

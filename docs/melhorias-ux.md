@@ -1,0 +1,77 @@
+# Melhorias de UX: análise do guia de micro-interações
+
+Análise do "Checklist de boas práticas de micro-interações e animações" aplicada ao Seu Neco. Documento de planejamento: **nenhuma alteração foi feita no código**. Cada melhoria precisa de aprovação antes de ser implementada.
+
+Critério: só entra o que ajuda o público de 35 a 65 anos a entender o app e a usá-lo sem esforço. Animação não é objetivo em si. Clareza vem antes de movimento.
+
+## Resumo por seção do guia
+
+| Seção do guia | Situação no app | Ação |
+|---|---|---|
+| 1. Confirmação de ações | Parcial. Favorito troca o texto ("Salvar" → "Salvo") e o coração fica vermelho, mas sem transição nem pulso. | **Melhorar** (prioridade alta) |
+| 2. Expansão de cartões | Receita abre em tela cheia, sem relação visual com o cartão. | **Opcional** (prioridade média) |
+| 3. Troca de ícones e estados | O coração muda de forma instantânea (corte seco). | **Melhorar**, junto com a seção 1 |
+| 4. Limite de listas e rolagem | Lista carrega as 350 receitas de uma vez (sem paginação). Não há fim de lista a sinalizar. | **Não aplicável** agora |
+| 5. Entrada de imagens | Receitas não têm imagens. | **Não aplicável** |
+| 6. Janelas e modais | Fundo escurecido com desfoque já existe. Modais têm `role="dialog"`. Falta animação de entrada e devolver o foco ao fechar. | **Verificar e ajustar** (prioridade média) |
+| 7. Frequência e intensidade | Transições já são curtas (200 ms). | **Manter**. Não adicionar animações chamativas |
+| 8. Tamanho e posição dos controles | Botões de 48 a 56 px. Barra inferior com 52 px. | **Atende**. Manter |
+| 9. Quantidade de opções (Hick) | Tela "Mais" tem 16 botões em lista única. | **Melhorar** (prioridade alta) |
+| 10. Velocidade de resposta | Favorito responde na hora (estado local). Há indicador de carregamento. | **Atende**. Manter |
+| 11. Acessibilidade e movimento reduzido | Não existe `prefers-reduced-motion` no código. | **Corrigir** (prioridade alta, simples) |
+| 12. Revisão final | Usar este documento como checklist antes de cada publicação. | Recomendado |
+
+## Melhorias propostas, em ordem de prioridade
+
+### 1. Respeitar movimento reduzido (seção 11)
+- **Problema:** o app não verifica a preferência de movimento reduzido do aparelho. Pessoas sensíveis a movimento recebem todas as transições.
+- **Proposta:** regra global em `src/index.css` que reduz transições e animações quando o aparelho pede movimento reduzido.
+- **Custo:** baixo. Uma regra CSS.
+
+### 2. Confirmação visual do favorito (seções 1 e 3)
+- **Problema:** salvar uma receita muda o coração e o texto, mas sem transição. A confirmação é fraca para quem usa o app com menos familiaridade.
+- **Proposta:** transição de 150 a 200 ms no preenchimento do coração e um pulso curto ao salvar. Desativado com movimento reduzido (item 1).
+- **Custo:** baixo. Ajuste em `RecipeCard.tsx` e `RecipeDetail.tsx`.
+
+### 3. Organizar a tela "Mais" (seção 9)
+- **Problema:** 16 botões em lista única aumentam o tempo para encontrar a ação certa.
+- **Proposta:** agrupar em seções (por exemplo: Conta e assinatura, Guias e ferramentas, Aparência, Suporte e legal). Destacar as duas ou três ações mais usadas. Nenhuma função é removida.
+- **Custo:** médio. Reorganização de `MoreView.tsx`, sem mudança de regra de negócio.
+- **Precisa de decisão:** quais ações devem ficar em destaque.
+
+### 4. Verificar foco e entrada dos modais (seção 6)
+- **Problema:** os modais escurecem o fundo, mas não há animação de entrada consistente e não está garantido que o foco volta ao botão de origem ao fechar.
+- **Proposta:** verificar os modais um a um. Entrada curta (até 200 ms) e foco devolvido ao fechar.
+- **Custo:** médio, porque são 8 componentes.
+
+### 5. Transição do cartão para a receita (seção 2) — opcional
+- **Problema:** abrir uma receita troca a tela inteira, sem continuidade visual.
+- **Proposta:** transição simples de 200 ms (aparecer com deslize vertical). Evitar efeitos mais complexos.
+- **Custo:** baixo a médio. Pode ser deixado para depois.
+
+## Não implementar (por enquanto)
+
+- **Efeito elástico no fim da lista (seção 4):** a lista não tem fim visível porque carrega tudo de uma vez. O elástico de rolagem já vem do sistema operacional em toques.
+- **Animações de imagens (seção 5):** as receitas não têm imagens.
+- **Animações chamativas (seção 7):** o público do app não precisa delas. Cada movimento a mais tira atenção do conteúdo.
+
+## Pontos que dependem de decisão antes de implementar
+
+1. **Prévia de receitas:** 300 das 350 receitas estão marcadas como `is_preview` no banco. Antes de qualquer tela de prévia ou de mudança na tela "Mais", é preciso entender essa marcação. Pode ser um erro de cadastro ou uma intenção de produto.
+2. **Ações em destaque na tela "Mais":** quais duas ou três ações devem aparecer no topo.
+3. **Cartão para receita (item 5):** fazer ou não.
+
+## Como medir depois
+
+- Quantas pessoas salvam pelo menos uma receita (usando o estado dos favoritos).
+- Quantas chegam à tela de planos a partir da tela "Mais".
+- Tempo até a primeira receita aberta, em teste com pessoas da faixa de 35 a 65 anos.
+- Verificação com movimento reduzido ativado no aparelho.
+
+## Ordem sugerida de implementação
+
+1. Movimento reduzido (item 1).
+2. Confirmação do favorito (item 2).
+3. Organização da tela "Mais" (item 3), depois de decidir as ações em destaque.
+4. Modais (item 4).
+5. Transição do cartão (item 5), se fizer sentido depois dos testes.
