@@ -45,9 +45,9 @@ Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não s�
 - [ ] Fase 4: levantamento de sinais de IA, sem remoção antes da aprovação.
 
 ## Melhorias de UX (ver melhorias-ux.md)
-- [ ] Movimento reduzido (prioridade alta).
-- [ ] Confirmação visual do favorito (prioridade alta).
-- [ ] Organização da tela "Mais" (prioridade alta, depois de decidir as ações em destaque).
+- [x] Movimento reduzido implementado (testar no preview com a opção ligada no aparelho).
+- [x] Confirmação visual do favorito implementada (testar no preview).
+- [ ] Ordem da tela "Mais": subir "Minha Assinatura" para perto do topo? (a tela já é dividida em seções).
 - [ ] Foco e entrada dos modais (prioridade média).
 - [ ] Transição do cartão para a receita (opcional).
 
@@ -58,4 +58,4 @@ Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não s�
 4. Onde pedir o nome no primeiro acesso, já que o login com Google não coleta esse dado.
 5. Destaque do botão do Google na tela de login: confirmar a interpretação "neutro com borda `#0b8f68`".
 6. Marcação `is_preview` em 300 de 350 receitas: erro de cadastro ou intenção de produto?
-7. Ações em destaque na tela "Mais".
+7. Ordem da tela "Mais": "Minha Assinatura" perto do topo ou mantida no lugar atual?

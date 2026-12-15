@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Heart, Clock, ChevronRight } from 'lucide-react';
 import { Recipe } from '../types/recipe';
 import { useFavorites } from '../context/FavoritesContext';
@@ -16,9 +16,12 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
 }) => {
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(recipe.id);
+  // true só logo depois de salvar, para o coração pulsar uma vez.
+  const [justSaved, setJustSaved] = useState(false);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!favorited) setJustSaved(true);
     toggleFavorite(recipe.id);
   };
 
@@ -38,7 +41,8 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
             aria-label={favorited ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
           >
             <Heart
-              className={`w-5 h-5 ${
+              onAnimationEnd={() => setJustSaved(false)}
+              className={`w-5 h-5 transition-colors duration-200 ${justSaved ? 'neco-heart-pulse' : ''} ${
                 favorited ? 'fill-red-400 text-red-400' : 'text-white stroke-[2.2]'
               }`}
             />
@@ -101,7 +105,8 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
             aria-label={favorited ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
           >
             <Heart
-              className={`w-5 h-5 ${
+              onAnimationEnd={() => setJustSaved(false)}
+              className={`w-5 h-5 transition-colors duration-200 ${justSaved ? 'neco-heart-pulse' : ''} ${
                 favorited ? 'fill-red-500 text-red-500' : 'stroke-[2.2]'
               }`}
             />

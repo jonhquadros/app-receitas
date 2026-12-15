@@ -16,12 +16,16 @@ Critério: só entra o que ajuda o público de 35 a 65 anos a entender o app e a
 | 6. Janelas e modais | Fundo escurecido com desfoque já existe. Modais têm `role="dialog"`. Falta animação de entrada e devolver o foco ao fechar. | **Verificar e ajustar** (prioridade média) |
 | 7. Frequência e intensidade | Transições já são curtas (200 ms). | **Manter**. Não adicionar animações chamativas |
 | 8. Tamanho e posição dos controles | Botões de 48 a 56 px. Barra inferior com 52 px. | **Atende**. Manter |
-| 9. Quantidade de opções (Hick) | Tela "Mais" tem 16 botões em lista única. | **Melhorar** (prioridade alta) |
+| 9. Quantidade de opções (Hick) | Tela "Mais" já é dividida em seções (Módulos e Guias, Minha Conta, Minha Assinatura, Painel administrador, Aparência, Suporte e Termos). | **Revisão de ordem** (prioridade baixa). Ver correção abaixo |
 | 10. Velocidade de resposta | Favorito responde na hora (estado local). Há indicador de carregamento. | **Atende**. Manter |
 | 11. Acessibilidade e movimento reduzido | Não existe `prefers-reduced-motion` no código. | **Corrigir** (prioridade alta, simples) |
 | 12. Revisão final | Usar este documento como checklist antes de cada publicação. | Recomendado |
 
 ## Melhorias propostas, em ordem de prioridade
+
+### Status de implementação (14/12/2026)
+- Itens 1 e 2: **implementados**, aguardando teste no preview.
+- Item 3: **sem mudança de código**. Ver correção abaixo.
 
 ### 1. Respeitar movimento reduzido (seção 11)
 - **Problema:** o app não verifica a preferência de movimento reduzido do aparelho. Pessoas sensíveis a movimento recebem todas as transições.
@@ -34,6 +38,8 @@ Critério: só entra o que ajuda o público de 35 a 65 anos a entender o app e a
 - **Custo:** baixo. Ajuste em `RecipeCard.tsx` e `RecipeDetail.tsx`.
 
 ### 3. Organizar a tela "Mais" (seção 9)
+> **Correção (14/12/2026):** a análise inicial dizia que a tela tinha 16 botões em lista única. Isso estava errado. A tela já é dividida em seções com títulos. A única mudança que faria sentido é a ordem: "Minha Assinatura" aparece depois de cinco cards de guias. Subir "Minha Assinatura" para perto do topo depende de decisão sua. Não foi alterado.
+
 - **Problema:** 16 botões em lista única aumentam o tempo para encontrar a ação certa.
 - **Proposta:** agrupar em seções (por exemplo: Conta e assinatura, Guias e ferramentas, Aparência, Suporte e legal). Destacar as duas ou três ações mais usadas. Nenhuma função é removida.
 - **Custo:** médio. Reorganização de `MoreView.tsx`, sem mudança de regra de negócio.

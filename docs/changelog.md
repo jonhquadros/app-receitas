@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-14 — Melhorias de UX: movimento reduzido e confirmação do favorito
+- `src/index.css`: regra de movimento reduzido (transições quase instantâneas). O spinner de carregamento continua girando.
+- `RecipeCard.tsx` e `RecipeDetail.tsx`: o coração pulsa uma vez ao salvar e a troca de cor tem transição de 200 ms. O pulso só aparece logo depois de salvar.
+- Correção da análise: a tela "Mais" já era dividida em seções. Sem mudança de código nessa parte. Ordem de "Minha Assinatura" pendente de decisão.
+- Pendente: testar no preview (favorito e movimento reduzido ligado no aparelho).
+
 ## 2026-12-14 — Análise de melhorias de UX (planejamento)
 - Analisado o checklist de micro-interações contra o código do app. Resultado em `docs/melhorias-ux.md`.
 - Nenhuma alteração de código. Itens priorizados: movimento reduzido, confirmação do favorito, organização da tela "Mais".
