@@ -81,3 +81,13 @@ Critério: só entra o que ajuda o público de 35 a 65 anos a entender o app e a
 3. Organização da tela "Mais" (item 3), depois de decidir as ações em destaque.
 4. Modais (item 4).
 5. Transição do cartão (item 5), se fizer sentido depois dos testes.
+
+## Sugestões de UI/UX levantadas em 15/12/2026 (aguardando aprovação)
+
+Pelo print da aba Mais, em ordem de prioridade:
+
+1. **Contraste nos cards de guias (prioridade alta).** Os cards "Guia de Medidas Caseiras" (gradiente laranja claro) e "Calendário de 30 Dias" (cinza claro) têm texto branco ou claro sobre fundo claro. Trechos como "Tabela de conversão simples..." e "Grade simples com receitas sugeridas..." ficam difíceis de ler, e os selos ("Fonte Grande", "Grade de 30 Dias") também. Para o público de 35 a 65 anos, é o ponto mais importante. Proposta: escurecer o gradiente desses cards ou usar texto escuro sobre fundo claro. Conferir o contraste com uma ferramenta antes de aprovar.
+2. **Altura dos cards de guias (prioridade média).** Os cinco cards ocupam várias telas. Uma versão mais compacta (título e descrição em uma linha menor) faria a tela Mais caber melhor. Só se o contraste for resolvido primeiro.
+3. **Estado da assinatura visível no topo (prioridade baixa).** A seção Minha Assinatura já mostra "Sem assinatura". Se a pessoa for assinante, um selo "Ativa até dd/mm" no topo da tela facilitaria a leitura. Depende de decisão de produto.
+
+Nenhuma dessas sugestões foi implementada.

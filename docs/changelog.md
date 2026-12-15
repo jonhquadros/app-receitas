@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-15 — Ordem da aba Mais
+- Nova ordem: Minha Conta, Minha Assinatura, Painel administrador, Aparência (tema e tamanho do texto), Módulos e Guias, Suporte, Termos.
+- Mudança só de ordem dos blocos em `src/views/MoreView.tsx`. Código dos blocos idêntico ao anterior; apenas comentários de seção renumerados.
+- Pendente: teste no preview.
+
 ## 2026-12-14 — Melhorias de UX: movimento reduzido e confirmação do favorito
 - `src/index.css`: regra de movimento reduzido (transições quase instantâneas). O spinner de carregamento continua girando.
 - `RecipeCard.tsx` e `RecipeDetail.tsx`: o coração pulsa uma vez ao salvar e a troca de cor tem transição de 200 ms. O pulso só aparece logo depois de salvar.

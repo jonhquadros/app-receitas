@@ -116,142 +116,6 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </p>
       </div>
 
-      {/* ==================================================================== */}
-      {/* FASE 5 — MÓDULOS EXTRAS (EM CARTÕES GRANDES E DESTACADOS) */}
-      {/* ==================================================================== */}
-      <section className="space-y-3.5">
-        <div>
-          <h2 className="text-[20px] sm:text-[22px] font-extrabold text-stone-900 dark:text-stone-100">
-            Módulos e Guias Práticos
-          </h2>
-          <p className="text-[14px] text-stone-600 dark:text-stone-400">
-            Técnicas, medidas, listas de feira e organização diária do Seu Neco
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3.5">
-          {/* CARTÃO 1: Guia de Ingredientes A–Z */}
-          <button
-            onClick={() => setIsIngredientGuideOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-800 to-teal-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <BookOpen className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-100">
-                Lista A–Z Completa
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>1. Guia de Ingredientes A–Z</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
-                Busca de A a Z com como escolher, lavar, preparar, armazenar, utilizar, cuidados e interações.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 2: Guia de Medidas Caseiras */}
-          <button
-            onClick={() => setIsMeasuresGuideOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-amber-700 to-orange-850 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Scale className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-amber-100">
-                Fonte Grande
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>2. Guia de Medidas Caseiras</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-amber-100/90 leading-relaxed mt-1">
-                Tabela de conversão simples: colher de chá, sopa, xícara, copo, 100 ml, 250 ml e 1 litro.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 3: Técnicas Tradicionais */}
-          <button
-            onClick={() => setIsTechniquesOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-teal-800 to-cyan-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Flame className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-teal-100">
-                6 Métodos Tradicionais
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>3. Técnicas: Infusão, Decocção e mais</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-teal-100/90 leading-relaxed mt-1">
-                Infusão, Decocção, Maceração, Coagem, Armazenamento e Higienização passo a passo.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 4: Listas de Compras Práticas */}
-          <button
-            onClick={() => setIsShoppingListsOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-900 to-stone-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <ShoppingCart className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-200">
-                Marcação com Checkbox
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>4. Listas de Compras da Feira</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
-                Básica, Econômica, 7 dias e 30 dias por frutas, folhas, ervas, raízes e especiarias.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 5: Calendário de 30 Dias */}
-          <button
-            onClick={() => setIsCalendarOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-stone-850 to-stone-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Calendar className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/30">
-                Grade de 30 Dias
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>5. Calendário de 30 Dias</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-stone-200/90 leading-relaxed mt-1">
-                Grade simples com receitas sugeridas. Sugestão de organização, não é tratamento.
-              </p>
-            </div>
-          </button>
-        </div>
-      </section>
-
       {/* 1. Minha Conta */}
       <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
@@ -325,7 +189,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
         )}
       </section>
 
-      {/* 2. Minha Assinatura (Fase 7 - Requirement 6) */}
+      {/* 2. Minha Assinatura */}
       <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -496,17 +360,153 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </section>
       )}
 
-      {/* 3. Tema (Claro / Escuro / Automático) */}
+      {/* 4. Aparência: Tema (Claro / Escuro / Automático) */}
       <section className="p-5 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-1">
         <ThemeSelector />
       </section>
 
-      {/* 4. Tamanho do Texto */}
+      {/* 4. Aparência: Tamanho do Texto */}
       <section>
         <FontSizeControls />
       </section>
 
-      {/* 5. Suporte (Link Direto WhatsApp) */}
+      {/* ==================================================================== */}
+      {/* 5. MÓDULOS E GUIAS PRÁTICOS (cartões grandes) */}
+      {/* ==================================================================== */}
+      <section className="space-y-3.5">
+        <div>
+          <h2 className="text-[20px] sm:text-[22px] font-extrabold text-stone-900 dark:text-stone-100">
+            Módulos e Guias Práticos
+          </h2>
+          <p className="text-[14px] text-stone-600 dark:text-stone-400">
+            Técnicas, medidas, listas de feira e organização diária do Seu Neco
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3.5">
+          {/* CARTÃO 1: Guia de Ingredientes A–Z */}
+          <button
+            onClick={() => setIsIngredientGuideOpen(true)}
+            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-800 to-teal-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
+                <BookOpen className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-100">
+                Lista A–Z Completa
+              </span>
+            </div>
+            <div className="pt-3">
+              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
+                <span>1. Guia de Ingredientes A–Z</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
+                Busca de A a Z com como escolher, lavar, preparar, armazenar, utilizar, cuidados e interações.
+              </p>
+            </div>
+          </button>
+
+          {/* CARTÃO 2: Guia de Medidas Caseiras */}
+          <button
+            onClick={() => setIsMeasuresGuideOpen(true)}
+            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-amber-700 to-orange-850 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
+                <Scale className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-amber-100">
+                Fonte Grande
+              </span>
+            </div>
+            <div className="pt-3">
+              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
+                <span>2. Guia de Medidas Caseiras</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-[14px] text-amber-100/90 leading-relaxed mt-1">
+                Tabela de conversão simples: colher de chá, sopa, xícara, copo, 100 ml, 250 ml e 1 litro.
+              </p>
+            </div>
+          </button>
+
+          {/* CARTÃO 3: Técnicas Tradicionais */}
+          <button
+            onClick={() => setIsTechniquesOpen(true)}
+            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-teal-800 to-cyan-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
+                <Flame className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-teal-100">
+                6 Métodos Tradicionais
+              </span>
+            </div>
+            <div className="pt-3">
+              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
+                <span>3. Técnicas: Infusão, Decocção e mais</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-[14px] text-teal-100/90 leading-relaxed mt-1">
+                Infusão, Decocção, Maceração, Coagem, Armazenamento e Higienização passo a passo.
+              </p>
+            </div>
+          </button>
+
+          {/* CARTÃO 4: Listas de Compras Práticas */}
+          <button
+            onClick={() => setIsShoppingListsOpen(true)}
+            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-900 to-stone-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
+                <ShoppingCart className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-200">
+                Marcação com Checkbox
+              </span>
+            </div>
+            <div className="pt-3">
+              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
+                <span>4. Listas de Compras da Feira</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
+                Básica, Econômica, 7 dias e 30 dias por frutas, folhas, ervas, raízes e especiarias.
+              </p>
+            </div>
+          </button>
+
+          {/* CARTÃO 5: Calendário de 30 Dias */}
+          <button
+            onClick={() => setIsCalendarOpen(true)}
+            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-stone-850 to-stone-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
+                <Calendar className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/30">
+                Grade de 30 Dias
+              </span>
+            </div>
+            <div className="pt-3">
+              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
+                <span>5. Calendário de 30 Dias</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-[14px] text-stone-200/90 leading-relaxed mt-1">
+                Grade simples com receitas sugeridas. Sugestão de organização, não é tratamento.
+              </p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* 6. Suporte (Link Direto WhatsApp) */}
       <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300">
@@ -532,7 +532,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </a>
       </section>
 
-      {/* 6. Termos e Aviso Legal */}
+      {/* 7. Termos e Aviso Legal */}
       <section className="p-6 rounded-3xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3">
         <div className="flex items-center gap-2.5 text-stone-900 dark:text-stone-100">
           <ShieldCheck className="w-6 h-6 text-emerald-700 dark:text-emerald-400 shrink-0" />
