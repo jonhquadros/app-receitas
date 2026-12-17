@@ -12,6 +12,7 @@ import {
 export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   {
     id: 'alecrim',
+    slug: 'alecrim',
     nome_popular: 'Alecrim',
     nome_cientifico: 'Rosmarinus officinalis',
     categoria: 'folhas',
@@ -34,6 +35,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'boldo',
+    slug: 'boldo',
     nome_popular: 'Boldo-do-chile / Boldo-brasileiro',
     nome_cientifico: 'Peumus boldus / Plectranthus barbatus',
     categoria: 'folhas',
@@ -56,6 +58,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'camomila',
+    slug: 'camomila',
     nome_popular: 'Camomila',
     nome_cientifico: 'Matricaria chamomilla',
     categoria: 'ervas',
@@ -78,6 +81,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'canela',
+    slug: 'canela',
     nome_popular: 'Canela em casca (pau)',
     nome_cientifico: 'Cinnamomum verum',
     categoria: 'especiarias',
@@ -100,6 +104,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'capim-santo',
+    slug: 'capim-santo',
     nome_popular: 'Capim-santo / Capim-cidreira / Capim-limão',
     nome_cientifico: 'Cymbopogon citratus',
     categoria: 'folhas',
@@ -122,6 +127,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'carqueja',
+    slug: 'carqueja',
     nome_popular: 'Carqueja',
     nome_cientifico: 'Baccharis trimera',
     categoria: 'ervas',
@@ -144,6 +150,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'cravo-da-india',
+    slug: 'cravo-da-india',
     nome_popular: 'Cravo-da-índia',
     nome_cientifico: 'Syzygium aromaticum',
     categoria: 'especiarias',
@@ -166,6 +173,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'erva-doce',
+    slug: 'erva-doce',
     nome_popular: 'Erva-doce / Anis-verde',
     nome_cientifico: 'Pimpinella anisum',
     categoria: 'ervas',
@@ -188,6 +196,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'gengibre',
+    slug: 'gengibre',
     nome_popular: 'Gengibre',
     nome_cientifico: 'Zingiber officinale',
     categoria: 'raizes',
@@ -210,6 +219,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'hortela',
+    slug: 'hortela',
     nome_popular: 'Hortelã-comum / Hortelã-pimenta',
     nome_cientifico: 'Mentha spicata / Mentha piperita',
     categoria: 'folhas',
@@ -232,6 +242,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'louro',
+    slug: 'louro',
     nome_popular: 'Louro',
     nome_cientifico: 'Laurus nobilis',
     categoria: 'folhas',
@@ -254,6 +265,7 @@ export const INGREDIENT_GUIDE_DATA: IngredientGuideItem[] = [
   },
   {
     id: 'manjericao',
+    slug: 'manjericao',
     nome_popular: 'Manjericão',
     nome_cientifico: 'Ocimum basilicum',
     categoria: 'folhas',

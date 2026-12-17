@@ -64,3 +64,30 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.5);
 }
+
+/* Confirmacao ao salvar: o coração pulsa uma vez. Usado so logo depois de salvar. */
+@keyframes neco-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.neco-heart-pulse {
+  animation: neco-pulse 320ms ease-out;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Movimento reduzido: quem pede menos movimento no aparelho recebe transicoes praticamente instantaneas.
+   O spinner de carregamento continua girando, para a pessoa saber que o app esta trabalhando. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

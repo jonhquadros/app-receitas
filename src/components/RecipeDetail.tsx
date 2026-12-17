@@ -60,6 +60,8 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
   const [isTermsPrivacyOpen, setIsTermsPrivacyOpen] = useState(false);
 
   const favorited = isFavorite(recipe.id);
+  // true só logo depois de salvar, para o coração pulsar uma vez.
+  const [justSaved, setJustSaved] = useState(false);
 
   const toggleIngredientCheck = (index: number) => {
     setCheckedIngredients((prev) => ({
@@ -92,7 +94,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
 
           {/* Favorite Button */}
           <button
-            onClick={() => toggleFavorite(recipe.id)}
+            onClick={() => { if (!favorited) setJustSaved(true); toggleFavorite(recipe.id); }}
             className={`shrink-0 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded-2xl min-h-[52px] font-bold transition-all active:scale-95 ${
               favorited
                 ? 'bg-red-100 text-red-700 dark:bg-red-950/70 dark:text-red-300 border border-red-300 dark:border-red-800'
@@ -101,7 +103,8 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
             aria-label={favorited ? 'Remover receita dos favoritos' : 'Salvar receita nos favoritos'}
           >
             <Heart
-              className={`w-5 h-5 ${
+              onAnimationEnd={() => setJustSaved(false)}
+              className={`w-5 h-5 transition-colors duration-200 ${justSaved ? 'neco-heart-pulse' : ''} ${
                 favorited ? 'fill-red-500 text-red-500' : 'stroke-[2.2]'
               }`}
             />

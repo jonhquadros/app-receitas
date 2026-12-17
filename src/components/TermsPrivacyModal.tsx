@@ -83,25 +83,25 @@ export const TermsPrivacyModal: React.FC<TermsPrivacyModalProps> = ({
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 shrink-0" />
                 <span>
-                  <strong>Quais dados coletamos:</strong> Apenas o seu endereço de e-mail e nome (quando informado no cadastro) para autenticação e sincronização dos seus favoritos e tamanho de texto preferido.
+                  <strong>Quais dados coletamos:</strong> Nome e e-mail, para entrar e identificar a sua conta. Telefone, CPF ou CNPJ e endereço, somente para o pagamento da assinatura, enviados à operadora de pagamento. No aparelho, ficam salvos favoritos, tamanho da letra, tema e receitas recentes.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 shrink-0" />
                 <span>
-                  <strong>Não vendemos dados:</strong> Nós <strong>nunca vendemos, não alugamos e não compartilhamos</strong> seus dados pessoais com anunciantes, parceiros comerciais ou empresas de análise externa.
+                  <strong>Não vendemos dados:</strong> Nós <strong>nunca vendemos nem alugamos</strong> seus dados pessoais. Eles são compartilhados só com a operadora de pagamento (UvviPay), necessária para cobrar a assinatura, e com os serviços técnicos que mantêm o aplicativo.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 shrink-0" />
                 <span>
-                  <strong>Armazenamento seguro:</strong> Seus dados são protegidos por criptografia de ponta a ponta e controle restrito de acesso por banco de dados seguro.
+                  <strong>Armazenamento seguro:</strong> A comunicação com o aplicativo é criptografada e o acesso ao banco de dados é restrito. CPF, CNPJ e endereço não ficam guardados no nosso banco: são enviados à operadora de pagamento.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 shrink-0" />
                 <span>
-                  <strong>Seus direitos garantidos:</strong> Você tem o direito de solicitar a confirmação, correção de dados ou a <strong>exclusão completa e definitiva</strong> da sua conta e de todos os seus dados a qualquer momento, sem burocracia.
+                  <strong>Seus direitos garantidos:</strong> Você pode pedir a confirmação, a correção e a <strong>exclusão dos seus dados</strong> pelo WhatsApp de atendimento abaixo. Respondemos em até 15 dias, conforme a LGPD. A exclusão ainda é feita manualmente pela nossa equipe, não diretamente pelo app.
                 </span>
               </li>
             </ul>
@@ -140,7 +140,7 @@ export const TermsPrivacyModal: React.FC<TermsPrivacyModalProps> = ({
                   Como Solicitar o Reembolso
                 </h4>
                 <p className="text-[14px] text-stone-600 dark:text-stone-400 mt-0.5">
-                  Basta entrar em contato pelo nosso WhatsApp oficial de atendimento: <strong>+55 91 98571-9332</strong> informando o e-mail cadastrado. O estorno é processado imediatamente pela operadora de pagamento.
+                  Basta entrar em contato pelo nosso WhatsApp oficial de atendimento: <strong>+55 91 98571-9332</strong> informando o e-mail cadastrado. O estorno segue o prazo da operadora de pagamento.
                 </p>
               </div>
             </div>
