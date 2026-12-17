@@ -2,6 +2,13 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-15 — Aba Mais: conta unificada, guias compactos e contraste
+- "Minha Conta" e "Minha Assinatura" unificadas em um único card no topo. Mostra nome e e-mail, status da assinatura, plano, data (próxima cobrança ou acesso até) e as ações: ver planos, cancelar (com o mesmo pop-up de confirmação) e sair.
+- Texto incorreto corrigido: "sincronizar seus favoritos em múltiplos aparelhos" foi removido. Favoritos não são sincronizados.
+- Cards de guias compactos, com componente `GuideCard`. Altura cerca de um terço da anterior. Título e descrição mantidos.
+- Contraste corrigido: os cards 2 e 5 usavam classes de cor inexistentes no Tailwind (`to-orange-850`, `from-stone-850`). Sem elas, o gradiente não era aplicado e o texto claro ficava sobre fundo claro. Trocadas por `amber-800`/`orange-900` e `stone-800`/`stone-950`.
+- Validação: estrutura verificada (tags, chaves, parênteses e identificadores). Build pendente no ambiente local.
+
 ## 2026-12-15 — Ordem da aba Mais
 - Nova ordem: Minha Conta, Minha Assinatura, Painel administrador, Aparência (tema e tamanho do texto), Módulos e Guias, Suporte, Termos.
 - Mudança só de ordem dos blocos em `src/views/MoreView.tsx`. Código dos blocos idêntico ao anterior; apenas comentários de seção renumerados.

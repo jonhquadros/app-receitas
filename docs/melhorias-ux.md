@@ -91,3 +91,9 @@ Pelo print da aba Mais, em ordem de prioridade:
 3. **Estado da assinatura visível no topo (prioridade baixa).** A seção Minha Assinatura já mostra "Sem assinatura". Se a pessoa for assinante, um selo "Ativa até dd/mm" no topo da tela facilitaria a leitura. Depende de decisão de produto.
 
 Nenhuma dessas sugestões foi implementada.
+
+## Status das sugestões de 15/12/2026 (aprovadas)
+1. Contraste dos cards de guias: **implementado** (gradientes com cores válidas; contraste calculado entre 6,8:1 e 18:1).
+2. Altura dos cards: **implementado** (componente `GuideCard` compacto).
+3. Status da assinatura no topo: **implementado** (card unificado "Minha Conta" no topo da aba, com status e plano).
+Unificação de "Minha Conta" e "Minha Assinatura": **implementado**.

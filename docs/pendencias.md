@@ -47,7 +47,8 @@ Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não s�
 ## Melhorias de UX (ver melhorias-ux.md)
 - [x] Movimento reduzido implementado (testar no preview com a opção ligada no aparelho).
 - [x] Confirmação visual do favorito implementada (testar no preview).
-- [ ] Ordem da tela "Mais": subir "Minha Assinatura" para perto do topo? (a tela já é dividida em seções).
+- [x] Ordem da tela "Mais" aplicada: Minha Conta (unificada com Assinatura), Painel administrador, Aparência, Módulos e Guias, Suporte, Termos.
+- [ ] Testar a aba Mais no preview: card unificado logado e deslogado, pop-up de cancelamento, cards de guias em 390 px.
 - [ ] Foco e entrada dos modais (prioridade média).
 - [ ] Transição do cartão para a receita (opcional).
 

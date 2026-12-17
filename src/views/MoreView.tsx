@@ -34,6 +34,37 @@ interface MoreViewProps {
   onOpenPaywall?: () => void;
 }
 
+type GuideCardProps = {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  badge: string;
+  from: string;
+  to: string;
+  onOpen: () => void;
+};
+
+// Card compacto dos módulos e guias. Gradientes usam só cores válidas do Tailwind (contraste >= 4.5:1).
+const GuideCard: React.FC<GuideCardProps> = ({ icon: Icon, title, description, badge, from, to, onOpen }) => (
+  <button
+    type="button"
+    onClick={onOpen}
+    className={`group w-full text-left p-4 sm:p-5 rounded-2xl bg-linear-to-br ${from} ${to} text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex items-center gap-4 min-h-[88px]`}
+  >
+    <div className="p-2.5 rounded-xl bg-white/15 shrink-0">
+      <Icon className="w-5 h-5 stroke-[2.5]" />
+    </div>
+    <div className="min-w-0 flex-1 space-y-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-[18px] font-bold tracking-tight leading-snug">{title}</h3>
+        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">{badge}</span>
+      </div>
+      <p className="text-[14px] text-white/90 leading-snug line-clamp-2">{description}</p>
+    </div>
+    <ChevronRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
+  </button>
+);
+
 export const MoreView: React.FC<MoreViewProps> = ({
   onOpenAdmin,
   onSelectRecipeNumber,
@@ -116,59 +147,33 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </p>
       </div>
 
-      {/* 1. Minha Conta */}
-      <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
-        <div className="flex items-center justify-between">
+      {/* 1. Minha Conta (conta e assinatura unificadas) */}
+      <section className="p-5 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
               <User className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h2 className="text-[19px] font-bold text-stone-900 dark:text-stone-100">
-              Minha Conta
-            </h2>
+            <h2 className="text-[19px] font-bold text-stone-900 dark:text-stone-100">Minha Conta</h2>
           </div>
-
-          {user && (
-            <span
-              className={`text-[12px] font-bold px-3 py-1 rounded-full ${
-                isAdmin
-                  ? 'bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800'
-                  : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-              }`}
-            >
-              {isAdmin ? 'ADMINISTRADOR' : 'USUÁRIO'}
+          {user && isAdmin && (
+            <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+              ADMINISTRADOR
             </span>
           )}
         </div>
 
         {user ? (
-          <div className="space-y-3 pt-1">
-            <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-1">
-              <p className="text-[14px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-                E-mail conectado
-              </p>
-              <p className="text-[16px] font-semibold text-stone-900 dark:text-stone-100 break-all">
-                {user.email}
-              </p>
-              {profile?.nome && (
-                <p className="text-[14px] text-stone-600 dark:text-stone-400">
-                  Nome: <strong>{profile.nome}</strong>
-                </p>
-              )}
-            </div>
-
-            <button
-              onClick={handleSignOut}
-              className="w-full h-[50px] rounded-2xl bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-[15px] font-bold flex items-center justify-center gap-2 transition-colors active:scale-98"
-            >
-              <LogOut className="w-5 h-5 stroke-[2.2]" />
-              <span>Sair da Conta</span>
-            </button>
+          <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-1">
+            <p className="text-[17px] font-bold text-stone-900 dark:text-stone-100 truncate">
+              {profile?.nome || 'Minha conta'}
+            </p>
+            <p className="text-[14px] text-stone-600 dark:text-stone-400 break-all">{user.email}</p>
           </div>
         ) : (
-          <div className="space-y-3 pt-1">
-            <p className="text-[15px] text-stone-600 dark:text-stone-400 leading-relaxed">
-              Conecte-se para sincronizar seus favoritos em múltiplos aparelhos e gerenciar seus acessos.
+          <div className="space-y-3">
+            <p className="text-[15px] text-stone-700 dark:text-stone-300 leading-relaxed">
+              Entre na sua conta para acessar sua assinatura e as receitas.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
@@ -180,46 +185,33 @@ export const MoreView: React.FC<MoreViewProps> = ({
               </button>
               <button
                 onClick={() => handleOpenAuth('signup')}
-                className="h-[52px] rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-bold text-[15px] flex items-center justify-center gap-2 transition-colors active:scale-98"
+                className="h-[52px] rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-bold text-[15px] flex items-center justify-center transition-colors active:scale-98"
               >
                 <span>Criar Conta Gratuita</span>
               </button>
             </div>
           </div>
         )}
-      </section>
 
-      {/* 2. Minha Assinatura */}
-      <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-              <CreditCard className="w-5 h-5 stroke-[2.5]" />
+        {user && (
+          <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-2">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[13px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
+                Assinatura
+              </span>
+              <span
+                className={`text-[12px] font-bold px-3 py-1 rounded-full ${
+                  hasAccess
+                    ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+                    : isPastDue
+                    ? 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
+                    : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-400'
+                }`}
+              >
+                {statusLabel}
+              </span>
             </div>
-            <h2 className="text-[19px] font-bold text-stone-900 dark:text-stone-100">
-              Minha Assinatura
-            </h2>
-          </div>
-
-          <span
-            className={`text-[12px] font-bold px-3 py-1 rounded-full ${
-              hasAccess
-                ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
-                : isPastDue
-                ? 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
-                : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-400'
-            }`}
-          >
-            {statusLabel}
-          </span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-2">
-          <div className="flex items-baseline justify-between">
-            <span className="text-[14px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-              Plano Atual
-            </span>
-            <span className="text-[15px] font-bold text-stone-900 dark:text-stone-100">
+            <p className="text-[16px] font-bold text-stone-900 dark:text-stone-100">
               {isAdmin
                 ? 'Administrador (Acesso Irrestrito)'
                 : subscription?.manualOverride
@@ -229,20 +221,29 @@ export const MoreView: React.FC<MoreViewProps> = ({
                 : subscription?.plan === 'mensal'
                 ? `${PLANS.mensal.name} (${PLANS.mensal.priceFormatted}/mês)`
                 : 'Nenhum plano ativo'}
-            </span>
+            </p>
+            {hasAccess && subscription?.currentPeriodEnd && (
+              <p className="text-[14px] text-stone-600 dark:text-stone-400">
+                {subscription.status === 'canceled' ? 'Acesso até' : 'Próxima cobrança'}{' '}
+                <strong className="text-stone-900 dark:text-stone-100">
+                  {new Date(subscription.currentPeriodEnd).toLocaleDateString('pt-BR')}
+                </strong>
+              </p>
+            )}
           </div>
+        )}
 
-          {hasAccess && subscription?.currentPeriodEnd && (
-            <div className="flex items-baseline justify-between pt-1 border-t border-stone-200/60 dark:border-stone-800">
-              <span className="text-[14px] font-medium text-stone-500 dark:text-stone-400">
-                Próxima Cobrança / Validade:
-              </span>
-              <span className="text-[14px] font-semibold text-stone-800 dark:text-stone-200">
-                {new Date(subscription.currentPeriodEnd).toLocaleDateString('pt-BR')}
-              </span>
-            </div>
-          )}
-        </div>
+        {user && (
+          <div className="space-y-2.5">
+            {!hasAccess && (
+              <button
+                onClick={onOpenPaywall}
+                className="w-full min-h-[52px] rounded-2xl bg-[#0b8f68] hover:bg-[#0a7d5b] text-white font-bold text-[16px] flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+              >
+                <span>Ver planos e assinar</span>
+                <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            )}
 
         {canCancel && (
           <div className="space-y-3 pt-1">
@@ -320,14 +321,14 @@ export const MoreView: React.FC<MoreViewProps> = ({
           </div>
         )}
 
-        {!hasAccess && (
-          <button
-            onClick={onOpenPaywall}
-            className="w-full min-h-[50px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
-          >
-            <span>Ver Planos e Assinar</span>
-            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-          </button>
+
+            <button
+              onClick={handleSignOut}
+              className="w-full min-h-[44px] text-[15px] font-semibold text-stone-600 dark:text-stone-400 underline underline-offset-4 hover:text-stone-900 dark:hover:text-stone-200"
+            >
+              Sair da conta
+            </button>
+          </div>
         )}
       </section>
 
@@ -384,125 +385,51 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-3.5">
-          {/* CARTÃO 1: Guia de Ingredientes A–Z */}
-          <button
-            onClick={() => setIsIngredientGuideOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-800 to-teal-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <BookOpen className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-100">
-                Lista A–Z Completa
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>1. Guia de Ingredientes A–Z</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
-                Busca de A a Z com como escolher, lavar, preparar, armazenar, utilizar, cuidados e interações.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 2: Guia de Medidas Caseiras */}
-          <button
-            onClick={() => setIsMeasuresGuideOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-amber-700 to-orange-850 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Scale className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-amber-100">
-                Fonte Grande
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>2. Guia de Medidas Caseiras</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-amber-100/90 leading-relaxed mt-1">
-                Tabela de conversão simples: colher de chá, sopa, xícara, copo, 100 ml, 250 ml e 1 litro.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 3: Técnicas Tradicionais */}
-          <button
-            onClick={() => setIsTechniquesOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-teal-800 to-cyan-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Flame className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-teal-100">
-                6 Métodos Tradicionais
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>3. Técnicas: Infusão, Decocção e mais</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-teal-100/90 leading-relaxed mt-1">
-                Infusão, Decocção, Maceração, Coagem, Armazenamento e Higienização passo a passo.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 4: Listas de Compras Práticas */}
-          <button
-            onClick={() => setIsShoppingListsOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-emerald-900 to-stone-900 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <ShoppingCart className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-white/20 text-emerald-200">
-                Marcação com Checkbox
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>4. Listas de Compras da Feira</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-emerald-100/90 leading-relaxed mt-1">
-                Básica, Econômica, 7 dias e 30 dias por frutas, folhas, ervas, raízes e especiarias.
-              </p>
-            </div>
-          </button>
-
-          {/* CARTÃO 5: Calendário de 30 Dias */}
-          <button
-            onClick={() => setIsCalendarOpen(true)}
-            className="w-full text-left p-5 sm:p-6 rounded-3xl bg-linear-to-br from-stone-850 to-stone-950 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex flex-col justify-between min-h-[135px] group cursor-pointer"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="p-3 rounded-2xl bg-white/15 text-white backdrop-blur-xs">
-                <Calendar className="w-6 h-6 stroke-[2.5]" />
-              </div>
-              <span className="text-[12px] font-bold px-3 py-1 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/30">
-                Grade de 30 Dias
-              </span>
-            </div>
-            <div className="pt-3">
-              <h3 className="text-[20px] font-bold tracking-tight flex items-center justify-between">
-                <span>5. Calendário de 30 Dias</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </h3>
-              <p className="text-[14px] text-stone-200/90 leading-relaxed mt-1">
-                Grade simples com receitas sugeridas. Sugestão de organização, não é tratamento.
-              </p>
-            </div>
-          </button>
+                    <GuideCard
+            icon={BookOpen}
+            title="1. Guia de Ingredientes A–Z"
+            description="Busca de A a Z com como escolher, lavar, preparar, armazenar, utilizar, cuidados e interações."
+            badge="Lista A–Z Completa"
+            from="from-emerald-800"
+            to="to-teal-900"
+            onOpen={() => setIsIngredientGuideOpen(true)}
+          />
+          <GuideCard
+            icon={Scale}
+            title="2. Guia de Medidas Caseiras"
+            description="Tabela de conversão simples: colher de chá, sopa, xícara, copo, 100 ml, 250 ml e 1 litro."
+            badge="Fonte Grande"
+            from="from-amber-800"
+            to="to-orange-900"
+            onOpen={() => setIsMeasuresGuideOpen(true)}
+          />
+          <GuideCard
+            icon={Flame}
+            title="3. Técnicas: Infusão, Decocção e mais"
+            description="Infusão, Decocção, Maceração, Coagem, Armazenamento e Higienização passo a passo."
+            badge="6 Métodos Tradicionais"
+            from="from-teal-800"
+            to="to-cyan-950"
+            onOpen={() => setIsTechniquesOpen(true)}
+          />
+          <GuideCard
+            icon={ShoppingCart}
+            title="4. Listas de Compras da Feira"
+            description="Básica, Econômica, 7 dias e 30 dias por frutas, folhas, ervas, raízes e especiarias."
+            badge="Marcação com Checkbox"
+            from="from-emerald-900"
+            to="to-stone-900"
+            onOpen={() => setIsShoppingListsOpen(true)}
+          />
+          <GuideCard
+            icon={Calendar}
+            title="5. Calendário de 30 Dias"
+            description="Grade simples com receitas sugeridas. Sugestão de organização, não é tratamento."
+            badge="Grade de 30 Dias"
+            from="from-stone-800"
+            to="to-stone-950"
+            onOpen={() => setIsCalendarOpen(true)}
+          />
         </div>
       </section>
 
