@@ -121,18 +121,17 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
           </div>
         </div>
 
+        {/* Lei de Fitts: alvo grande (52 px) e largura total, logo acima dos cartões de plano */}
         {!user && (
-          <p className="text-[14px] text-emerald-200">
-            Já tem uma conta cadastrada?{' '}
-            <button
-              onClick={() => {
-                setIsAuthModalOpen(true);
-              }}
-              className="font-bold underline text-white hover:text-emerald-100"
-            >
-              Fazer login
-            </button>
-          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setIsAuthModalOpen(true);
+            }}
+            className="w-full min-h-[52px] rounded-2xl border-2 border-white/60 hover:border-white hover:bg-white/10 text-white font-bold text-[16px] flex items-center justify-center transition-colors"
+          >
+            Já tem conta? Fazer login
+          </button>
         )}
       </div>
 
