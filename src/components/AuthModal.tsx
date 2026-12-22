@@ -184,8 +184,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 disabled={loading}
                 className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-[#0b8f68] flex items-center justify-center gap-3 text-[18px] font-bold text-[#1E2220] shadow-sm hover:bg-stone-50 transition-colors disabled:opacity-60"
               >
-                {/* TODO antes de publicar: trocar pelo logo oficial do Google (public/brand/google-g.svg). */}
-                <span className="text-[22px] font-extrabold text-[#4285F4]" aria-hidden="true">G</span>
+                {/* Logo oficial do Google (public/brand/google-g.png, 40x40 px, exibido em 24 px). */}
+                <img src="/brand/google-g.png" alt="" aria-hidden="true" className="w-6 h-6 shrink-0" />
                 <span>{loading ? 'Abrindo o Google...' : 'Continuar com Google'}</span>
               </button>
             </div>

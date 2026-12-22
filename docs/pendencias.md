@@ -11,7 +11,7 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 
 ## Login
 - [x] Fase 2 concluída e validada no preview (Google, e-mail, selo, nome no perfil, redefinição de senha).
-- [ ] Trocar a letra "G" provisória pelo logo oficial do Google (`public/brand/google-g.svg`, do kit de botões do Google). *Cliente envia o arquivo.*
+- [x] Logo do Google aplicado (`public/brand/google-g.png`, enviado pelo cliente). Conferir no preview e confirmar a aparência com as diretrizes de marca do Google antes de publicar (ícone tem fundo cinza claro).
 - [ ] Publicar o app no Google Cloud (tela de consentimento em "Publicado"), depois dos testes. *Cliente.*
 
 ## Páginas legais
