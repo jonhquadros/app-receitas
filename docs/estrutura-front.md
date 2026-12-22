@@ -83,3 +83,6 @@ Não há testes automatizados no front. Ver [testes-e-ci.md](testes-e-ci.md).
 
 ## Tela Início (`HomeView.tsx`)
 Ordem atual (22/12/2026): saudação, busca, **Receita do dia**, Vistas recentemente, Explore por Categorias.
+
+## Tela de escolha do login (atual, 23/12/2026)
+A ilustração (`public/brand/login-paisagem.jpg`) é o fundo do modal, em tela cheia. Os botões "Continuar com Google" e "Continuar com e-mail" e o rodapé ficam sobre a parte inferior, com degradê para o creme do app.

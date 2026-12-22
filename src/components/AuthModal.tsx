@@ -145,21 +145,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   if (view === 'choose') {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs">
-        <div className="w-full max-w-md overflow-hidden rounded-3xl bg-[#FAF8F5] dark:bg-[#121413] shadow-2xl max-h-[92vh] flex flex-col">
-          {/* Metade superior: paisagem (390:422) */}
-          <div className="relative">
-            <img src="/brand/login-paisagem.jpg" alt="" className="block w-full h-auto" />
-            <button
-              onClick={onClose}
-              className="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 text-stone-800 hover:bg-white transition-colors"
-              aria-label="Fechar janela"
-            >
-              <X className="w-5 h-5 stroke-[2.5]" />
-            </button>
-          </div>
+        {/* Ilustração como fundo do modal; botões e textos sobre a parte inferior, com degradê para o creme */}
+        <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#FAF8F5] dark:bg-[#121413] shadow-2xl h-[min(88vh,680px)]">
+          <img
+            src="/brand/login-paisagem.jpg"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover object-top"
+          />
 
-          {/* Metade inferior: botoes */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-5">
+          <button
+            onClick={onClose}
+            className="absolute top-3 right-3 z-20 p-2.5 rounded-full bg-white/90 text-stone-800 hover:bg-white transition-colors"
+            aria-label="Fechar janela"
+          >
+            <X className="w-5 h-5 stroke-[2.5]" />
+          </button>
+
+          {/* Degradê de leitura: do creme sólido (embaixo) ao transparente (em cima) */}
+          <div className="absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#FAF8F5] via-[#FAF8F5]/95 to-transparent dark:from-[#121413] dark:via-[#121413]/95" />
+
+          <div className="absolute inset-x-0 bottom-0 z-10 p-5 space-y-4">
             {errorMessage && (
               <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-3 text-red-800 dark:text-red-300">
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600" />
@@ -200,7 +205,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </button>
             </div>
 
-            <footer className="pt-2 text-center text-[15px] text-stone-600 dark:text-stone-400">
+            <footer className="pt-1 text-center text-[15px] text-stone-600 dark:text-stone-400">
               <button type="button" onClick={() => setShowTerms(true)} className="min-h-[44px] px-2 underline underline-offset-2">
                 Política de Privacidade
               </button>

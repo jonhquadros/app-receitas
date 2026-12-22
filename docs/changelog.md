@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-23 — Login: ilustração como fundo do modal
+- Tela de escolha do login: a ilustração ocupa o modal inteiro (`object-cover`) e os botões e textos ficam sobre a parte inferior, com degradê para o creme. Nada é cortado e o espaço branco some. Arquivo: `AuthModal.tsx`.
+- Pendente: logo do Google. Arquivo informado pelo cliente (`icon google.png`), ainda não enviado à conversa.
+
 ## 2026-12-22 — Prévia removida e Home reordenada
 - Políticas de leitura de `recipes` e tabelas filhas recriadas sem `is_preview` (migration `remove_previa_publica_is_preview` e `politicas_previa_removida_case`, aplicadas). Visitantes não leem receitas. Assinante ativo e admin continuam com acesso. 350 receitas confirmadas no banco.
 - Código: removida a marcação de prévia em `recipeService.ts` e `recipe.ts`; importador grava `is_preview: false`.
