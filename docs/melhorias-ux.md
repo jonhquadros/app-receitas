@@ -97,3 +97,11 @@ Nenhuma dessas sugestões foi implementada.
 2. Altura dos cards: **implementado** (componente `GuideCard` compacto).
 3. Status da assinatura no topo: **implementado** (card unificado "Minha Conta" no topo da aba, com status e plano).
 Unificação de "Minha Conta" e "Minha Assinatura": **implementado**.
+
+## Status consolidado (15/12/2026)
+- Movimento reduzido: implementado (commit `6ad30d5`).
+- Confirmação do favorito: implementada (commit `6ad30d5`).
+- Ordem da aba Mais: implementada (commit `70b723e`).
+- Conta e assinatura unificadas, guias compactos e contraste: implementados (commit `7fbb98e`).
+- Botão de login da paywall pela lei de Fitts: implementado (commit `a139f4c`).
+- Pendências de UX: validar tudo no preview. Foco e entrada dos modais (prioridade média) e transição do cartão para a receita (opcional) ainda não foram feitos.

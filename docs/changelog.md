@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-15 — Paywall: botão de login pela lei de Fitts
+- Link "Fazer login" virou botão de largura total (52 px), logo abaixo dos benefícios e acima dos planos. Commit `a139f4c`.
+- Pendente: teste no preview.
+
 ## 2026-12-15 — Aba Mais: conta unificada, guias compactos e contraste
 - "Minha Conta" e "Minha Assinatura" unificadas em um único card no topo. Mostra nome e e-mail, status da assinatura, plano, data (próxima cobrança ou acesso até) e as ações: ver planos, cancelar (com o mesmo pop-up de confirmação) e sair.
 - Texto incorreto corrigido: "sincronizar seus favoritos em múltiplos aparelhos" foi removido. Favoritos não são sincronizados.

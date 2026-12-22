@@ -10,7 +10,7 @@
 | `HomeView.tsx` | Início: receitas em destaque e recentes. |
 | `SearchView.tsx` | Busca paginada por texto e categoria. |
 | `FavoritesView.tsx` | Receitas favoritadas do usuário. |
-| `MoreView.tsx` | Conta, assinatura, cancelamento (pop-up de confirmação), módulos extras, configurações. |
+| `MoreView.tsx` | Aba Mais, nesta ordem: 1) Minha Conta (conta e assinatura unificadas, com status, plano, data e ações: ver planos, cancelar com pop-up e sair); 2) Painel administrador; 3) Aparência (tema e tamanho do texto); 4) Módulos e Guias (cinco cards compactos, componente `GuideCard`); 5) Suporte; 6) Termos. |
 | `AdminView.tsx` | Painel administrativo (perfil admin). |
 
 ## Componentes (`src/components/`)
@@ -72,3 +72,11 @@ Regra de acesso no front: `hasAccess` vale para `active`, `trialing` e `canceled
 
 ## Testes
 Não há testes automatizados no front. Ver [testes-e-ci.md](testes-e-ci.md).
+
+## Tela de planos (`PaywallView.tsx`)
+- Lista de benefícios, botão "Já tem conta? Fazer login" (largura total, 52 px, logo acima dos planos) e dois cartões de plano: mensal (R$ 9,90) e anual (R$ 89,00).
+- O botão de login usa a lei de Fitts: alvo grande e próximo da área de decisão.
+
+## Componente de guia (`GuideCard`, em `MoreView.tsx`)
+- Card compacto com ícone, título, selo e descrição (até duas linhas).
+- Gradientes com cores válidas do Tailwind. Contraste do texto entre 6,8:1 e 18:1.

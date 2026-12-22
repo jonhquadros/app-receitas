@@ -1,6 +1,6 @@
 # Pendências para produção
 
-Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não só depois de publicar.
+Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não só depois de publicar.
 
 ## Pagamento (bloqueantes de teste)
 - [ ] **Pix da fatura de ponta a ponta.** Roteiro: `roteiro-testes-pagamento.md`, Teste 1. *Cliente realiza.*
@@ -49,6 +49,9 @@ Estado em 10/12/2026, commit `2724d3d`. Marcar [x] só depois de testar, não s�
 - [x] Confirmação visual do favorito implementada (testar no preview).
 - [x] Ordem da tela "Mais" aplicada: Minha Conta (unificada com Assinatura), Painel administrador, Aparência, Módulos e Guias, Suporte, Termos.
 - [ ] Testar a aba Mais no preview: card unificado logado e deslogado, pop-up de cancelamento, cards de guias em 390 px.
+- [ ] Testar o botão "Já tem conta? Fazer login" da tela de planos (Fitts, commit a139f4c).
+- [x] Contraste dos cards de guias corrigido (gradientes inválidos substituídos).
+- [x] Status da assinatura no topo (card unificado).
 - [ ] Foco e entrada dos modais (prioridade média).
 - [ ] Transição do cartão para a receita (opcional).
 
