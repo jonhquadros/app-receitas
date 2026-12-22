@@ -37,5 +37,7 @@ Formato: data, decisão, motivo e quem decidiu. Decisões técnicas e de produto
 
 | 2026-12-01 | Mockup de login gerado antes de qualquer alteração no código (Fase 2). | Seguir o planejamento: aprovar o visual antes de implementar. | Técnica |
 
+| nov/2026 | Prévia de receitas removida: visitantes não leem nenhuma receita. A coluna `is_preview` fica no banco, sem efeito. | Decisão do cliente (22/12/2026). Mais receitas serão adicionadas além de 350. | Cliente |
+
 ## Decisões pendentes
 Ver [pendencias.md](pendencias.md), seção "Decisões em aberto".

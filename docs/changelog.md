@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-22 — Prévia removida e Home reordenada
+- Políticas de leitura de `recipes` e tabelas filhas recriadas sem `is_preview` (migration `remove_previa_publica_is_preview` e `politicas_previa_removida_case`, aplicadas). Visitantes não leem receitas. Assinante ativo e admin continuam com acesso. 350 receitas confirmadas no banco.
+- Código: removida a marcação de prévia em `recipeService.ts` e `recipe.ts`; importador grava `is_preview: false`.
+- Home: card "Receita do dia" movido para acima de "Vistas recentemente".
+- Pendente: logo oficial do Google (arquivo do kit `signin-assets.zip`). Pendente: validar Home no preview.
+
 ## 2026-12-15 — Paywall: botão de login pela lei de Fitts
 - Link "Fazer login" virou botão de largura total (52 px), logo abaixo dos benefícios e acima dos planos. Commit `a139f4c`.
 - Pendente: teste no preview.

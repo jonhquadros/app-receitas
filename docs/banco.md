@@ -36,8 +36,9 @@ Projeto: `alvmzypczzwzotjnvflc`. Schema `public`. Colunas verificadas no banco e
 `subscriptions.stripe_customer_id` e `stripe_subscription_id` continuam no banco, sem uso. Não remover sem revisar o histórico de dados.
 
 ## Regras de acesso
-- Receitas com `is_preview = true` são legíveis por visitantes anônimos.
-- Demais receitas exigem usuário autenticado **com** `has_active_subscription(auth.uid())` (ou admin).
+- Receitas só são lidas por usuário autenticado **com** `has_active_subscription(auth.uid())` (assinante ativo ou admin). Visitantes não leem nenhuma receita.
+- Desde 22/12/2026, a coluna `is_preview` não libera mais leitura. Ela permanece no banco sem efeito.
+- Visitantes (`anon`) recebem erro de permissão ao consultar `recipes` (a função `has_active_subscription` não tem `EXECUTE` para `anon`). O app não faz essa consulta sem login.
 - Tabelas de pagamento só são acessadas pelo service role, dentro das Edge Functions e pelo pg_cron.
 
 ## Funções SQL (schema `public`)
@@ -87,6 +88,7 @@ Os arquivos ficam em `supabase/`. **Estão aplicados no banco** (conferido em `s
 | `migration_uvvipay_cleanup.sql` | Função `cleanup_uvvipay_tables` e agendamento pg_cron. Aplicada. | 12 |
 | `migration_uvvipay_acesso_cancelado.sql` | Redefine `has_active_subscription` para aceitar `canceled` até o fim do período. **Versão vigente.** Aplicada. | 13 |
 | `migration_google_login_nome.sql` | Redefine `handle_new_user_profile`: o nome vem de `nome`, `full_name`, `name` ou da parte do e-mail antes do `@`. Regra de primeira conta administradora mantida. Aplicada. | 14 |
+| `migration_remove_previa.sql` | Recria as políticas de leitura de `recipes` e das tabelas filhas sem a condição `is_preview`, usando `CASE` para não chamar `has_active_subscription` para `anon`. Aplicada em 22/12/2026. | 16 |
 | `migration_keepalive.sql` | Tabela `keepalive_log`, função `keepalive_ping()` e job `supabase-keepalive` (a cada 12 horas). Aplicada. | 15 |
 
 **Atenção à ordem:** `has_active_subscription` aparece em três migrations. A versão vigente é a da última (`migration_uvvipay_acesso_cancelado.sql`). Ao recriar o banco do zero, rodar as migrations na ordem da tabela, sem pular nenhuma.

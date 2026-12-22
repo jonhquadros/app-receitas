@@ -3,11 +3,11 @@
 Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não só depois de publicar.
 
 ## Pagamento (bloqueantes de teste)
-- [ ] **Pix da fatura de ponta a ponta.** Roteiro: `roteiro-testes-pagamento.md`, Teste 1. *Cliente realiza.*
+- [ ] **Pix da fatura de ponta a ponta.** (adiado pelo cliente em 22/12/2026) Roteiro: `roteiro-testes-pagamento.md`, Teste 1. *Cliente realiza.*
 - [ ] **Criação sem `grace_period_days`.** Se a UvviPay recusar, colocar `grace_period_days: 0`. *Cliente realiza.*
-- [ ] **Cancelamento pelo app na tela.** Roteiro, Teste 2. *Cliente realiza.*
-- [ ] **Estorno e chargeback reais.** Roteiro, Teste 3. *Cliente realiza.*
-- [ ] **Plano mensal da UvviPay em R$ 9,90** (está em R$ 0,20 de teste). Anual em R$ 89,00 conferido.
+- [ ] **Cancelamento pelo app na tela.** (adiado pelo cliente em 22/12/2026) Roteiro, Teste 2. *Cliente realiza.*
+- [ ] **Estorno e chargeback reais.** (adiado pelo cliente em 22/12/2026) Roteiro, Teste 3. *Cliente realiza.*
+- [x] **Plano mensal da UvviPay em R$ 9,90 confirmado pelo cliente em 22/12/2026.** Anual em R$ 89,00 conferido.
 
 ## Login
 - [x] Fase 2 concluída e validada no preview (Google, e-mail, selo, nome no perfil, redefinição de senha).
@@ -15,8 +15,8 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - [ ] Publicar o app no Google Cloud (tela de consentimento em "Publicado"), depois dos testes. *Cliente.*
 
 ## Páginas legais
-- [ ] Preencher em `public/termos.html` e `public/privacidade.html`: razão social, CNPJ, prazo de guarda dos dados, regra de reembolso após 7 dias, foro.
-- [ ] Revisão jurídica dos dois textos. Remover o aviso de rascunho.
+- [ ] (Em revisão. Não avançar por enquanto, pedido do cliente em 22/12/2026.) Preencher em `public/termos.html` e `public/privacidade.html`: razão social, CNPJ, prazo de guarda dos dados, regra de reembolso após 7 dias, foro.
+- [ ] (Em revisão. Não avançar por enquanto.) Revisão jurídica dos dois textos. Remover o aviso de rascunho.
 - [ ] Publicar. Endereços para o Google Cloud: `https://app-receitas-kappa.vercel.app/privacidade.html` e `/termos.html`.
 - [ ] Decidir se o app ganha a função de excluir a conta (hoje a exclusão é manual, pelo WhatsApp).
 
@@ -48,8 +48,8 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - [x] Movimento reduzido implementado (testar no preview com a opção ligada no aparelho).
 - [x] Confirmação visual do favorito implementada (testar no preview).
 - [x] Ordem da tela "Mais" aplicada: Minha Conta (unificada com Assinatura), Painel administrador, Aparência, Módulos e Guias, Suporte, Termos.
-- [ ] Testar a aba Mais no preview: card unificado logado e deslogado, pop-up de cancelamento, cards de guias em 390 px.
-- [ ] Testar o botão "Já tem conta? Fazer login" da tela de planos (Fitts, commit a139f4c).
+- [x] Testar a aba Mais no preview. Validado pelo cliente em 22/12/2026.
+- [x] Testar o botão "Já tem conta? Fazer login" da tela de planos (Fitts, commit a139f4c). Validado pelo cliente em 22/12/2026.
 - [x] Contraste dos cards de guias corrigido (gradientes inválidos substituídos).
 - [x] Status da assinatura no topo (card unificado).
 - [ ] Foco e entrada dos modais (prioridade média).
@@ -63,3 +63,8 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 5. Destaque do botão do Google na tela de login: confirmar a interpretação "neutro com borda `#0b8f68`".
 6. Marcação `is_preview` em 300 de 350 receitas: erro de cadastro ou intenção de produto?
 7. Ordem da tela "Mais": "Minha Assinatura" perto do topo ou mantida no lugar atual?
+
+## Decisões de 22/12/2026
+- Prévia de receitas: removida (ver decisoes.md). Migration `remove_previa` aplicada.
+- Mais receitas além de 350: planejado pelo cliente. O número de receitas exibido deve vir do banco, não de texto fixo.
+- Card "Receita do dia" movido para o topo da Início, acima de "Vistas recentemente". Validar no preview.

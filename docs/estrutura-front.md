@@ -80,3 +80,6 @@ Não há testes automatizados no front. Ver [testes-e-ci.md](testes-e-ci.md).
 ## Componente de guia (`GuideCard`, em `MoreView.tsx`)
 - Card compacto com ícone, título, selo e descrição (até duas linhas).
 - Gradientes com cores válidas do Tailwind. Contraste do texto entre 6,8:1 e 18:1.
+
+## Tela Início (`HomeView.tsx`)
+Ordem atual (22/12/2026): saudação, busca, **Receita do dia**, Vistas recentemente, Explore por Categorias.
