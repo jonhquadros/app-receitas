@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-24 — Login por e-mail e senha redesenhado
+- `AuthModal.tsx`: formulário de e-mail (entrar, criar conta e recuperar senha) com cabeçalho em faixa verde-escuro, igual ao checkout.
+- Rótulos em 16 px, botão "Entrar" com 56 px, links "Esqueci minha senha" e "Cadastre-se aqui" com área de toque de 44 px e texto de 16 px.
+- Não alterados: validações, envio, mensagens de erro, recuperação de senha e o fluxo da tela de escolha.
+- Pendente: teste no preview, nos dois tamanhos de tela.
+
 ## 2026-12-24 — Checkout redesenhado (mobile e desktop)
 - `PixCheckoutModal.tsx`: cabeçalho em faixa verde-escuro com nome do plano, preço em destaque (valor vindo de `PLANS`) e "Cancele quando quiser".
 - Três passos numerados: 1) Como você quer pagar, 2) Seus dados, 3) Endereço (só no Pix Automático, como antes).

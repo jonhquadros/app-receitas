@@ -223,32 +223,34 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-[#1E2220] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-        {/* Header with Close */}
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 tracking-wider uppercase">
-              {mode === 'signin'
-                ? 'Acesse sua conta'
-                : mode === 'signup'
-                ? 'Cadastro do Seu Neco'
-                : 'Recuperar Acesso'}
-            </span>
-            <h2 className="text-[22px] sm:text-[24px] font-bold text-stone-900 dark:text-stone-100">
-              {mode === 'signin'
-                ? 'Entrar no Aplicativo'
-                : mode === 'signup'
-                ? 'Criar Nova Conta'
-                : 'Esqueci Minha Senha'}
-            </h2>
+      <div className="w-full max-w-md bg-white dark:bg-[#1E2220] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+        {/* Cabeçalho em faixa verde-escuro (mesmo padrão do checkout) */}
+        <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 px-6 sm:px-8 pt-5 pb-6 rounded-t-3xl bg-emerald-950 text-white">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1">
+              <span className="block text-[14px] font-bold text-emerald-200 tracking-wider uppercase">
+                {mode === 'signin'
+                  ? 'Acesse sua conta'
+                  : mode === 'signup'
+                  ? 'Cadastro do Seu Neco'
+                  : 'Recuperar Acesso'}
+              </span>
+              <h2 className="text-[22px] sm:text-[24px] font-extrabold text-white">
+                {mode === 'signin'
+                  ? 'Entrar no Aplicativo'
+                  : mode === 'signup'
+                  ? 'Criar Nova Conta'
+                  : 'Esqueci Minha Senha'}
+              </h2>
+            </div>
+            <button
+              onClick={onClose}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-emerald-100 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Fechar janela"
+            >
+              <X className="w-5 h-5 stroke-[2.5]" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2.5 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
-            aria-label="Fechar janela"
-          >
-            <X className="w-5 h-5 stroke-[2.5]" />
-          </button>
         </div>
 
         {view === 'email' && (
@@ -280,7 +282,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'signup' && (
             <div className="space-y-1.5">
-              <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+              <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
                 Seu Nome (opcional)
               </label>
               <div className="relative">
@@ -297,7 +299,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <div className="space-y-1.5">
-            <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
               E-mail
             </label>
             <div className="relative">
@@ -317,7 +319,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {mode !== 'forgot' && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+                <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
                   Senha
                 </label>
                 {mode === 'signin' && (
@@ -328,7 +330,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       setErrorMessage(null);
                       setSuccessMessage(null);
                     }}
-                    className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[32px] px-1"
+                    className="text-[16px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
                   >
                     Esqueci minha senha
                   </button>
@@ -371,7 +373,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-[54px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[16px] flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all disabled:opacity-60"
+            className="w-full h-[56px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[17px] flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all disabled:opacity-60"
           >
             {loading ? (
               <span className="flex items-center gap-2">
@@ -409,7 +411,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setErrorMessage(null);
                   setSuccessMessage(null);
                 }}
-                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-1 inline-flex items-center"
+                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2 inline-flex items-center"
               >
                 Cadastre-se aqui
               </button>
@@ -424,7 +426,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setErrorMessage(null);
                   setSuccessMessage(null);
                 }}
-                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-1 inline-flex items-center"
+                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2 inline-flex items-center"
               >
                 Faça login
               </button>
@@ -437,7 +439,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setErrorMessage(null);
                 setSuccessMessage(null);
               }}
-              className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
+              className="text-[16px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
             >
               ← Voltar para a tela de login
             </button>
