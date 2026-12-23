@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-24 — Botão de login da paywall mais visível
+- Botão "Já tem conta? Fazer login" passou a ter fundo creme sólido e texto escuro, com contraste alto sobre o bloco verde escuro. Arquivo: `PaywallView.tsx`.
+- Pendente: conferir o nome do app na tela de consentimento do Google (aparece o domínio do Supabase).
+
 ## 2026-12-23 — Login: ilustração como fundo do modal
 - Tela de escolha do login: a ilustração ocupa o modal inteiro (`object-cover`) e os botões e textos ficam sobre a parte inferior, com degradê para o creme. Nada é cortado e o espaço branco some. Arquivo: `AuthModal.tsx`.
 - Logo oficial do Google aplicado: `public/brand/google-g.png` (enviado pelo cliente, 40 × 40 px, exibido em 24 px). Ícone com fundo cinza claro (`#F0F0F0`): conferir com as diretrizes de marca antes de publicar.

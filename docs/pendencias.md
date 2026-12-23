@@ -68,3 +68,7 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - Prévia de receitas: removida (ver decisoes.md). Migration `remove_previa` aplicada.
 - Mais receitas além de 350: planejado pelo cliente. O número de receitas exibido deve vir do banco, não de texto fixo.
 - Card "Receita do dia" movido para o topo da Início, acima de "Vistas recentemente". Validar no preview.
+
+## Login com Google: tela de consentimento
+- [ ] Conferir o **nome do app** em Google Cloud → Tela de consentimento OAuth. A tela de login do Google mostra "Prosseguir para alvmzypczzwzotjnvflc.supabase.co" em vez do nome do Seu Neco, o que indica que o nome pode não estar preenchido ou salvo.
+- Decisão de segurança: o endereço do projeto Supabase não é segredo (ele já aparece no bundle público do front). A proteção está no RLS e nas chaves privadas. Domínio personalizado do Supabase seria opcional, por ser recurso pago.

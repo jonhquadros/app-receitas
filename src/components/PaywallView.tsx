@@ -128,7 +128,7 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
             onClick={() => {
               setIsAuthModalOpen(true);
             }}
-            className="w-full min-h-[52px] rounded-2xl border-2 border-white/60 hover:border-white hover:bg-white/10 text-white font-bold text-[16px] flex items-center justify-center transition-colors"
+            className="w-full min-h-[52px] rounded-2xl bg-[#FAF8F5] hover:bg-white text-[#1E2220] font-bold text-[16px] flex items-center justify-center shadow-sm transition-colors"
           >
             Já tem conta? Fazer login
           </button>
