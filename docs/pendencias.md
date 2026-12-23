@@ -77,3 +77,15 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - Links de Política de Privacidade e Termos ficam vazios até a revisão jurídica (pedido do cliente). Não bloqueiam o teste.
 - Opcional (mais tarde): logotipo de 120 × 120 px, em JPG, PNG ou BMP, até 1 MB, para aparecer na tela de consentimento.
 - Decisão de segurança: o endereço do projeto Supabase não é segredo (já aparece no bundle público do front). A proteção está no RLS e nas chaves privadas. Domínio personalizado do Supabase seria opcional, por ser recurso pago.
+
+## Produção (verificado em 23/12/2026)
+- **Domínio de produção (`app-receitas-kappa.vercel.app`) serve a branch `main`**, último commit `8729742`. A branch `pagamento-uvvipay` ainda não foi mesclada.
+- **A `main` não consegue vender agora:** o `SubscriptionContext` chama `create-checkout-session` e o `PaymentStatusModal` chama `verify-checkout-session`. Essas funções foram desativadas (respondem 410) em 22/12/2026, como parte da remoção do Stripe. Ou seja, a produção atual não consegue assinar.
+- **A `main` ainda lê prévias (`is_preview`) para visitantes.** A migração de 22/12/2026 removeu esse acesso no banco. Visitantes podem receber erro de permissão em vez de receitas.
+- **O banco é compartilhado** entre desenvolvimento e produção. Não há ambiente separado. Migrations e funções publicadas já afetam a produção.
+- Migrar para produção = mesclar `pagamento-uvvipay` na `main` (PR #3). Antes:
+  - [ ] Aprovação explícita do cliente para mesclar.
+  - [ ] Teste do Pix da fatura feito no preview (envolve dinheiro real).
+  - [ ] Confirmar `APP_ALLOWED_ORIGINS` incluindo `https://app-receitas-kappa.vercel.app`.
+  - [ ] Confirmar a Site URL e as Redirect URLs do Supabase para o domínio de produção.
+  - [ ] Termos e política de privacidade publicados (LGPD e consentimento do Google). *Pausado pelo cliente; precisa ser retomado antes da migração.*

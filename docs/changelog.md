@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-23 — Diagnóstico de produção
+- Produção (`app-receitas-kappa.vercel.app`) serve a branch `main`, não `pagamento-uvvipay`.
+- Problema encontrado: a `main` chama as funções do Stripe desativadas em 22/12 (`create-checkout-session`, `verify-checkout-session`). A venda em produção está quebrada desde então.
+- Problema encontrado: a `main` lê prévias de receitas, que deixaram de ser liberadas no banco em 22/12.
+- Decisão pendente: mesclar `pagamento-uvvipay` na `main` (PR #3), com os pré-requisitos listados em `pendencias.md`.
+
 ## 2026-12-24 — Botão de login da paywall mais visível
 - Botão "Já tem conta? Fazer login" passou a ter fundo creme sólido e texto escuro, com contraste alto sobre o bloco verde escuro. Arquivo: `PaywallView.tsx`.
 - Pendente: conferir o nome do app na tela de consentimento do Google (aparece o domínio do Supabase).
