@@ -70,5 +70,10 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - Card "Receita do dia" movido para o topo da Início, acima de "Vistas recentemente". Validar no preview.
 
 ## Login com Google: tela de consentimento
-- [ ] Conferir o **nome do app** em Google Cloud → Tela de consentimento OAuth. A tela de login do Google mostra "Prosseguir para alvmzypczzwzotjnvflc.supabase.co" em vez do nome do Seu Neco, o que indica que o nome pode não estar preenchido ou salvo.
-- Decisão de segurança: o endereço do projeto Supabase não é segredo (ele já aparece no bundle público do front). A proteção está no RLS e nas chaves privadas. Domínio personalizado do Supabase seria opcional, por ser recurso pago.
+- [x] Diagnóstico (23/12/2026, pela tela Branding do Google Cloud): o nome do app está como `receitas-seu-neco` e o campo "Página inicial do aplicativo" está **vazio**. Sem página inicial, o Google mostra o domínio de redirecionamento ("Prosseguir para alvmzypczzwzotjnvflc.supabase.co").
+- [ ] Preencher **Página inicial do aplicativo** com `https://app-receitas-kappa.vercel.app` (domínio já autorizado na lista).
+- [ ] Trocar o **nome do app** para `Seu Neco` (hoje `receitas-seu-neco`). Salvar.
+- [ ] Aguardar alguns minutos e testar de novo o login com Google no preview.
+- Links de Política de Privacidade e Termos ficam vazios até a revisão jurídica (pedido do cliente). Não bloqueiam o teste.
+- Opcional (mais tarde): logotipo de 120 × 120 px, em JPG, PNG ou BMP, até 1 MB, para aparecer na tela de consentimento.
+- Decisão de segurança: o endereço do projeto Supabase não é segredo (já aparece no bundle público do front). A proteção está no RLS e nas chaves privadas. Domínio personalizado do Supabase seria opcional, por ser recurso pago.
