@@ -226,8 +226,18 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
   };
 
   const inputClass =
-    'w-full min-h-[48px] px-3.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-[16px] text-stone-900 dark:text-stone-100';
-  const labelClass = 'block text-[15px] font-bold text-stone-800 dark:text-stone-200 mb-1';
+    'w-full min-h-[54px] px-3.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-[16px] text-stone-900 dark:text-stone-100';
+  const labelClass = 'block text-[16px] font-bold text-stone-800 dark:text-stone-200 mb-1';
+
+  // Título numerado de cada passo (1 Como pagar, 2 Seus dados, 3 Endereço)
+  const stepTitle = (n: number, text: string) => (
+    <div className="flex items-center gap-3">
+      <span className="w-8 h-8 shrink-0 rounded-full bg-emerald-950 text-white text-[16px] font-extrabold flex items-center justify-center">
+        {n}
+      </span>
+      <span className="text-[18px] font-extrabold text-stone-900 dark:text-stone-100">{text}</span>
+    </div>
+  );
 
   const optionClass = (selected: boolean, disabled = false) =>
     [
@@ -250,29 +260,33 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-stone-900 p-6 shadow-xl space-y-5"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 id="pix-checkout-title" className="text-[22px] font-extrabold text-stone-900 dark:text-stone-100">
+        <div className="-mx-6 -mt-6 px-6 pt-5 pb-6 rounded-t-3xl bg-emerald-950 text-white space-y-2">
+          <div className="flex items-start justify-between gap-3">
+            <h2 id="pix-checkout-title" className="text-[22px] font-extrabold text-white">
               {step === 'done' ? 'Assinatura confirmada' : `Assinar ${PLANS[plan].name}`}
             </h2>
-            <p className="text-[15px] text-stone-600 dark:text-stone-400">
-              {PLANS[plan].priceFormatted} {PLANS[plan].period}
-            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar"
+              className="min-h-[44px] min-w-[44px] text-emerald-100 hover:text-white font-bold text-[18px]"
+            >
+              ✕
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar"
-            className="min-h-[44px] min-w-[44px] text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 font-bold text-[18px]"
-          >
-            ✕
-          </button>
+          <p className="text-[32px] font-extrabold leading-tight">
+            {PLANS[plan].priceFormatted}{' '}
+            <span className="text-[16px] font-semibold text-emerald-100">{PLANS[plan].period}</span>
+          </p>
+          <p className="text-[16px] text-emerald-100">Cancele quando quiser.</p>
         </div>
 
         {step === 'form' && (
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <section className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-3">
+              {stepTitle(1, 'Como você quer pagar?')}
             <fieldset className="space-y-3">
-              <legend className={labelClass}>Como você quer pagar?</legend>
+              <legend className="sr-only">Como você quer pagar?</legend>
 
               <label className={optionClass(method === 'pix_automatic')}>
                 <input
@@ -284,6 +298,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
                 />
                 <span>
                   <span className={optionTitleClass}>Pix Automático</span>
+                  <span className="block text-[14px] font-bold text-emerald-800 dark:text-emerald-300">Mais prático</span>
                   <span className={optionTextClass}>
                     Você autoriza uma vez e a renovação é cobrada sozinha. Não precisa lembrar de pagar.
                   </span>
@@ -306,26 +321,18 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
                 </span>
               </label>
 
-              <label className={optionClass(false, true)} aria-disabled="true">
-                <input type="radio" name="pix-method" className="mt-1 w-5 h-5" disabled />
-                <span>
-                  <span className={optionTitleClass}>
-                    Cartão de crédito{' '}
-                    <span className="ml-1 px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-800 text-[12px] font-bold text-stone-700 dark:text-stone-300">
-                      Em breve
-                    </span>
-                  </span>
-                  <span className={optionTextClass}>Ainda não está disponível.</span>
-                </span>
-              </label>
+              <p className="text-[15px] text-stone-600 dark:text-stone-400">Cartão de crédito: em breve</p>
             </fieldset>
+            </section>
 
+            <section className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-4">
+              {stepTitle(2, 'Seus dados')}
             <div>
               <label htmlFor="pix-name" className={labelClass}>Nome completo</label>
               <input id="pix-name" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
             </div>
             <div>
-              <label htmlFor="pix-phone" className={labelClass}>Telefone com DDD</label>
+              <label htmlFor="pix-phone" className={labelClass}>Celular com DDD</label>
               <input id="pix-phone" type="tel" inputMode="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="11 98765-4321" />
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -341,8 +348,11 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
                 <input id="pix-doc" inputMode="numeric" className={inputClass} value={docNumber} onChange={(e) => setDocNumber(e.target.value)} />
               </div>
             </div>
+            </section>
             {method === 'pix_automatic' && (
               <>
+                <section className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-4">
+                {stepTitle(3, 'Endereço')}
                 <div className="grid grid-cols-3 gap-3">
                   <div className="col-span-1">
                     <label htmlFor="pix-zip" className={labelClass}>CEP</label>
@@ -377,6 +387,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
                     <input id="pix-state" maxLength={2} className={inputClass} value={address.state} onChange={(e) => setAddr('state', e.target.value)} />
                   </div>
                 </div>
+                </section>
               </>
             )}
 
@@ -398,9 +409,9 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[52px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[17px] disabled:opacity-50"
+              className="w-full min-h-[56px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[17px] disabled:opacity-50"
             >
-              {submitting ? 'Gerando Pix...' : 'Gerar código Pix'}
+              {submitting ? 'Gerando Pix...' : `Gerar código Pix · ${PLANS[plan].priceFormatted}`}
             </button>
           </form>
         )}

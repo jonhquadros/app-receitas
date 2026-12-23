@@ -2,6 +2,15 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-24 — Checkout redesenhado (mobile e desktop)
+- `PixCheckoutModal.tsx`: cabeçalho em faixa verde-escuro com nome do plano, preço em destaque (valor vindo de `PLANS`) e "Cancele quando quiser".
+- Três passos numerados: 1) Como você quer pagar, 2) Seus dados, 3) Endereço (só no Pix Automático, como antes).
+- "Mais prático" no Pix Automático. Cartão de crédito reduzido a uma linha: "em breve".
+- Campos com 54 px de altura e rótulos em 16 px. "Telefone com DDD" passou a ser "Celular com DDD".
+- Botão principal: "Gerar código Pix · [valor do plano]", com 56 px de altura.
+- Não alterados: integração com a UvviPay, validações, estados, campos do formulário (incluindo seletor CPF/CNPJ) e texto de autorização.
+- Pendente: build local (`npm.cmd run build`) e teste no preview, nos dois tamanhos de tela.
+
 ## 2026-12-23 — Diagnóstico de produção
 - Produção (`app-receitas-kappa.vercel.app`) serve a branch `main`, não `pagamento-uvvipay`.
 - Problema encontrado: a `main` chama as funções do Stripe desativadas em 22/12 (`create-checkout-session`, `verify-checkout-session`). A venda em produção está quebrada desde então.
