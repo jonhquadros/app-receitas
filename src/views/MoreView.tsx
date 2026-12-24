@@ -129,10 +129,11 @@ export const MoreView: React.FC<MoreViewProps> = ({
     setIsAuthModalOpen(true);
   };
 
-  const handleSignOut = async () => {
-    if (window.confirm('Tem certeza de que deseja sair da sua conta?')) {
-      await signOut();
-    }
+  // Pop-up próprio do app (no lugar da caixa nativa do navegador, que mostrava o endereço do site).
+  const [signOutOpen, setSignOutOpen] = useState(false);
+  const confirmSignOut = async () => {
+    setSignOutOpen(false);
+    await signOut();
   };
 
   return (
@@ -323,11 +324,52 @@ export const MoreView: React.FC<MoreViewProps> = ({
 
 
             <button
-              onClick={handleSignOut}
+              onClick={() => setSignOutOpen(true)}
               className="w-full min-h-[44px] text-[15px] font-semibold text-stone-600 dark:text-stone-400 underline underline-offset-4 hover:text-stone-900 dark:hover:text-stone-200"
             >
               Sair da conta
             </button>
+          </div>
+        )}
+
+        {signOutOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs"
+            onClick={() => setSignOutOpen(false)}
+          >
+            <div
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="signout-title"
+              className="w-full max-w-sm overflow-hidden rounded-3xl bg-white dark:bg-[#1E2220] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="bg-rose-700 px-6 py-5 flex items-center gap-3 text-white">
+                <LogOut className="w-7 h-7 stroke-[2.5] shrink-0" />
+                <span className="text-[14px] font-extrabold uppercase tracking-wider">Atenção</span>
+              </div>
+              <div className="p-6 space-y-6">
+                <h2 id="signout-title" className="text-[22px] font-extrabold text-stone-900 dark:text-stone-100">
+                  Deseja sair da sua conta?
+                </h2>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSignOutOpen(false)}
+                    className="min-h-[56px] rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 font-bold text-[18px] transition-colors"
+                  >
+                    Não
+                  </button>
+                  <button
+                    type="button"
+                    onClick={confirmSignOut}
+                    className="min-h-[56px] rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-[18px] transition-colors"
+                  >
+                    Sim
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </section>
