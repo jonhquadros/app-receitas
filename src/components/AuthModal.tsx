@@ -1,6 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Eye, EyeOff, Lock, Mail, User, X, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, User, X, ArrowRight, CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
+import { TermsPrivacyModal } from './TermsPrivacyModal';
+
+const LAST_METHOD_KEY = 'neco_last_login_method';
+
+const readLastMethod = (): 'google' | 'email' | null => {
+  try {
+    const v = localStorage.getItem(LAST_METHOD_KEY);
+    return v === 'google' || v === 'email' ? v : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeLastMethod = (m: 'google' | 'email') => {
+  try {
+    localStorage.setItem(LAST_METHOD_KEY, m);
+  } catch {
+    // Armazenamento indisponível: o selo simplesmente não aparece.
+  }
+};
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -13,9 +33,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
   initialMode = 'signin',
 }) => {
-  const { signIn, signUp, resetPassword } = useAuth();
+  const { signIn, signUp, resetPassword, signInWithGoogle } = useAuth();
 
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
+  // Tela inicial: escolha de método (sem abas). E-mail vira uma etapa própria.
+  // Todas as entradas (Início, Mais, planos) começam na tela de escolha.
+  const [view, setView] = useState<'choose' | 'email'>('choose');
+
+  // A cada abertura, o modal volta à tela de escolha com o modo pedido pela entrada.
+  useEffect(() => {
+    if (isOpen) {
+      setView('choose');
+      setMode(initialMode);
+      setErrorMessage(null);
+      setSuccessMessage(null);
+    }
+  }, [isOpen, initialMode]);
+  const [showTerms, setShowTerms] = useState(false);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,6 +78,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (res.error) {
           setErrorMessage(res.error);
         } else {
+          writeLastMethod('email');
           onClose();
         }
       } else if (mode === 'signup') {
@@ -93,35 +128,140 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-[#1E2220] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-        {/* Header with Close */}
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 tracking-wider uppercase">
-              {mode === 'signin'
-                ? 'Acesse sua conta'
-                : mode === 'signup'
-                ? 'Cadastro do Seu Neco'
-                : 'Recuperar Acesso'}
-            </span>
-            <h2 className="text-[22px] sm:text-[24px] font-bold text-stone-900 dark:text-stone-100">
-              {mode === 'signin'
-                ? 'Entrar no Aplicativo'
-                : mode === 'signup'
-                ? 'Criar Nova Conta'
-                : 'Esqueci Minha Senha'}
-            </h2>
-          </div>
+  const handleGoogle = async () => {
+    setErrorMessage(null);
+    setLoading(true);
+    // Marca antes do redirecionamento, porque a página sai do app.
+    writeLastMethod('google');
+    const res = await signInWithGoogle();
+    if (res.error) {
+      setErrorMessage(res.error);
+      setLoading(false);
+    }
+  };
+
+  const lastMethod = readLastMethod();
+
+  if (view === 'choose') {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs">
+        {/* Ilustração como fundo do modal; botões e textos sobre a parte inferior, com degradê para o creme */}
+        <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#FAF8F5] dark:bg-[#121413] shadow-2xl h-[min(88vh,680px)]">
+          <img
+            src="/brand/login-paisagem.jpg"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover object-top"
+          />
+
           <button
             onClick={onClose}
-            className="p-2.5 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
+            className="absolute top-3 right-3 z-20 p-2.5 rounded-full bg-white/90 text-stone-800 hover:bg-white transition-colors"
             aria-label="Fechar janela"
           >
             <X className="w-5 h-5 stroke-[2.5]" />
           </button>
+
+          {/* Degradê de leitura: do creme sólido (embaixo) ao transparente (em cima) */}
+          <div className="absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#FAF8F5] via-[#FAF8F5]/95 to-transparent dark:from-[#121413] dark:via-[#121413]/95" />
+
+          <div className="absolute inset-x-0 bottom-0 z-10 p-5 space-y-4">
+            {errorMessage && (
+              <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-3 text-red-800 dark:text-red-300">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600" />
+                <p className="text-[16px] leading-snug">{errorMessage}</p>
+              </div>
+            )}
+
+            <div className="relative">
+              {lastMethod === 'google' && (
+                <span className="absolute -top-3 right-4 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
+                  Último usado
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleGoogle}
+                disabled={loading}
+                className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-[#0b8f68] flex items-center justify-center gap-3 text-[18px] font-bold text-[#1E2220] shadow-sm hover:bg-stone-50 transition-colors disabled:opacity-60"
+              >
+                {/* Logo oficial do Google (public/brand/google-g.png, 40x40 px, exibido em 24 px). */}
+                <img src="/brand/google-g.png" alt="" aria-hidden="true" className="w-6 h-6 shrink-0" />
+                <span>{loading ? 'Abrindo o Google...' : 'Continuar com Google'}</span>
+              </button>
+            </div>
+
+            <div className="relative flex justify-center">
+              {lastMethod === 'email' && (
+                <span className="absolute -top-3 right-0 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
+                  Último usado
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => { setErrorMessage(null); setMode('signin'); setView('email'); }}
+                className="min-h-[48px] px-4 text-[18px] font-semibold text-[#1E2220] underline underline-offset-4"
+              >
+                Continuar com e-mail
+              </button>
+            </div>
+
+            <footer className="pt-1 text-center text-[15px] text-stone-600 dark:text-stone-400">
+              <button type="button" onClick={() => setShowTerms(true)} className="min-h-[44px] px-2 underline underline-offset-2">
+                Política de Privacidade
+              </button>
+              <span aria-hidden="true"> · </span>
+              <button type="button" onClick={() => setShowTerms(true)} className="min-h-[44px] px-2 underline underline-offset-2">
+                Termos de Uso
+              </button>
+            </footer>
+          </div>
         </div>
+        <TermsPrivacyModal isOpen={showTerms} onClose={() => setShowTerms(false)} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="w-full max-w-md bg-white dark:bg-[#1E2220] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+        {/* Cabeçalho em faixa verde-escuro (mesmo padrão do checkout) */}
+        <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 px-6 sm:px-8 pt-5 pb-6 rounded-t-3xl bg-emerald-950 text-white">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1">
+              <span className="block text-[14px] font-bold text-emerald-200 tracking-wider uppercase">
+                {mode === 'signin'
+                  ? 'Acesse sua conta'
+                  : mode === 'signup'
+                  ? 'Cadastro do Seu Neco'
+                  : 'Recuperar Acesso'}
+              </span>
+              <h2 className="text-[22px] sm:text-[24px] font-extrabold text-white">
+                {mode === 'signin'
+                  ? 'Entrar no Aplicativo'
+                  : mode === 'signup'
+                  ? 'Criar Nova Conta'
+                  : 'Esqueci Minha Senha'}
+              </h2>
+            </div>
+            <button
+              onClick={onClose}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-emerald-100 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Fechar janela"
+            >
+              <X className="w-5 h-5 stroke-[2.5]" />
+            </button>
+          </div>
+        </div>
+
+        {view === 'email' && (
+          <button
+            type="button"
+            onClick={() => { setErrorMessage(null); setSuccessMessage(null); setView('choose'); }}
+            className="-mt-2 inline-flex items-center gap-2 min-h-[44px] text-[16px] font-semibold text-stone-700 dark:text-stone-300"
+          >
+            <ArrowLeft className="w-5 h-5" /> Voltar
+          </button>
+        )}
 
         {/* Feedback Messages */}
         {errorMessage && (
@@ -142,7 +282,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'signup' && (
             <div className="space-y-1.5">
-              <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+              <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
                 Seu Nome (opcional)
               </label>
               <div className="relative">
@@ -159,7 +299,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <div className="space-y-1.5">
-            <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
               E-mail
             </label>
             <div className="relative">
@@ -179,7 +319,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {mode !== 'forgot' && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[14px] font-bold text-stone-700 dark:text-stone-300">
+                <label className="text-[16px] font-bold text-stone-700 dark:text-stone-300">
                   Senha
                 </label>
                 {mode === 'signin' && (
@@ -190,7 +330,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       setErrorMessage(null);
                       setSuccessMessage(null);
                     }}
-                    className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[32px] px-1"
+                    className="text-[16px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
                   >
                     Esqueci minha senha
                   </button>
@@ -233,7 +373,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-[54px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[16px] flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all disabled:opacity-60"
+            className="w-full h-[56px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[17px] flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all disabled:opacity-60"
           >
             {loading ? (
               <span className="flex items-center gap-2">
@@ -271,7 +411,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setErrorMessage(null);
                   setSuccessMessage(null);
                 }}
-                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-1 inline-flex items-center"
+                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2 inline-flex items-center"
               >
                 Cadastre-se aqui
               </button>
@@ -286,7 +426,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setErrorMessage(null);
                   setSuccessMessage(null);
                 }}
-                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-1 inline-flex items-center"
+                className="font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2 inline-flex items-center"
               >
                 Faça login
               </button>
@@ -299,7 +439,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setErrorMessage(null);
                 setSuccessMessage(null);
               }}
-              className="text-[14px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
+              className="text-[16px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline min-h-[44px] px-2"
             >
               ← Voltar para a tela de login
             </button>

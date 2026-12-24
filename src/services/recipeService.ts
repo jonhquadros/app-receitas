@@ -57,7 +57,6 @@ export function mapDbRecipeToUi(dbItem: any): Recipe {
     seuNecoTips: seuNecoTips.length > 0 ? seuNecoTips : dbItem.seuNecoTips || [],
     attention: dbItem.atencao,
     isRecipeOfDay: dbItem.numero === 4,
-    isPreview: Boolean(dbItem.is_preview) || dbItem.numero === 4 || dbItem.numero === 1 || dbItem.numero === 2,
   };
 }
 

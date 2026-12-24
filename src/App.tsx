@@ -16,10 +16,10 @@ import { RecipeDetail } from './components/RecipeDetail';
 import { FirstOpeningDisclaimerModal } from './components/FirstOpeningDisclaimerModal';
 import { PaywallView } from './components/PaywallView';
 import { PastDueWarningBanner } from './components/PastDueWarningBanner';
-import { PaymentStatusModal } from './components/PaymentStatusModal';
 import { SubscriptionProvider, useSubscription } from './context/SubscriptionContext';
 import { Leaf, ArrowLeft } from 'lucide-react';
 import { InstallPwaGate } from './components/InstallPwaGate';
+import { NewPasswordModal } from './components/NewPasswordModal';
 
 function AppContent() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -45,7 +45,7 @@ function AppContent() {
   const handlingPopStateRef = useRef(false);
 
   const { addRecentRecipe } = useRecentRecipes();
-  const { user, loading: authLoading, isAdmin } = useAuth();
+  const { user, loading: authLoading, isAdmin, recoveryPending } = useAuth();
   const { hasAccess, loading: subscriptionLoading } = useSubscription();
   const [recipesLoading, setRecipesLoading] = useState<boolean>(false);
 
@@ -333,6 +333,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#121413] text-stone-900 dark:text-stone-100 transition-colors duration-200 antialiased font-sans selection:bg-emerald-200 dark:selection:bg-emerald-900">
+      {recoveryPending && <NewPasswordModal />}
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#1E2220]/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800/80 px-4 py-2.5 shadow-2xs">
         <div className="max-w-2xl mx-auto flex items-center justify-between min-h-[52px]">
@@ -469,17 +470,6 @@ function AppContent() {
       <InstallPwaGate />
 
       <FirstOpeningDisclaimerModal />
-
-      {/* Modal de Sucesso ou Cancelamento de Pagamento */}
-      <PaymentStatusModal
-        onGoToRecipes={() => {
-          setShowPaywallManual(false);
-          handleTabChange('home');
-        }}
-        onRetryPayment={() => {
-          setShowPaywallManual(true);
-        }}
-      />
     </div>
   );
 }

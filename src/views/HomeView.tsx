@@ -131,6 +131,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       )}
 
+      {/* Featured Recipe Of The Day */}
+      {recipeOfDay && (
+        <div className="space-y-2">
+          <h2 className="text-[20px] font-bold text-stone-900 dark:text-stone-100 px-1">
+            Receita do dia
+          </h2>
+          <RecipeCard recipe={recipeOfDay} onSelect={onSelectRecipe} featured />
+        </div>
+      )}
+
       {/* SEÇÃO 5: Receitas vistas recentemente (últimas 5) */}
       {recentRecipes.length > 0 && (
         <div className="space-y-3">
@@ -173,16 +183,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             ))}
           </div>
-        </div>
-      )}
-
-      {/* Featured Recipe Of The Day */}
-      {recipeOfDay && (
-        <div className="space-y-2">
-          <h2 className="text-[20px] font-bold text-stone-900 dark:text-stone-100 px-1">
-            Receita do dia
-          </h2>
-          <RecipeCard recipe={recipeOfDay} onSelect={onSelectRecipe} featured />
         </div>
       )}
 
