@@ -336,6 +336,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </button>
                 )}
               </div>
+              {mode === 'signup' && (
+                <p className="text-[15px] text-stone-600 dark:text-stone-400 -mt-1">
+                  Crie uma senha com pelo menos 6 letras ou números.
+                </p>
+              )}
               <div className="relative">
                 <Lock className="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
@@ -387,7 +392,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </>
             ) : mode === 'signup' ? (
               <>
-                <span>Cadastrar Gratuitamente</span>
+                <span>Criar minha conta</span>
                 <ArrowRight className="w-5 h-5 stroke-[2.5]" />
               </>
             ) : (

@@ -22,6 +22,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Mensagem exibida quando o e-mail já tem conta (o AuthModal oferece o botão "Entrar com este e-mail").
+export const EMAIL_EXISTS_MESSAGE = 'Este e-mail já tem conta no Seu Neco.';
+
+// Traduz os erros do Supabase Auth para português simples.
+export function traduzirErroAuth(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes('already registered') || m.includes('already been registered')) return EMAIL_EXISTS_MESSAGE;
+  if (m.includes('password should be at least')) return 'Crie uma senha com pelo menos 6 letras ou números.';
+  if (m.includes('invalid login credentials')) return 'E-mail ou senha incorretos. Confira e tente de novo.';
+  if (m.includes('email not confirmed')) return 'Confirme seu e-mail antes de entrar. Procure a mensagem na sua caixa de entrada.';
+  if (m.includes('invalid email')) return 'Digite um e-mail válido, por exemplo: nome@exemplo.com';
+  return msg;
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -206,7 +220,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               'Limite temporário de cadastros atingido no Supabase. Aguarde alguns instantes ou faça login.',
           };
         }
-        return { error: error.message };
+        return { error: traduzirErroAuth(error.message) };
       }
 
       if (data.user) {

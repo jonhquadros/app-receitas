@@ -75,9 +75,9 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
   };
 
   const supportWhatsappUrl = `https://wa.me/5591985719332?text=${encodeURIComponent(
-    `Olá Seu Neco! Já realizei o pagamento da assinatura com o e-mail ${
+    `Olá Seu Neco! Tenho uma dúvida sobre o aplicativo. Meu e-mail é ${
       user?.email || '[meu e-mail]'
-    } e gostaria de liberar o meu acesso.`
+    }.`
   )}`;
 
   return (
@@ -133,6 +133,14 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
             Já tem conta? Fazer login
           </button>
         )}
+
+        {/* Garantia visível antes de pagar (CDC, art. 49) */}
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-950 dark:text-emerald-100">
+          <span className="text-[22px] leading-none" aria-hidden="true">🛡️</span>
+          <p className="text-[16px] leading-snug">
+            <strong>7 dias de garantia:</strong> se não gostar, devolvemos seu dinheiro. É só chamar no WhatsApp.
+          </p>
+        </div>
       </div>
 
       {/* DOIS CARTÕES GRANDES: MENSAL E ANUAL */}
