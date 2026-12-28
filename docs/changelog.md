@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-28 — Pagamento: confiança e plano no cadastro
+- `PixCheckoutModal.tsx`: nome pré-preenchido do perfil; frases explicando CPF/CNPJ e celular; garantia de 7 dias, liberação automática e WhatsApp antes do botão.
+- `AuthModal.tsx`: nova prop `planLabel`, mostra o plano e o preço no cadastro.
+- `PaywallView.tsx`: passa o plano escolhido ao cadastro. Importa `PLANS`.
+- Pendente: teste no preview.
+
 ## 2026-12-28 — Fluxo de compra: status das correções
 - Validado no preview: cadastro leva direto ao pagamento, Pix a cada renovação como padrão, pagamento sem endereço, Pix Automático com endereço, guias bloqueados.
 - Criado `docs/fluxo-compra-status.md` com o status de cada item do documento de correções (P0, P1 e P2).

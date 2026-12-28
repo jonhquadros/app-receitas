@@ -19,7 +19,7 @@ const POLL_TIMEOUT_MS = 15 * 60 * 1000;
 const emptyAddress = { zip_code: '', street: '', street_number: '', neighborhood: '', city: '', state: '' };
 
 export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan, onClose }) => {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { createSubscription, checkSubscriptionStatus } = useSubscription();
   const checkRef = useRef(checkSubscriptionStatus);
   checkRef.current = checkSubscriptionStatus;
@@ -56,9 +56,9 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
       setCopied(false);
       setChecking(false);
       setCepStatus('idle');
-      setName(user?.user_metadata?.full_name ?? '');
+      setName(profile?.nome || user?.user_metadata?.full_name || '');
     }
-  }, [isOpen, user]);
+  }, [isOpen, user, profile]);
 
   // Gera a imagem do QR Code a partir do texto copia e cola devolvido pela UvviPay
   useEffect(() => {
@@ -361,6 +361,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
             <div>
               <label htmlFor="pix-phone" className={labelClass}>Celular com DDD</label>
               <input id="pix-phone" type="tel" inputMode="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="11 98765-4321" />
+              <p className="text-[14px] text-stone-600 dark:text-stone-400 -mt-1">Usamos para contato sobre sua assinatura.</p>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div className="col-span-1">
@@ -372,6 +373,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
               </div>
               <div className="col-span-2">
                 <label htmlFor="pix-doc" className={labelClass}>{docType === 'cpf' ? 'Número do CPF' : 'Número do CNPJ'}</label>
+                <p className="text-[14px] text-stone-600 dark:text-stone-400 -mt-1">{docType === 'cpf' ? 'Pedimos o CPF porque o banco exige para gerar o Pix.' : 'Pedimos o CNPJ porque o banco exige para gerar o Pix.'}</p>
                 <input id="pix-doc" inputMode="numeric" className={inputClass} value={docNumber} onChange={(e) => setDocNumber(e.target.value)} />
               </div>
             </div>
@@ -433,6 +435,11 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
               </p>
             )}
 
+            <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-2 text-[16px] leading-relaxed text-emerald-950 dark:text-emerald-100">
+              <p><strong>7 dias de garantia:</strong> se não gostar, devolvemos seu dinheiro.</p>
+              <p><strong>Depois do pagamento confirmado</strong>, suas receitas são liberadas automaticamente.</p>
+              <p>Precisa de ajuda? <a href="https://wa.me/5591985719332" target="_blank" rel="noreferrer" className="font-bold underline">Fale no WhatsApp</a>.</p>
+            </div>
             <button
               type="submit"
               disabled={submitting}

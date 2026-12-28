@@ -15,6 +15,7 @@ import {
 import { Recipe } from '../types/recipe';
 import { useAuth } from '../context/AuthContext';
 import { useSubscription } from '../context/SubscriptionContext';
+import { PLANS } from '../types/subscription';
 import { AuthModal } from './AuthModal';
 import { PixCheckoutModal } from './PixCheckoutModal';
 
@@ -307,6 +308,11 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
         initialMode="signup"
+        planLabel={
+          pendingCheckoutPlan
+            ? `Assinatura ${PLANS[pendingCheckoutPlan].name} · ${PLANS[pendingCheckoutPlan].priceFormatted} ${PLANS[pendingCheckoutPlan].period}`
+            : undefined
+        }
       />
     </div>
   );

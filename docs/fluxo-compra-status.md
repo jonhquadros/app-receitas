@@ -8,13 +8,13 @@ Legenda: **Feito** (no commit e validado pelo cliente) · **Parcial** · **Pende
 
 | # | Item | Status | Observação |
 |---|------|--------|------------|
-| 1 | Cadastro leva direto ao pagamento do plano escolhido | **Feito** (validado) | Falta o passo a passo no topo do pagamento ("1. Conta criada ✓ → 2. Pagamento no Pix → 3. Receitas liberadas"). Aguarda aprovação do texto. |
-| 2 | Reduzir campos do pagamento Pix | **Parcial** | Padrão agora é Pix a cada renovação, sem endereço (validado). Falta pré-preencher nome e e-mail da conta. |
-| 3 | Explicar renovação e cancelamento na tela de pagar | **Pendente** | Texto a montar conforme o comportamento de cada forma de Pix. Aguarda aprovação. |
-| 4 | Garantia de 7 dias visível antes de pagar | **Parcial** | Visível na tela de planos. Falta no modal de pagamento. |
+| 1 | Cadastro leva direto ao pagamento do plano escolhido | **Feito** (validado) | Passo a passo no topo do pagamento aplicado (commit `90cad1f`), pendente de teste. |
+| 2 | Reduzir campos do pagamento Pix | **Feito** (pendente de teste) | Padrão Pix a cada renovação, sem endereço (validado). Nome pré-preenchido do perfil. O pagamento não tem campo de e-mail. CPF e celular com frase explicativa. |
+| 3 | Explicar renovação e cancelamento na tela de pagar | **Feito** (pendente de teste) | Texto muda conforme a forma de Pix escolhida. Revisão jurídica junto com os termos. |
+| 4 | Garantia de 7 dias visível antes de pagar | **Feito** (pendente de teste) | Na tela de planos e no modal de pagamento. |
 | 5 | Erro de e-mail já cadastrado em português | **Parcial** | Mensagem traduzida. Falta o botão "Entrar com este e-mail". |
 | 6 | Regra da senha antes de enviar | **Parcial** | Dica aparece no cadastro. Falta validação enquanto digita. |
-| 7 | Botão de cadastro sem "grátis" | **Parcial** | Botão agora diz "Criar minha conta". Falta repetir plano e preço no topo do cadastro. |
+| 7 | Botão de cadastro sem "grátis" | **Feito** (pendente de teste) | Botão "Criar minha conta" e plano com preço no topo do cadastro. |
 | 8 | Conteúdo bloqueado não parece quebrado | **Feito** (validado) | Guias bloqueados abrem tela de bloqueio com "Ver planos". Sem receitas de amostra (decisão do cliente). Falta o aviso "Olá, [nome]..." no paywall logado. |
 | 9 | Link público final, sem proteção da Vercel | **Pendente** | Configuração no Vercel, feita pelo cliente. |
 | 10 | Consistência de preço e número de receitas | **Pendente** | Código correto: R$ 9,90, R$ 89,00 e 350 receitas. Conferir no preview. |

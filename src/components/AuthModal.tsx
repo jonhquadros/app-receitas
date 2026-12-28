@@ -26,12 +26,15 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialMode?: 'signin' | 'signup' | 'forgot';
+  // Plano escolhido antes do cadastro (ex.: "Assinatura Mensal · R$ 9,90 /mês"). Mostrado só no cadastro.
+  planLabel?: string;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
   initialMode = 'signin',
+  planLabel,
 }) => {
   const { signIn, signUp, resetPassword, signInWithGoogle } = useAuth();
 
@@ -242,6 +245,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   ? 'Criar Nova Conta'
                   : 'Esqueci Minha Senha'}
               </h2>
+              {mode === 'signup' && planLabel && (
+                <p className="text-[16px] font-semibold text-emerald-100 pt-1">
+                  {planLabel}. Você paga no Pix no próximo passo.
+                </p>
+              )}
             </div>
             <button
               onClick={onClose}
