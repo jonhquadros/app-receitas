@@ -279,6 +279,22 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
             <span className="text-[16px] font-semibold text-emerald-100">{PLANS[plan].period}</span>
           </p>
           <p className="text-[16px] text-emerald-100">Cancele quando quiser.</p>
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 pt-2 text-[14px] font-semibold text-emerald-100" aria-label="Etapas do pagamento">
+            <li className="flex items-center gap-1.5">
+              <span className="w-6 h-6 rounded-full bg-white text-emerald-950 text-[13px] font-extrabold flex items-center justify-center">✓</span>
+              Conta criada
+            </li>
+            <li aria-hidden="true">→</li>
+            <li className="flex items-center gap-1.5">
+              <span className="w-6 h-6 rounded-full bg-white text-emerald-950 text-[13px] font-extrabold flex items-center justify-center">2</span>
+              Pagamento no Pix
+            </li>
+            <li aria-hidden="true">→</li>
+            <li className="flex items-center gap-1.5">
+              <span className="w-6 h-6 rounded-full bg-white/20 text-white text-[13px] font-extrabold flex items-center justify-center">3</span>
+              Receitas liberadas
+            </li>
+          </ol>
         </div>
 
         {step === 'form' && (
@@ -322,6 +338,18 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
 
               <p className="text-[15px] text-stone-600 dark:text-stone-400">Cartão de crédito: em breve</p>
             </fieldset>
+            <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-2 text-[16px] leading-relaxed text-stone-800 dark:text-stone-200">
+              {method === 'pix_cycle' ? (
+                <>
+                  <p><strong>Renovação:</strong> todo mês enviamos um novo código Pix para você pagar. Se a renovação não for paga, o acesso fica pausado até o pagamento.</p>
+                </>
+              ) : (
+                <>
+                  <p><strong>Renovação:</strong> você autoriza uma vez no app do seu banco. Depois, as renovações são pagas sozinhas, todo mês, por Pix.</p>
+                </>
+              )}
+              <p><strong>Cancelamento:</strong> em Mais → Minha Conta → Cancelar assinatura. Você mantém o acesso até o fim do período já pago.</p>
+            </div>
             </section>
 
             <section className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-4">
