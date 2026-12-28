@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-28 — Fluxo de compra: status das correções
+- Validado no preview: cadastro leva direto ao pagamento, Pix a cada renovação como padrão, pagamento sem endereço, Pix Automático com endereço, guias bloqueados.
+- Criado `docs/fluxo-compra-status.md` com o status de cada item do documento de correções (P0, P1 e P2).
+- Pendente: passo a passo no pagamento (item 1), texto de renovação e cancelamento (item 3), itens 9 e 10 (cliente), itens 11 a 22.
+
 ## 2026-12-24 — Login por e-mail e senha redesenhado
 - `AuthModal.tsx`: formulário de e-mail (entrar, criar conta e recuperar senha) com cabeçalho em faixa verde-escuro, igual ao checkout.
 - Rótulos em 16 px, botão "Entrar" com 56 px, links "Esqueci minha senha" e "Cadastre-se aqui" com área de toque de 44 px e texto de 16 px.

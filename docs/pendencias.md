@@ -89,3 +89,11 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
   - [ ] Confirmar `APP_ALLOWED_ORIGINS` incluindo `https://app-receitas-kappa.vercel.app`.
   - [ ] Confirmar a Site URL e as Redirect URLs do Supabase para o domínio de produção.
   - [ ] Termos e política de privacidade publicados (LGPD e consentimento do Google). *Pausado pelo cliente; precisa ser retomado antes da migração.*
+
+## Correções do fluxo de compra (ver fluxo-compra-status.md)
+- [x] Cadastro leva direto ao pagamento; Pix a cada renovação como padrão; guias bloqueados; garantia de 7 dias; mensagens em português.
+- [ ] Passo a passo no topo do pagamento (item 1). Aguarda aprovação do texto.
+- [ ] Texto de renovação e cancelamento por forma de Pix (item 3). Aguarda aprovação.
+- [ ] Endereço público sem proteção da Vercel (item 9). Cliente.
+- [ ] Conferir preço e número de receitas no preview (item 10). Cliente.
+- [ ] Itens 11 a 22 do documento de correções.
