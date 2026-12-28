@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Lock,
   Sparkles,
@@ -35,10 +35,21 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [selectedPlanForAuth, setSelectedPlanForAuth] = useState<'mensal' | 'anual'>('anual');
   const [checkoutPlan, setCheckoutPlan] = useState<'mensal' | 'anual' | null>(null);
+  // Plano escolhido por quem ainda não tem conta: após o cadastro/login, segue direto para o pagamento.
+  const [pendingCheckoutPlan, setPendingCheckoutPlan] = useState<'mensal' | 'anual' | null>(null);
+
+  useEffect(() => {
+    if (user && pendingCheckoutPlan) {
+      setIsAuthModalOpen(false);
+      setCheckoutPlan(pendingCheckoutPlan);
+      setPendingCheckoutPlan(null);
+    }
+  }, [user, pendingCheckoutPlan]);
 
   const handleSubscribe = (plan: 'mensal' | 'anual') => {
     if (!user) {
       setSelectedPlanForAuth(plan);
+      setPendingCheckoutPlan(plan);
       setIsAuthModalOpen(true);
       return;
     }

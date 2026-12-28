@@ -131,6 +131,12 @@ export const MoreView: React.FC<MoreViewProps> = ({
 
   // Pop-up próprio do app (no lugar da caixa nativa do navegador, que mostrava o endereço do site).
   const [signOutOpen, setSignOutOpen] = useState(false);
+  // Guias bloqueados: quem não tem acesso vê uma tela de bloqueio, sem receitas de amostra.
+  const [lockedOpen, setLockedOpen] = useState(false);
+  const openGuide = (open: () => void) => () => {
+    if (hasAccess || isAdmin) open();
+    else setLockedOpen(true);
+  };
   const confirmSignOut = async () => {
     setSignOutOpen(false);
     await signOut();
@@ -434,7 +440,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
             badge="Lista A–Z Completa"
             from="from-emerald-800"
             to="to-teal-900"
-            onOpen={() => setIsIngredientGuideOpen(true)}
+            onOpen={openGuide(() => setIsIngredientGuideOpen(true))}
           />
           <GuideCard
             icon={Scale}
@@ -443,7 +449,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
             badge="Fonte Grande"
             from="from-amber-800"
             to="to-orange-900"
-            onOpen={() => setIsMeasuresGuideOpen(true)}
+            onOpen={openGuide(() => setIsMeasuresGuideOpen(true))}
           />
           <GuideCard
             icon={Flame}
@@ -452,7 +458,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
             badge="6 Métodos Tradicionais"
             from="from-teal-800"
             to="to-cyan-950"
-            onOpen={() => setIsTechniquesOpen(true)}
+            onOpen={openGuide(() => setIsTechniquesOpen(true))}
           />
           <GuideCard
             icon={ShoppingCart}
@@ -461,7 +467,7 @@ export const MoreView: React.FC<MoreViewProps> = ({
             badge="Marcação com Checkbox"
             from="from-emerald-900"
             to="to-stone-900"
-            onOpen={() => setIsShoppingListsOpen(true)}
+            onOpen={openGuide(() => setIsShoppingListsOpen(true))}
           />
           <GuideCard
             icon={Calendar}
@@ -470,10 +476,51 @@ export const MoreView: React.FC<MoreViewProps> = ({
             badge="Grade de 30 Dias"
             from="from-stone-800"
             to="to-stone-950"
-            onOpen={() => setIsCalendarOpen(true)}
+            onOpen={openGuide(() => setIsCalendarOpen(true))}
           />
         </div>
       </section>
+
+      {lockedOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs"
+          onClick={() => setLockedOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="locked-title"
+            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#1E2220] p-6 shadow-2xl space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="locked-title" className="text-[22px] font-extrabold text-stone-900 dark:text-stone-100">
+              Este guia faz parte do Acesso Completo.
+            </h2>
+            <p className="text-[16px] text-stone-700 dark:text-stone-300">
+              Assine para liberar todos os guias e receitas.
+            </p>
+            <div className="grid grid-cols-1 gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setLockedOpen(false);
+                  onOpenPaywall?.();
+                }}
+                className="min-h-[56px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[18px] transition-colors"
+              >
+                Ver planos
+              </button>
+              <button
+                type="button"
+                onClick={() => setLockedOpen(false)}
+                className="min-h-[48px] text-[16px] font-semibold text-stone-700 dark:text-stone-300 underline underline-offset-4"
+              >
+                Agora não
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 6. Suporte (Link Direto WhatsApp) */}
       <section className="p-6 rounded-3xl bg-white dark:bg-[#1E2220] border border-stone-200 dark:border-stone-800 shadow-xs space-y-3">

@@ -26,7 +26,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
   const [checking, setChecking] = useState(false);
 
   const [step, setStep] = useState<Step>('form');
-  const [method, setMethod] = useState<PixMethod>('pix_automatic');
+  const [method, setMethod] = useState<PixMethod>('pix_cycle');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [docType, setDocType] = useState<'cpf' | 'cnpj'>('cpf');
@@ -49,7 +49,7 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
     if (isOpen) {
       requestIdRef.current = crypto.randomUUID();
       setStep('form');
-      setMethod('pix_automatic');
+      setMethod('pix_cycle');
       setError(null);
       setPixCode(null);
       setQrImage(null);
@@ -288,23 +288,6 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
             <fieldset className="space-y-3">
               <legend className="sr-only">Como você quer pagar?</legend>
 
-              <label className={optionClass(method === 'pix_automatic')}>
-                <input
-                  type="radio"
-                  name="pix-method"
-                  className="mt-1 w-5 h-5"
-                  checked={method === 'pix_automatic'}
-                  onChange={() => setMethod('pix_automatic')}
-                />
-                <span>
-                  <span className={optionTitleClass}>Pix Automático</span>
-                  <span className="block text-[14px] font-bold text-emerald-800 dark:text-emerald-300">Mais prático</span>
-                  <span className={optionTextClass}>
-                    Você autoriza uma vez e a renovação é cobrada sozinha. Não precisa lembrar de pagar.
-                  </span>
-                </span>
-              </label>
-
               <label className={optionClass(method === 'pix_cycle')}>
                 <input
                   type="radio"
@@ -317,6 +300,22 @@ export const PixCheckoutModal: React.FC<PixCheckoutModalProps> = ({ isOpen, plan
                   <span className={optionTitleClass}>Pix a cada renovação</span>
                   <span className={optionTextClass}>
                     Você paga um novo Pix a cada renovação do plano, sem autorização automática.
+                  </span>
+                </span>
+              </label>
+
+              <label className={optionClass(method === 'pix_automatic')}>
+                <input
+                  type="radio"
+                  name="pix-method"
+                  className="mt-1 w-5 h-5"
+                  checked={method === 'pix_automatic'}
+                  onChange={() => setMethod('pix_automatic')}
+                />
+                <span>
+                  <span className={optionTitleClass}>Pix Automático</span>
+                  <span className={optionTextClass}>
+                    Você autoriza uma vez e a renovação é cobrada sozinha. Não precisa lembrar de pagar.
                   </span>
                 </span>
               </label>
