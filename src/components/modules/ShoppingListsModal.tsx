@@ -9,6 +9,7 @@ import {
   FolderOpen,
 } from 'lucide-react';
 import { SHOPPING_LISTS_DATA } from '../../data/extraModulesData';
+import { MinhaListaTab } from './MinhaListaTab';
 import {
   ShoppingListPlan,
   ShoppingListCategory,
@@ -35,7 +36,8 @@ export const ShoppingListsModal: React.FC<ShoppingListsModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  const [selectedPlan, setSelectedPlan] = useState<ShoppingListPlan>('basica');
+  // 'minha' = Minha lista (ingredientes das receitas); demais = modelos prontos.
+  const [selectedPlan, setSelectedPlan] = useState<ShoppingListPlan | 'minha'>('minha');
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -124,6 +126,17 @@ export const ShoppingListsModal: React.FC<ShoppingListsModalProps> = ({
 
         {/* Plan Tabs Selector */}
         <div className="px-4 py-3 bg-stone-100/80 dark:bg-stone-900/60 border-b border-stone-200 dark:border-stone-800 overflow-x-auto scrollbar-none flex items-center gap-2">
+          <button
+            key="minha"
+            onClick={() => setSelectedPlan('minha')}
+            className={`px-3.5 py-2 rounded-xl text-[14px] font-bold whitespace-nowrap transition-all ${
+              selectedPlan === 'minha'
+                ? 'bg-emerald-700 text-white shadow-xs dark:bg-emerald-600'
+                : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700'
+            }`}
+          >
+            Minha lista
+          </button>
           {SHOPPING_LISTS_DATA.map((plan) => {
             const isActive = plan.id === selectedPlan;
             return (
@@ -143,6 +156,11 @@ export const ShoppingListsModal: React.FC<ShoppingListsModalProps> = ({
         </div>
 
         {/* Content Body */}
+        {selectedPlan === 'minha' ? (
+          <div className="flex-1 overflow-y-auto">
+            <MinhaListaTab />
+          </div>
+        ) : (
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {/* Header da Lista e Progresso */}
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800/80 shadow-2xs space-y-2">
@@ -236,6 +254,7 @@ export const ShoppingListsModal: React.FC<ShoppingListsModalProps> = ({
             })}
           </div>
         </div>
+        )}
       </div>
     </div>
   );

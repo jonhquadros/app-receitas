@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Uma só lista de compras
+- A lista das receitas virou a aba "Minha lista", dentro do módulo "Listas de Compras" (aberta por padrão). Os modelos prontos (básica, econômica, 7 e 30 dias) continuam nas outras abas.
+- Marcação de comprados na própria lista, com contagem "X de Y comprados". Remover item e limpar com confirmação.
+- Um só card em Módulos e Guias ("4. Listas de Compras"). O card separado e o modal extra foram removidos (`MinhaListaModal.tsx`).
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Títulos em caixa normal e lista de compras
 - Aprovado: títulos exibidos em caixa normal (`recipeService.ts`). O banco não foi alterado.
 - Lista de compras: botão "Adicionar à lista de compras" na receita. Os ingredientes vão para a lista guardada no aparelho (`utils/minhaLista.ts`), visível no card "Minha lista de compras" em Módulos e Guias (`MinhaListaModal.tsx`). Não repete ingrediente da mesma receita.

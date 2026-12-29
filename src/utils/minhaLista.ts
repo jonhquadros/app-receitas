@@ -1,5 +1,5 @@
 // Lista de compras do usuário, guardada no aparelho (localStorage).
-export type ItemLista = { id: string; texto: string; receita: string };
+export type ItemLista = { id: string; texto: string; receita: string; comprado?: boolean };
 
 const CHAVE = 'neco_minha_lista';
 
@@ -42,4 +42,9 @@ export function removerItem(id: string): void {
 
 export function limparLista(): void {
   salvar([]);
+}
+
+// Marca ou desmarca um ingrediente como comprado.
+export function alternarComprado(id: string): void {
+  salvar(lerLista().map((i) => (i.id === id ? { ...i, comprado: !i.comprado } : i)));
 }

@@ -3,7 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { ThemeSelector } from '../components/ThemeSelector';
 import { FontSizeControls } from '../components/FontSizeControls';
 import { AuthModal } from '../components/AuthModal';
-import { MinhaListaModal } from '../components/MinhaListaModal';
 import {
   User,
   ShieldCheck,
@@ -134,7 +133,6 @@ export const MoreView: React.FC<MoreViewProps> = ({
   const [signOutOpen, setSignOutOpen] = useState(false);
   // Guias bloqueados: quem não tem acesso vê uma tela de bloqueio, sem receitas de amostra.
   const [lockedOpen, setLockedOpen] = useState(false);
-  const [isMinhaListaOpen, setIsMinhaListaOpen] = useState(false);
   const openGuide = (open: () => void) => () => {
     if (hasAccess || isAdmin) open();
     else setLockedOpen(true);
@@ -435,15 +433,6 @@ export const MoreView: React.FC<MoreViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-3.5">
-          <GuideCard
-            icon={ShoppingCart}
-            title="Minha lista de compras"
-            description="Os ingredientes que você escolheu nas receitas, para levar à feira."
-            badge="Sua lista"
-            from="from-emerald-900"
-            to="to-stone-900"
-            onOpen={openGuide(() => setIsMinhaListaOpen(true))}
-          />
                     <GuideCard
             icon={BookOpen}
             title="1. Guia de Ingredientes A–Z"
@@ -473,8 +462,8 @@ export const MoreView: React.FC<MoreViewProps> = ({
           />
           <GuideCard
             icon={ShoppingCart}
-            title="4. Listas de Compras da Feira"
-            description="Básica, Econômica, 7 dias e 30 dias por frutas, folhas, ervas, raízes e especiarias."
+            title="4. Listas de Compras"
+            description="Sua lista com os ingredientes das receitas, mais modelos prontos para a feira."
             badge="Marcação com Checkbox"
             from="from-emerald-900"
             to="to-stone-900"
@@ -491,8 +480,6 @@ export const MoreView: React.FC<MoreViewProps> = ({
           />
         </div>
       </section>
-
-      <MinhaListaModal isOpen={isMinhaListaOpen} onClose={() => setIsMinhaListaOpen(false)} />
 
       {lockedOpen && (
         <div
