@@ -24,11 +24,11 @@ Legenda: **Feito** (no commit e validado pelo cliente) · **Parcial** · **Pende
 | # | Item | Status |
 |---|------|--------|
 | 11 | Convite de instalar o app só depois da compra | Pendente |
-| 12 | Login não pode esconder o cadastro | Pendente |
+| 12 | Login não pode esconder o cadastro | **Feito** (pendente de teste) | Duas opções de mesmo peso, com o plano escolhido. |
 | 13 | Suporte que não presume pagamento feito | **Parcial**: mensagem neutra no suporte da tela de planos (validado). Falta o link "Preciso de ajuda" dentro do modal de pagamento. |
 | 14 | Explicar como o acesso é liberado após o Pix | Pendente |
 | 15 | Minha Conta completa para assinante | Pendente (precisa de conta paga para testar) |
-| 16 | Recuperação de senha e retorno de quem não pagou | Pendente |
+| 16 | Recuperação de senha e retorno de quem não pagou | **Parcial** | Quem volta logado sem pagar retoma o plano escolhido. Falta o e-mail de recuperação em português (configuração do Supabase). |
 | 17 | Cartão de crédito além do Pix | Pendente (decisão de negócio) |
 
 ## P2 — polimento e diferenciação

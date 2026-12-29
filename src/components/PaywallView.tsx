@@ -27,7 +27,7 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
   onOpenAccount,
 }) => {
   const { user } = useAuth();
-  const { checkSubscriptionStatus } = useSubscription();
+  const { checkSubscriptionStatus, hasAccess } = useSubscription();
 
   const [isVerifying, setIsVerifying] = useState(false);
   const [verifyMessage, setVerifyMessage] = useState<{ text: string; isSuccess?: boolean } | null>(
@@ -37,15 +37,42 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
   const [selectedPlanForAuth, setSelectedPlanForAuth] = useState<'mensal' | 'anual'>('anual');
   const [checkoutPlan, setCheckoutPlan] = useState<'mensal' | 'anual' | null>(null);
   // Plano escolhido por quem ainda não tem conta: após o cadastro/login, segue direto para o pagamento.
-  const [pendingCheckoutPlan, setPendingCheckoutPlan] = useState<'mensal' | 'anual' | null>(null);
-
-  useEffect(() => {
-    if (user && pendingCheckoutPlan) {
-      setIsAuthModalOpen(false);
-      setCheckoutPlan(pendingCheckoutPlan);
-      setPendingCheckoutPlan(null);
+  // Guardado no navegador: sobrevive a sair, voltar e recuperar senha.
+  const [pendingCheckoutPlan, setPendingCheckoutPlan] = useState<'mensal' | 'anual' | null>(() => {
+    try {
+      const v = localStorage.getItem('neco_pending_plan');
+      return v === 'mensal' || v === 'anual' ? v : null;
+    } catch {
+      return null;
     }
-  }, [user, pendingCheckoutPlan]);
+  });
+
+  // Mantém o plano pendente no navegador enquanto a pessoa não tiver acesso.
+  useEffect(() => {
+    try {
+      if (pendingCheckoutPlan) localStorage.setItem('neco_pending_plan', pendingCheckoutPlan);
+      else localStorage.removeItem('neco_pending_plan');
+    } catch { /* armazenamento indisponível */ }
+  }, [pendingCheckoutPlan]);
+
+  // Logado sem acesso e com plano pendente: abre o pagamento desse plano (uma vez por sessão).
+  // Quando o acesso é liberado, o plano pendente é descartado.
+  useEffect(() => {
+    if (!user) return;
+    if (hasAccess) {
+      setPendingCheckoutPlan(null);
+      return;
+    }
+    if (pendingCheckoutPlan) {
+      let jaMostrado = false;
+      try { jaMostrado = sessionStorage.getItem('neco_checkout_auto') === '1'; } catch { /* ignore */ }
+      if (!jaMostrado) {
+        try { sessionStorage.setItem('neco_checkout_auto', '1'); } catch { /* ignore */ }
+        setIsAuthModalOpen(false);
+        setCheckoutPlan(pendingCheckoutPlan);
+      }
+    }
+  }, [user, hasAccess, pendingCheckoutPlan]);
 
   const handleSubscribe = (plan: 'mensal' | 'anual') => {
     if (!user) {

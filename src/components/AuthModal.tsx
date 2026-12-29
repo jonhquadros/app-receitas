@@ -193,18 +193,32 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </button>
             </div>
 
-            <div className="relative flex justify-center">
-              {lastMethod === 'email' && (
-                <span className="absolute -top-3 right-0 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
-                  Último usado
-                </span>
-              )}
+            {planLabel && (
+              <p className="text-[16px] font-semibold text-stone-800 dark:text-stone-200 text-center">
+                {planLabel}. Você paga no Pix no próximo passo.
+              </p>
+            )}
+            <div className="grid grid-cols-1 gap-3">
+              <div className="relative">
+                {lastMethod === 'email' && (
+                  <span className="absolute -top-3 right-4 z-10 px-3 py-0.5 rounded-full bg-[#E8B86B] text-[#2C1E16] text-[13px] font-bold">
+                    Último usado
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => { setErrorMessage(null); setMode('signin'); setView('email'); }}
+                  className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-[17px] hover:bg-emerald-50 transition-colors"
+                >
+                  Já tenho conta: Entrar
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => { setErrorMessage(null); setMode('signin'); setView('email'); }}
-                className="min-h-[48px] px-4 text-[18px] font-semibold text-[#1E2220] underline underline-offset-4"
+                onClick={() => { setErrorMessage(null); setMode('signup'); setView('email'); }}
+                className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-[17px] hover:bg-emerald-50 transition-colors"
               >
-                Continuar com e-mail
+                Sou novo aqui: Criar conta
               </button>
             </div>
 
