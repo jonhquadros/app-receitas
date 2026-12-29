@@ -1,50 +1,122 @@
-// Lista de compras do usuário, guardada no aparelho (localStorage).
-export type ItemLista = { id: string; texto: string; receita: string; comprado?: boolean };
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
-const CHAVE = 'neco_minha_lista';
+// Lista de compras da conta (tabela public.minha_lista). Cada pessoa vê só a própria lista.
+export type ItemLista = { id: string; texto: string; receita: string | null; comprado: boolean };
 
-export function lerLista(): ItemLista[] {
-  try {
-    const v = localStorage.getItem(CHAVE);
-    const lista = v ? JSON.parse(v) : [];
-    return Array.isArray(lista) ? lista : [];
-  } catch {
-    return [];
-  }
+type Linha = { id: string; texto: string; receita_titulo: string | null; comprado: boolean };
+
+const CHAVE_LOCAL = 'neco_minha_lista';
+
+function cliente() {
+  if (!isSupabaseConfigured() || !supabase) throw new Error('Serviço indisponível no momento.');
+  return supabase;
 }
 
-function salvar(lista: ItemLista[]): void {
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(lista));
-  } catch {
-    /* armazenamento indisponível */
-  }
+async function usuarioId(): Promise<string> {
+  const { data } = await cliente().auth.getUser();
+  const id = data.user?.id;
+  if (!id) throw new Error('Entre na sua conta para usar a lista de compras.');
+  return id;
 }
 
-// Adiciona os ingredientes de uma receita. Não repete o mesmo ingrediente da mesma receita.
-export function adicionarIngredientes(receita: string, ingredientes: string[]): number {
-  const atual = lerLista();
-  let novos = 0;
-  for (const bruto of ingredientes) {
-    const texto = bruto.trim();
+const paraItem = (l: Linha): ItemLista => ({
+  id: l.id,
+  texto: l.texto,
+  receita: l.receita_titulo,
+  comprado: l.comprado,
+});
+
+export async function listarItens(): Promise<ItemLista[]> {
+  const { data, error } = await cliente()
+    .from('minha_lista')
+    .select('id,texto,receita_titulo,comprado')
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return ((data as Linha[]) || []).map(paraItem);
+}
+
+// Adiciona produtos. Não repete o mesmo produto para a mesma receita (ou manual).
+export async function adicionarProdutos(receita: string | null, textos: string[]): Promise<number> {
+  const db = cliente();
+  const userId = await usuarioId();
+  const existentes = await listarItens();
+  const chave = (t: string, r: string | null) => `${(r ?? '').toLowerCase()}|${t.trim().toLowerCase()}`;
+  const vistos = new Set(existentes.map((i) => chave(i.texto, i.receita)));
+  const novos: { user_id: string; texto: string; receita_titulo: string | null; comprado: boolean }[] = [];
+  for (const bruto of textos) {
+    const texto = bruto.trim().slice(0, 300);
     if (!texto) continue;
-    if (atual.some((i) => i.receita === receita && i.texto === texto)) continue;
-    atual.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, texto, receita });
-    novos++;
+    const k = chave(texto, receita);
+    if (vistos.has(k)) continue;
+    vistos.add(k);
+    novos.push({ user_id: userId, texto, receita_titulo: receita, comprado: false });
   }
-  salvar(atual);
-  return novos;
+  if (novos.length > 0) {
+    const { error } = await db.from('minha_lista').insert(novos);
+    if (error) throw error;
+  }
+  return novos.length;
 }
 
-export function removerItem(id: string): void {
-  salvar(lerLista().filter((i) => i.id !== id));
+export const adicionarIngredientes = (receita: string, ingredientes: string[]) =>
+  adicionarProdutos(receita, ingredientes);
+
+export async function alternarComprado(id: string, comprado: boolean): Promise<void> {
+  const { error } = await cliente().from('minha_lista').update({ comprado }).eq('id', id);
+  if (error) throw error;
 }
 
-export function limparLista(): void {
-  salvar([]);
+export async function removerItem(id: string): Promise<void> {
+  const { error } = await cliente().from('minha_lista').delete().eq('id', id);
+  if (error) throw error;
 }
 
-// Marca ou desmarca um ingrediente como comprado.
-export function alternarComprado(id: string): void {
-  salvar(lerLista().map((i) => (i.id === id ? { ...i, comprado: !i.comprado } : i)));
+export async function limparLista(): Promise<void> {
+  const { error } = await cliente().from('minha_lista').delete().not('id', 'is', null);
+  if (error) throw error;
+}
+
+// Catálogo: todos os produtos (ingredientes) das receitas, sem repetir. Lido em páginas.
+let catalogoCache: string[] | null = null;
+export async function catalogoProdutos(): Promise<string[]> {
+  if (catalogoCache) return catalogoCache;
+  const db = cliente();
+  const unicos = new Map<string, string>();
+  const pagina = 1000;
+  for (let de = 0; ; de += pagina) {
+    const { data, error } = await db.from('recipe_ingredients').select('texto').range(de, de + pagina - 1);
+    if (error) throw error;
+    const linhas = (data as { texto: string }[]) || [];
+    for (const l of linhas) {
+      const t = (l.texto || '').trim();
+      if (t && !unicos.has(t.toLowerCase())) unicos.set(t.toLowerCase(), t);
+    }
+    if (linhas.length < pagina) break;
+  }
+  catalogoCache = [...unicos.values()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return catalogoCache;
+}
+
+// Migração única: itens guardados no aparelho (versão anterior) vão para a conta.
+export async function importarLocal(): Promise<number> {
+  try {
+    const v = localStorage.getItem(CHAVE_LOCAL);
+    if (!v) return 0;
+    const antigos = JSON.parse(v) as { texto: string; receita: string | null }[];
+    if (!Array.isArray(antigos) || antigos.length === 0) {
+      localStorage.removeItem(CHAVE_LOCAL);
+      return 0;
+    }
+    let total = 0;
+    const porReceita = new Map<string, string[]>();
+    for (const a of antigos) {
+      const r = a.receita ?? '';
+      porReceita.set(r, [...(porReceita.get(r) ?? []), a.texto]);
+    }
+    for (const [r, textos] of porReceita) total += await adicionarProdutos(r || null, textos);
+    localStorage.removeItem(CHAVE_LOCAL);
+    return total;
+  } catch {
+    return 0;
+  }
 }

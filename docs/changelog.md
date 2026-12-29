@@ -2,6 +2,13 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Lista de compras na conta, com todos os produtos das receitas
+- Banco: nova tabela `minha_lista` (migration `minha_lista_por_usuario`, aplicada). Cada pessoa vê e edita só a própria lista, com proteção por linha (RLS).
+- `utils/minhaLista.ts`: lista lida e gravada no banco. Catálogo com todos os ingredientes das receitas (lido em páginas). Itens do aparelho (versão anterior) são importados uma vez.
+- `MinhaListaTab.tsx`: busca de produtos das receitas, adição com um toque, marcação de comprados, remover e limpar. Sincroniza entre aparelhos.
+- `RecipeDetail.tsx`: o botão salva na conta; mostra erro se a pessoa não estiver logada.
+- Pendente: teste no preview, em dois aparelhos com a mesma conta.
+
 ## 2026-12-29 — Uma só lista de compras
 - A lista das receitas virou a aba "Minha lista", dentro do módulo "Listas de Compras" (aberta por padrão). Os modelos prontos (básica, econômica, 7 e 30 dias) continuam nas outras abas.
 - Marcação de comprados na própria lista, com contagem "X de Y comprados". Remover item e limpar com confirmação.

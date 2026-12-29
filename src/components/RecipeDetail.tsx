@@ -117,9 +117,15 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
         <button
           type="button"
           onClick={() => {
-            const n = adicionarIngredientes(recipe.title, recipe.ingredients);
-            setMensagemLista(n > 0 ? `${n} ingrediente(s) adicionado(s) à sua lista.` : 'Esses ingredientes já estão na sua lista.');
-            setTimeout(() => setMensagemLista(null), 3000);
+            (async () => {
+              try {
+                const n = await adicionarIngredientes(recipe.title, recipe.ingredients);
+                setMensagemLista(n > 0 ? `${n} ingrediente(s) adicionado(s) à sua lista.` : 'Esses ingredientes já estão na sua lista.');
+              } catch (e: any) {
+                setMensagemLista(e?.message || 'Não foi possível salvar. Tente de novo.');
+              }
+              setTimeout(() => setMensagemLista(null), 3500);
+            })();
           }}
           className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
         >
