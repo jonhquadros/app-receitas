@@ -3,6 +3,7 @@ import { Search, History, Coffee, GlassWater, Leaf, Droplets, HeartHandshake, Ch
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
 import { useRecentRecipes } from '../context/RecentRecipesContext';
+import { useAuth } from '../context/AuthContext';
 
 interface HomeViewProps {
   recipes: Recipe[];
@@ -92,6 +93,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
     },
   ];
 
+  const { profile } = useAuth();
+  const primeiroNome = profile?.nome?.trim().split(' ')[0] ?? '';
+
   return (
     <div className="space-y-6 pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
       {/* Welcome & Seu Neco Greeting Header */}
@@ -101,7 +105,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
         <div>
           <h1 className="text-[24px] sm:text-[26px] font-bold text-stone-900 dark:text-stone-100 leading-tight">
-            Olá! O que você quer preparar hoje?
+            {primeiroNome ? `Olá, ${primeiroNome}! O que você quer preparar hoje?` : 'Olá! O que você quer preparar hoje?'}
           </h1>
           <p className="text-[15px] text-stone-600 dark:text-stone-400 mt-0.5">
             Bem-vindo ao acervo de receitas naturais do Seu Neco.

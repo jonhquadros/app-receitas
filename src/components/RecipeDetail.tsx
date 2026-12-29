@@ -76,9 +76,27 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
   const stepClass = getTextSizeClass('step');
 
   return (
-    <div className="pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6 space-y-6">
+    <div className="recipe-print pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6 space-y-6">
+      {/* Ações: enviar para alguém e imprimir (não aparecem na impressão) */}
+      <div className="no-print flex flex-wrap gap-3">
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`Receita do Seu Neco: ${recipe.title}. Veja no app Receitas do Seu Neco.`)}`}
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[16px] flex items-center justify-center text-center px-3 transition-colors"
+        >
+          Enviar pelo WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
+        >
+          Imprimir receita
+        </button>
+      </div>
       {/* Top Header Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-2">
         <button
           onClick={onBack}
           className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-bold min-h-[52px] active:scale-95 transition-all"

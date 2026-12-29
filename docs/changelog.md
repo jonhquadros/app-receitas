@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Saudação pelo nome e ações da receita
+- `HomeView.tsx`: saudação "Olá, [primeiro nome]!" quando o perfil tem nome.
+- `RecipeDetail.tsx`: botões "Enviar pelo WhatsApp" (com o título e o nome do app) e "Imprimir receita". Os botões não aparecem na impressão.
+- `index.css`: regra de impressão que mostra só o conteúdo da receita.
+- Pendente: lista de compras a partir da receita, modo guiado com cronômetro e metade/dobro, teste no preview.
+
 ## 2026-12-29 — Pop-up de instalação removido e entrada na tela de planos
 - `App.tsx`: pop-up "Instale o Seu Neco" removido da abertura do link. O componente `InstallPwaGate` continua no repositório para ser usado depois da compra.
 - `PaywallView.tsx`: botão único "Já tem conta? Fazer login" trocado por "Já tenho conta: Entrar" e "Sou novo aqui: Criar conta", com o mesmo visual do modal de entrada.
