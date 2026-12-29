@@ -7,6 +7,10 @@ interface SearchViewProps {
   recipes: Recipe[];
   initialCategory?: string;
   initialQuery?: string;
+  initialTime?: TimeFilter;
+  onQueryChange?: (query: string) => void;
+  onCategoryChange?: (category: string) => void;
+  onTimeChange?: (time: TimeFilter) => void;
   onSelectRecipe: (recipe: Recipe) => void;
 }
 
@@ -29,11 +33,20 @@ export const SearchView: React.FC<SearchViewProps> = ({
   recipes,
   initialCategory = '',
   initialQuery = '',
+  initialTime = 'all',
+  onQueryChange,
+  onCategoryChange,
+  onTimeChange,
   onSelectRecipe,
 }) => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [selectedTime, setSelectedTime] = useState<TimeFilter>('all');
+  const [selectedTime, setSelectedTime] = useState<TimeFilter>(initialTime);
+
+  // Avisa o App a cada mudança: ao voltar de uma receita, a busca reabre com o mesmo termo e filtros.
+  useEffect(() => { onQueryChange?.(searchQuery); }, [searchQuery]);
+  useEffect(() => { onCategoryChange?.(selectedCategory); }, [selectedCategory]);
+  useEffect(() => { onTimeChange?.(selectedTime); }, [selectedTime]);
 
   useEffect(() => {
     if (initialCategory) setSelectedCategory(initialCategory);

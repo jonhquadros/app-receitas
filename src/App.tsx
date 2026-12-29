@@ -27,6 +27,9 @@ function AppContent() {
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [searchCategory, setSearchCategory] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  // Filtro de tempo da busca, guardado no App para sobreviver à abertura de uma receita.
+  type SearchTime = NonNullable<React.ComponentProps<typeof SearchView>['initialTime']>;
+  const [searchTime, setSearchTime] = useState<SearchTime>('all');
   const [showAdminView, setShowAdminView] = useState<boolean>(false);
   const [showPaywallManual, setShowPaywallManual] = useState<boolean>(false);
 
@@ -248,6 +251,7 @@ function AppContent() {
     setSelectedRecipe(null);
     setSearchCategory(categoryName);
     setSearchQuery('');
+    setSearchTime('all');
     setActiveTab('search');
 
     pushHistoryState({
@@ -283,6 +287,7 @@ function AppContent() {
     setSelectedRecipe(null);
     setSearchQuery(query);
     setSearchCategory('');
+    setSearchTime('all');
     setActiveTab('search');
 
     pushHistoryState({
@@ -429,6 +434,10 @@ function AppContent() {
                   recipes={recipes}
                   initialCategory={searchCategory}
                   initialQuery={searchQuery}
+                  initialTime={searchTime}
+                  onQueryChange={setSearchQuery}
+                  onCategoryChange={setSearchCategory}
+                  onTimeChange={setSearchTime}
                   onSelectRecipe={handleSelectRecipe}
                 />
               ) : (

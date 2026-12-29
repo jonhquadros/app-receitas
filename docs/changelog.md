@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-28 — Busca mantém termo e filtros ao voltar de uma receita
+- Causa: a tela de busca era desmontada ao abrir uma receita e reabria com o termo antigo.
+- `SearchView.tsx`: avisa o App quando o termo, a categoria ou o filtro de tempo mudam.
+- `App.tsx`: guarda o filtro de tempo e passa os avisos para a busca. Busca nova pela Home zera o filtro.
+- Pendente: teste no preview (buscar um termo, abrir uma receita, voltar).
+
 ## 2026-12-28 — Pagamento: confiança e plano no cadastro
 - `PixCheckoutModal.tsx`: nome pré-preenchido do perfil; frases explicando CPF/CNPJ e celular; garantia de 7 dias, liberação automática e WhatsApp antes do botão.
 - `AuthModal.tsx`: nova prop `planLabel`, mostra o plano e o preço no cadastro.
