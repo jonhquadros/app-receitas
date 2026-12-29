@@ -18,7 +18,6 @@ import { PaywallView } from './components/PaywallView';
 import { PastDueWarningBanner } from './components/PastDueWarningBanner';
 import { SubscriptionProvider, useSubscription } from './context/SubscriptionContext';
 import { Leaf, ArrowLeft } from 'lucide-react';
-import { InstallPwaGate } from './components/InstallPwaGate';
 import { NewPasswordModal } from './components/NewPasswordModal';
 
 function AppContent() {
@@ -476,7 +475,6 @@ function AppContent() {
       <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
 
       {/* Tela de Primeira Abertura (Aviso de Responsabilidade) */}
-      <InstallPwaGate />
 
       <FirstOpeningDisclaimerModal />
     </div>

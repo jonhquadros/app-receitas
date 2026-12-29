@@ -162,15 +162,22 @@ export const PaywallView: React.FC<PaywallViewProps> = ({
 
         {/* Lei de Fitts: alvo grande (52 px) e largura total, logo acima dos cartões de plano */}
         {!user && (
-          <button
-            type="button"
-            onClick={() => {
-              setIsAuthModalOpen(true);
-            }}
-            className="w-full min-h-[52px] rounded-2xl bg-[#FAF8F5] hover:bg-white text-[#1E2220] font-bold text-[16px] flex items-center justify-center shadow-sm transition-colors"
-          >
-            Já tem conta? Fazer login
-          </button>
+          <div className="grid grid-cols-1 gap-3">
+            <button
+              type="button"
+              onClick={() => setIsAuthModalOpen(true)}
+              className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-[17px] hover:bg-emerald-50 transition-colors"
+            >
+              Já tenho conta: Entrar
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsAuthModalOpen(true)}
+              className="w-full min-h-[56px] rounded-2xl bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-[17px] hover:bg-emerald-50 transition-colors"
+            >
+              Sou novo aqui: Criar conta
+            </button>
+          </div>
         )}
 
         {/* Garantia visível antes de pagar (CDC, art. 49) */}

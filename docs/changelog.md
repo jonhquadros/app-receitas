@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Pop-up de instalação removido e entrada na tela de planos
+- `App.tsx`: pop-up "Instale o Seu Neco" removido da abertura do link. O componente `InstallPwaGate` continua no repositório para ser usado depois da compra.
+- `PaywallView.tsx`: botão único "Já tem conta? Fazer login" trocado por "Já tenho conta: Entrar" e "Sou novo aqui: Criar conta", com o mesmo visual do modal de entrada.
+- Pendente: teste no preview.
+
 ## 2026-12-28 — Entrada com duas opções e plano pendente
 - `AuthModal.tsx`: "Já tenho conta: Entrar" e "Sou novo aqui: Criar conta" com o mesmo destaque, abaixo do Google. O plano escolhido aparece acima das opções.
 - `PaywallView.tsx`: o plano escolhido fica guardado no navegador. Quem entra logado sem acesso vê o pagamento desse plano, uma vez por sessão. O plano pendente é descartado quando o acesso é liberado.
