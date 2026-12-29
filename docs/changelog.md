@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Enviar receita pelo WhatsApp com os dados completos
+- `RecipeDetail.tsx`: a mensagem traz título, categoria, tempo, rendimento, ingredientes e modo de preparo. Se passar de 2500 caracteres, mantém os cinco primeiros passos e avisa que o restante está no app.
+- Inclui a frase de que o conteúdo não substitui orientação de profissional de saúde.
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Saudação pelo nome e ações da receita
 - `HomeView.tsx`: saudação "Olá, [primeiro nome]!" quando o perfil tem nome.
 - `RecipeDetail.tsx`: botões "Enviar pelo WhatsApp" (com o título e o nome do app) e "Imprimir receita". Os botões não aparecem na impressão.

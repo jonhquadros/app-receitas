@@ -34,6 +34,31 @@ interface RecipeDetailProps {
   onBack: () => void;
 }
 
+// Texto enviado pelo WhatsApp: título, dados, ingredientes e modo de preparo.
+// Se a mensagem ficar longa demais para o link, corta os passos e avisa.
+function textoWhatsApp(recipe: Recipe): string {
+  const ingredientes = recipe.ingredients.map((i) => `• ${i}`).join('\n');
+  const passos = recipe.steps.map((p, idx) => `${idx + 1}. ${p}`);
+  const montar = (lista: string[], aviso: string) =>
+    [
+      `*${recipe.title}*`,
+      `${recipe.categoryDisplay} · ${recipe.totalTimeDisplay} · ${recipe.yield}`,
+      '',
+      '*Ingredientes:*',
+      ingredientes,
+      '',
+      '*Modo de preparo:*',
+      ...lista,
+      aviso,
+      '',
+      'Receita do Seu Neco. Veja no app Receitas do Seu Neco.',
+      'As informações são tradicionais e não substituem orientação de profissional de saúde.',
+    ].join('\n');
+  const completo = montar(passos, '');
+  if (completo.length <= 2500) return completo;
+  return montar(passos.slice(0, 5), '… (passos completos no app)');
+}
+
 export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) => {
   const { isFavorite, toggleFavorite } = useFavorites();
   const { getTextSizeClass } = useFontSize();
@@ -80,7 +105,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
       {/* Ações: enviar para alguém e imprimir (não aparecem na impressão) */}
       <div className="no-print flex flex-wrap gap-3">
         <a
-          href={`https://wa.me/?text=${encodeURIComponent(`Receita do Seu Neco: ${recipe.title}. Veja no app Receitas do Seu Neco.`)}`}
+          href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(recipe))}`}
           target="_blank"
           rel="noreferrer"
           className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[16px] flex items-center justify-center text-center px-3 transition-colors"
