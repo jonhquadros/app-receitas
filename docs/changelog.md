@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Auditoria de títulos e textos (sem alteração)
+- Criado `docs/revisao-titulos-e-textos.md`: 290 de 370 títulos em caixa alta; "detox" só no card de Sucos; frases de uso tradicional com "alivia", "trata", "cura", "combate", "desintoxica" e "previne".
+- "Emagrecimento" e "controle glicêmico" não aparecem nas receitas. Avisos de segurança são mantidos.
+- Pendente: aprovação das propostas (caixa normal na exibição, troca de "detox", linguagem de uso tradicional em lotes).
+
 ## 2026-12-29 — Uma só seta de voltar na receita
 - `App.tsx`: a barra superior deixa de mostrar seta com o título quando a receita está aberta. Mostra a marca, como nas outras telas.
 - Fica só o botão "← Voltar" dentro da receita, com o nome escrito.
