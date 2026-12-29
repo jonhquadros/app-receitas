@@ -341,18 +341,7 @@ function AppContent() {
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#1E2220]/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800/80 px-4 py-2.5 shadow-2xs">
         <div className="max-w-2xl mx-auto flex items-center justify-between min-h-[52px]">
-          {selectedRecipe ? (
-            <button
-              onClick={handleBackToList}
-              className="flex items-center gap-2 text-stone-800 dark:text-stone-200 hover:text-emerald-700 dark:hover:text-emerald-400 font-bold min-h-[52px] pr-3 active:scale-95 transition-transform cursor-pointer"
-              aria-label="Voltar para a lista de receitas"
-            >
-              <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
-              <span className="text-[17px] truncate max-w-[200px] sm:max-w-xs">
-                {selectedRecipe.title}
-              </span>
-            </button>
-          ) : (
+          {(
             <div
               onClick={() => handleTabChange('home')}
               className="flex items-center gap-2.5 cursor-pointer group"

@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Uma só seta de voltar na receita
+- `App.tsx`: a barra superior deixa de mostrar seta com o título quando a receita está aberta. Mostra a marca, como nas outras telas.
+- Fica só o botão "← Voltar" dentro da receita, com o nome escrito.
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Enviar receita pelo WhatsApp com os dados completos
 - `RecipeDetail.tsx`: a mensagem traz título, categoria, tempo, rendimento, ingredientes e modo de preparo. Se passar de 2500 caracteres, mantém os cinco primeiros passos e avisa que o restante está no app.
 - Inclui a frase de que o conteúdo não substitui orientação de profissional de saúde.
