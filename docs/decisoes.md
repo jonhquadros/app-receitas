@@ -39,5 +39,9 @@ Formato: data, decisão, motivo e quem decidiu. Decisões técnicas e de produto
 
 | nov/2026 | Prévia de receitas removida: visitantes não leem nenhuma receita. A coluna `is_preview` fica no banco, sem efeito. | Decisão do cliente (22/12/2026). Mais receitas serão adicionadas além de 350. | Cliente |
 
+| 2026-12-29 | Títulos exibidos em caixa normal (dado no banco não muda). | Decisão do cliente. | Cliente |
+| 2026-12-29 | Lista de compras guardada no aparelho, a partir de botão dentro da receita. | Decisão do cliente. Sem sincronização entre aparelhos por enquanto. | Cliente |
+| 2026-12-29 | Sem alteração em "detox" e na linguagem de uso tradicional. | Decisão do cliente. | Cliente |
+
 ## Decisões pendentes
 Ver [pendencias.md](pendencias.md), seção "Decisões em aberto".

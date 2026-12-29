@@ -4,6 +4,12 @@ import { Recipe } from '../types/recipe';
 /**
  * Converte o formato do banco de dados (Supabase) para a interface do frontend
  */
+// Exibe o título em caixa normal (primeira letra maiúscula). O banco não muda.
+function formatarTitulo(t: string): string {
+  const base = (t || '').toLowerCase();
+  return base.charAt(0).toUpperCase() + base.slice(1);
+}
+
 export function mapDbRecipeToUi(dbItem: any): Recipe {
   const ingredients = (dbItem.recipe_ingredients || [])
     .sort((a: any, b: any) => a.ordem - b.ordem)
@@ -39,7 +45,7 @@ export function mapDbRecipeToUi(dbItem: any): Recipe {
   return {
     id: dbItem.id || String(dbItem.numero),
     code: `RECEITA ${numStr}`,
-    title: dbItem.titulo,
+    title: formatarTitulo(dbItem.titulo),
     category: mainCategory,
     categoryDisplay: dbItem.categoria,
     traditionalUse: dbItem.uso_tradicional,

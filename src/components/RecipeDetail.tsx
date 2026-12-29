@@ -17,6 +17,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Recipe } from '../types/recipe';
+import { adicionarIngredientes } from '../utils/minhaLista';
 import { useFavorites } from '../context/FavoritesContext';
 import { useFontSize } from '../context/FontSizeContext';
 import { FontSizeControls } from './FontSizeControls';
@@ -60,6 +61,7 @@ function textoWhatsApp(recipe: Recipe): string {
 }
 
 export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) => {
+  const [mensagemLista, setMensagemLista] = useState<string | null>(null);
   const { isFavorite, toggleFavorite } = useFavorites();
   const { getTextSizeClass } = useFontSize();
   const [showStepByStep, setShowStepByStep] = useState(false);
@@ -114,12 +116,26 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
         </a>
         <button
           type="button"
+          onClick={() => {
+            const n = adicionarIngredientes(recipe.title, recipe.ingredients);
+            setMensagemLista(n > 0 ? `${n} ingrediente(s) adicionado(s) à sua lista.` : 'Esses ingredientes já estão na sua lista.');
+            setTimeout(() => setMensagemLista(null), 3000);
+          }}
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
+        >
+          Adicionar à lista de compras
+        </button>
+        <button
+          type="button"
           onClick={() => window.print()}
           className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
         >
           Imprimir receita
         </button>
       </div>
+      {mensagemLista && (
+        <p role="status" className="no-print text-[16px] font-bold text-emerald-800 dark:text-emerald-300">{mensagemLista}</p>
+      )}
       {/* Top Header Controls Bar */}
       <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-2">
         <button

@@ -2,6 +2,12 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Títulos em caixa normal e lista de compras
+- Aprovado: títulos exibidos em caixa normal (`recipeService.ts`). O banco não foi alterado.
+- Lista de compras: botão "Adicionar à lista de compras" na receita. Os ingredientes vão para a lista guardada no aparelho (`utils/minhaLista.ts`), visível no card "Minha lista de compras" em Módulos e Guias (`MinhaListaModal.tsx`). Não repete ingrediente da mesma receita.
+- Não aprovado, sem alteração: "detox" no card de Sucos e linguagem de uso tradicional.
+- Pendente: teste no preview. A lista fica no aparelho (não sincroniza entre aparelhos).
+
 ## 2026-12-29 — Auditoria de títulos e textos (sem alteração)
 - Criado `docs/revisao-titulos-e-textos.md`: 290 de 370 títulos em caixa alta; "detox" só no card de Sucos; frases de uso tradicional com "alivia", "trata", "cura", "combate", "desintoxica" e "previne".
 - "Emagrecimento" e "controle glicêmico" não aparecem nas receitas. Avisos de segurança são mantidos.
