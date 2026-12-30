@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Plano do modo guiado (sem alteração de código)
+- Criado `docs/plano-modo-guiado.md`: cronômetro nos passos com tempo, metade e dobro com aviso para quantidades não convertidas, leitura em voz alta e tela acesa.
+- Premissa: quantidades são texto livre no banco, por isso a conversão exige regras.
+- Pendente: aprovação das quatro decisões do plano.
+
 ## 2026-12-29 — Lista de compras na conta, com todos os produtos das receitas
 - Banco: nova tabela `minha_lista` (migration `minha_lista_por_usuario`, aplicada). Cada pessoa vê e edita só a própria lista, com proteção por linha (RLS).
 - `utils/minhaLista.ts`: lista lida e gravada no banco. Catálogo com todos os ingredientes das receitas (lido em páginas). Itens do aparelho (versão anterior) são importados uma vez.
