@@ -49,5 +49,6 @@ Plano para expandir o "Modo passo a passo (guiado)" que já existe. **Nenhuma al
 ## Status
 - Decisões aprovadas em 29/12/2026: as quatro.
 - Etapa 1 (cronômetro): implementada, aguardando teste no preview.
-- Etapa 2 (metade e dobro): próxima, depois do teste da etapa 1.
+- Etapa 1 (cronômetro): testada no preview e aprovada.
+- Etapa 2 (metade e dobro): implementada, aguardando teste no preview. Ajusta a lista de ingredientes; os passos mantêm as quantidades originais.
 - Etapa 3 (voz e tela acesa): usar recursos gratuitos do navegador (Web Speech e Wake Lock), sem serviço pago.

@@ -486,6 +486,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
         <StepByStepModal
           recipeTitle={recipe.title}
           steps={recipe.steps}
+          ingredients={recipe.ingredients}
           onClose={() => setShowStepByStep(false)}
         />
       )}

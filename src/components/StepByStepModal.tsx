@@ -1,11 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { escalarIngrediente } from '../utils/escalaReceita';
 import { ChevronLeft, ChevronRight, X, CheckCircle, Sparkles } from 'lucide-react';
 
 interface StepByStepModalProps {
   recipeTitle: string;
   steps: string[];
+  ingredients?: string[];
   onClose: () => void;
 }
+
+type Escala = 'metade' | 'normal' | 'dobro';
+const ROTULO_ESCALA: Record<Escala, string> = { metade: 'Metade', normal: 'Normal', dobro: 'Dobro' };
+const FATOR_ESCALA: Record<Escala, number> = { metade: 0.5, normal: 1, dobro: 2 };
 
 // Encontra o tempo escrito no passo, ex.: "por 10 minutos", "10 a 15 min". Usa o primeiro número.
 export function minutosDoPasso(texto: string): number | null {
@@ -24,9 +30,11 @@ const formatarTempo = (segundos: number) => {
 export const StepByStepModal: React.FC<StepByStepModalProps> = ({
   recipeTitle,
   steps,
+  ingredients,
   onClose,
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
+  const [escala, setEscala] = useState<Escala>('normal');
 
   const totalSteps = steps.length;
   const isFirst = currentStep === 0;
@@ -143,6 +151,29 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
         </button>
       </div>
 
+      {/* Quantidade da receita: metade, normal ou dobro */}
+      {ingredients && ingredients.length > 0 && (
+        <div className="pt-4 max-w-xl mx-auto w-full space-y-2">
+          <p className="text-[15px] font-semibold text-stone-300">Quantidade da receita</p>
+          <div role="radiogroup" aria-label="Quantidade da receita" className="grid grid-cols-3 gap-2">
+            {(['metade', 'normal', 'dobro'] as Escala[]).map((op) => (
+              <button
+                key={op}
+                type="button"
+                role="radio"
+                aria-checked={escala === op}
+                onClick={() => setEscala(op)}
+                className={`min-h-[52px] rounded-2xl font-bold text-[16px] transition-colors ${
+                  escala === op ? 'bg-emerald-600 text-white' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
+                }`}
+              >
+                {ROTULO_ESCALA[op]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Center Step Content */}
       <div className="flex-1 flex flex-col justify-center my-auto max-w-xl mx-auto w-full py-6">
         {/* Step Indicator Badge */}
@@ -228,6 +259,28 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
               </>
             )}
           </div>
+        )}
+
+        {/* Ingredientes ajustados à quantidade escolhida */}
+        {ingredients && ingredients.length > 0 && (
+          <details className="mt-5 p-4 rounded-2xl bg-stone-900/90 border border-stone-800">
+            <summary className="cursor-pointer text-[18px] font-bold text-emerald-300 min-h-[44px]">
+              Ver ingredientes ({ROTULO_ESCALA[escala].toLowerCase()})
+            </summary>
+            <ul className="mt-3 space-y-2 text-[17px] text-stone-100 list-disc pl-5">
+              {ingredients.map((item, idx) => {
+                const r = escalarIngrediente(item, FATOR_ESCALA[escala]);
+                return (
+                  <li key={idx} className={r.ajustado ? '' : 'text-amber-200'}>
+                    {r.texto}
+                  </li>
+                );
+              })}
+            </ul>
+            {escala !== 'normal' && (
+              <p className="mt-3 text-[14px] text-stone-400">Os passos mostram as quantidades originais.</p>
+            )}
+          </details>
         )}
 
         {/* Seu Neco Encouragement */}

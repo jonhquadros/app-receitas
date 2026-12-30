@@ -2,6 +2,13 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Modo guiado: metade e dobro (etapa 2)
+- `escalaReceita.ts`: ajusta a quantidade do começo de cada ingrediente (números, frações, ½ ¼ ¾). Quando não há número, mostra "(ajuste por conta própria)".
+- `StepByStepModal.tsx`: seletor Metade / Normal / Dobro e a lista de ingredientes ajustada. Os passos mantêm as quantidades originais.
+- `RecipeDetail.tsx`: passa os ingredientes ao modo guiado.
+- Limitação: em ingredientes com mais de uma quantidade (ex.: "1 maço ou 30 g seco"), só a primeira é ajustada.
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Modo guiado: cronômetro nos passos com tempo (etapa 1)
 - `StepByStepModal.tsx`: aparece "Iniciar N min" só nos passos com tempo escrito. Contagem regressiva, pausar, zerar, aviso sonoro e vibração ao terminar. O cronômetro reinicia a cada passo.
 - O aviso usa o áudio do próprio navegador, sem serviço externo nem custo.
