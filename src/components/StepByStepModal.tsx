@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X, CheckCircle, Sparkles } from 'lucide-react';
 
 interface StepByStepModalProps {
@@ -6,6 +6,20 @@ interface StepByStepModalProps {
   steps: string[];
   onClose: () => void;
 }
+
+// Encontra o tempo escrito no passo, ex.: "por 10 minutos", "10 a 15 min". Usa o primeiro número.
+export function minutosDoPasso(texto: string): number | null {
+  const m = texto.match(/(\d+)(?:\s*(?:a|-|até)\s*\d+)?\s*(?:minutos?|min\b)/i);
+  if (!m) return null;
+  const n = parseInt(m[1], 10);
+  return n > 0 && n <= 180 ? n : null;
+}
+
+const formatarTempo = (segundos: number) => {
+  const m = Math.floor(segundos / 60);
+  const s = segundos % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+};
 
 export const StepByStepModal: React.FC<StepByStepModalProps> = ({
   recipeTitle,
@@ -34,6 +48,78 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
     // Strip leading number like "1. " if already present, since we render step badge
     return rawStep.replace(/^\d+\.\s*/, '');
   };
+
+  // Cronômetro do passo (sem serviço externo: usa o relógio e o som do próprio navegador)
+  const minutos = minutosDoPasso(cleanStepText(steps[currentStep]));
+  const [restante, setRestante] = useState<number | null>(null); // segundos
+  const [pausado, setPausado] = useState(false);
+  const [terminou, setTerminou] = useState(false);
+  const audioRef = useRef<AudioContext | null>(null);
+
+  // Ao trocar de passo, o cronômetro volta ao início.
+  useEffect(() => {
+    setRestante(null);
+    setPausado(false);
+    setTerminou(false);
+  }, [currentStep]);
+
+  // Conta um segundo por vez, sem repetir o aviso.
+  useEffect(() => {
+    if (restante === null || restante <= 0 || pausado) return;
+    const id = window.setTimeout(() => {
+      if (restante === 1) {
+        setRestante(0);
+        setTerminou(true);
+        avisarFim();
+      } else {
+        setRestante(restante - 1);
+      }
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [restante, pausado]);
+
+  // Libera o áudio no clique de "Iniciar" (exigência dos navegadores).
+  const iniciar = () => {
+    try {
+      if (!audioRef.current) {
+        const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+        audioRef.current = new Ctx();
+      }
+    } catch {
+      /* sem áudio: o cronômetro funciona só na tela */
+    }
+    setRestante((minutos ?? 0) * 60);
+    setPausado(false);
+    setTerminou(false);
+  };
+
+  const avisarFim = () => {
+    try {
+      navigator.vibrate?.([300, 150, 300]);
+    } catch {
+      /* vibração não disponível */
+    }
+    try {
+      const ctx = audioRef.current;
+      if (!ctx) return;
+      const tom = ctx.createOscillator();
+      const volume = ctx.createGain();
+      tom.frequency.value = 880;
+      volume.gain.value = 0.2;
+      tom.connect(volume);
+      volume.connect(ctx.destination);
+      tom.start();
+      tom.stop(ctx.currentTime + 0.6);
+    } catch {
+      /* som não disponível */
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.close().catch(() => undefined);
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 text-white overflow-hidden animate-in fade-in duration-200">
@@ -87,6 +173,62 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
             {currentStep + 1}. {cleanStepText(steps[currentStep])}
           </div>
         </div>
+
+        {/* Cronômetro: só aparece nos passos que têm tempo escrito */}
+        {minutos !== null && (
+          <div className="mt-5 p-4 rounded-2xl bg-stone-900/90 border border-stone-800 space-y-3">
+            {restante === null ? (
+              <button
+                type="button"
+                onClick={iniciar}
+                className="w-full min-h-[56px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[18px]"
+              >
+                Iniciar {minutos} min
+              </button>
+            ) : (
+              <>
+                <p
+                  role="timer"
+                  aria-live="polite"
+                  className={`text-center font-extrabold text-[40px] tabular-nums ${
+                    terminou ? 'text-amber-300' : 'text-emerald-300'
+                  }`}
+                >
+                  {formatarTempo(restante)}
+                </p>
+                {terminou ? (
+                  <p className="text-center text-[18px] font-bold text-amber-200">Tempo concluído!</p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setPausado((p) => !p)}
+                      className="min-h-[52px] rounded-2xl bg-stone-800 hover:bg-stone-700 text-white font-bold text-[17px]"
+                    >
+                      {pausado ? 'Continuar' : 'Pausar'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRestante(null)}
+                      className="min-h-[52px] rounded-2xl bg-stone-800 hover:bg-stone-700 text-white font-bold text-[17px]"
+                    >
+                      Zerar
+                    </button>
+                  </div>
+                )}
+                {terminou && (
+                  <button
+                    type="button"
+                    onClick={() => setRestante(null)}
+                    className="w-full min-h-[52px] rounded-2xl bg-stone-800 hover:bg-stone-700 text-white font-bold text-[17px]"
+                  >
+                    Fechar cronômetro
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        )}
 
         {/* Seu Neco Encouragement */}
         <div className="mt-6 flex items-center gap-3 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/60">

@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Modo guiado: cronômetro nos passos com tempo (etapa 1)
+- `StepByStepModal.tsx`: aparece "Iniciar N min" só nos passos com tempo escrito. Contagem regressiva, pausar, zerar, aviso sonoro e vibração ao terminar. O cronômetro reinicia a cada passo.
+- O aviso usa o áudio do próprio navegador, sem serviço externo nem custo.
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Plano do modo guiado (sem alteração de código)
 - Criado `docs/plano-modo-guiado.md`: cronômetro nos passos com tempo, metade e dobro com aviso para quantidades não convertidas, leitura em voz alta e tela acesa.
 - Premissa: quantidades são texto livre no banco, por isso a conversão exige regras.

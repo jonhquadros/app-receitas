@@ -46,5 +46,8 @@ Plano para expandir o "Modo passo a passo (guiado)" que já existe. **Nenhuma al
 - Uma pessoa de 60 anos consegue iniciar um cronômetro, trocar para dobro e ouvir um passo sem ajuda.
 - Nenhuma quantidade convertida aparece errada sem aviso.
 
-## Próximo passo
-Aprovar as quatro decisões acima. Depois, implementar a etapa 1 e testar no preview.
+## Status
+- Decisões aprovadas em 29/12/2026: as quatro.
+- Etapa 1 (cronômetro): implementada, aguardando teste no preview.
+- Etapa 2 (metade e dobro): próxima, depois do teste da etapa 1.
+- Etapa 3 (voz e tela acesa): usar recursos gratuitos do navegador (Web Speech e Wake Lock), sem serviço pago.
