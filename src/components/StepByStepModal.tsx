@@ -57,6 +57,87 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
     return rawStep.replace(/^\d+\.\s*/, '');
   };
 
+  // ---- Ouvir o passo (voz do próprio navegador, sem custo) ----
+  const suportaVoz = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  const [falando, setFalando] = useState(false);
+
+  const escolherVozPt = (): SpeechSynthesisVoice | undefined => {
+    const vozes = window.speechSynthesis.getVoices();
+    return (
+      vozes.find((v) => v.lang.toLowerCase() === 'pt-br') ||
+      vozes.find((v) => v.lang.toLowerCase().startsWith('pt'))
+    );
+  };
+
+  const ouvirPasso = () => {
+    if (!suportaVoz) return;
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    if (falando) {
+      setFalando(false);
+      return;
+    }
+    const fala = new SpeechSynthesisUtterance(cleanStepText(steps[currentStep]));
+    fala.lang = 'pt-BR';
+    fala.rate = 0.9;
+    const voz = escolherVozPt();
+    if (voz) fala.voice = voz;
+    fala.onend = () => setFalando(false);
+    fala.onerror = () => setFalando(false);
+    setFalando(true);
+    synth.speak(fala);
+  };
+
+  // A leitura para ao trocar de passo e ao sair da receita.
+  useEffect(() => {
+    if (suportaVoz) window.speechSynthesis.cancel();
+    setFalando(false);
+  }, [currentStep]);
+
+  useEffect(() => {
+    return () => {
+      if (suportaVoz) window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  // ---- Manter a tela acesa (Wake Lock, quando o aparelho permitir) ----
+  const suportaTela = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
+  const [telaAcesa, setTelaAcesa] = useState(false);
+  const telaDesejadaRef = useRef(false);
+  const travaRef = useRef<any>(null);
+
+  const ligarTela = async () => {
+    try {
+      const trava = await (navigator as any).wakeLock.request('screen');
+      travaRef.current = trava;
+      trava.addEventListener?.('release', () => setTelaAcesa(false));
+      telaDesejadaRef.current = true;
+      setTelaAcesa(true);
+    } catch {
+      telaDesejadaRef.current = false;
+      setTelaAcesa(false);
+    }
+  };
+
+  const desligarTela = () => {
+    telaDesejadaRef.current = false;
+    travaRef.current?.release?.().catch?.(() => undefined);
+    travaRef.current = null;
+    setTelaAcesa(false);
+  };
+
+  // Quando a pessoa volta ao app, a tela é pedida de novo, se ela tinha pedido.
+  useEffect(() => {
+    const aoVoltar = () => {
+      if (document.visibilityState === 'visible' && telaDesejadaRef.current) ligarTela();
+    };
+    document.addEventListener('visibilitychange', aoVoltar);
+    return () => {
+      document.removeEventListener('visibilitychange', aoVoltar);
+      desligarTela();
+    };
+  }, []);
+
   // Cronômetro do passo (sem serviço externo: usa o relógio e o som do próprio navegador)
   const minutos = minutosDoPasso(cleanStepText(steps[currentStep]));
   const [restante, setRestante] = useState<number | null>(null); // segundos
@@ -204,6 +285,36 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
             {currentStep + 1}. {cleanStepText(steps[currentStep])}
           </div>
         </div>
+
+        {/* Ouvir o passo e manter a tela acesa */}
+        {(suportaVoz || suportaTela) && (
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {suportaVoz && (
+              <button
+                type="button"
+                onClick={ouvirPasso}
+                aria-pressed={falando}
+                className="min-h-[52px] rounded-2xl bg-stone-800 hover:bg-stone-700 text-white font-bold text-[17px]"
+              >
+                {falando ? 'Parar leitura' : 'Ouvir este passo'}
+              </button>
+            )}
+            {suportaTela ? (
+              <button
+                type="button"
+                onClick={() => (telaAcesa ? desligarTela() : ligarTela())}
+                aria-pressed={telaAcesa}
+                className={`min-h-[52px] rounded-2xl font-bold text-[17px] ${
+                  telaAcesa ? 'bg-emerald-600 text-white' : 'bg-stone-800 hover:bg-stone-700 text-white'
+                }`}
+              >
+                {telaAcesa ? 'Tela acesa: ligada' : 'Manter tela acesa'}
+              </button>
+            ) : (
+              <p className="text-[14px] text-stone-400 self-center">Este aparelho não permite manter a tela acesa.</p>
+            )}
+          </div>
+        )}
 
         {/* Cronômetro: só aparece nos passos que têm tempo escrito */}
         {minutos !== null && (

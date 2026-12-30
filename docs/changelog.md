@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Modo guiado: ouvir o passo e manter a tela acesa (etapa 3)
+- `StepByStepModal.tsx`: botão "Ouvir este passo" com a voz em português do aparelho (API de voz do navegador, sem custo). A leitura para ao trocar de passo e ao sair.
+- Botão "Manter tela acesa" (Wake Lock). Quando o aparelho não permite, aparece uma mensagem simples.
+- Pendente: teste no preview.
+
 ## 2026-12-29 — Modo guiado: metade e dobro (etapa 2)
 - `escalaReceita.ts`: ajusta a quantidade do começo de cada ingrediente (números, frações, ½ ¼ ¾). Quando não há número, mostra "(ajuste por conta própria)".
 - `StepByStepModal.tsx`: seletor Metade / Normal / Dobro e a lista de ingredientes ajustada. Os passos mantêm as quantidades originais.
