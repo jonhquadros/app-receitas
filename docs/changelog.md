@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-29 — Plano do modo guiado concluído
+- Etapas 1 (cronômetro), 2 (metade e dobro) e 3 (ouvir o passo e tela acesa) testadas no preview e aprovadas.
+- Próxima etapa a definir (não há etapa 4 neste plano).
+
 ## 2026-12-29 — Modo guiado: ouvir o passo e manter a tela acesa (etapa 3)
 - `StepByStepModal.tsx`: botão "Ouvir este passo" com a voz em português do aparelho (API de voz do navegador, sem custo). A leitura para ao trocar de passo e ao sair.
 - Botão "Manter tela acesa" (Wake Lock). Quando o aparelho não permite, aparece uma mensagem simples.

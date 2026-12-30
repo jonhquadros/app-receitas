@@ -51,5 +51,6 @@ Plano para expandir o "Modo passo a passo (guiado)" que já existe. **Nenhuma al
 - Etapa 1 (cronômetro): implementada, aguardando teste no preview.
 - Etapa 1 (cronômetro): testada no preview e aprovada.
 - Etapa 2 (metade e dobro): testada no preview e aprovada.
-- Etapa 3 (voz e tela acesa): implementada com recursos gratuitos do navegador, aguardando teste no preview. Ajusta a lista de ingredientes; os passos mantêm as quantidades originais.
+- Etapa 3 (voz e tela acesa): testada no preview e aprovada.
+- **Plano concluído em 29/12/2026.** Não há etapa 4 neste plano. Ajusta a lista de ingredientes; os passos mantêm as quantidades originais.
 - Etapa 3 (voz e tela acesa): usar recursos gratuitos do navegador (Web Speech e Wake Lock), sem serviço pago.
