@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Session } from '@supabase/supabase-js';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { supabase, isSupabaseConfigured, hasPendingRecovery, clearPendingRecovery } from '../lib/supabase';
 import { DbProfile } from '../types/database';
 
 interface AuthContextType {
@@ -14,14 +14,34 @@ interface AuthContextType {
   signUp: (email: string, pass: string, nome?: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: string | null }>;
+  signInWithGoogle: () => Promise<{ error: string | null }>;
+  recoveryPending: boolean;
+  completePasswordRecovery: (newPassword: string) => Promise<{ error: string | null }>;
   refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Mensagem exibida quando o e-mail já tem conta (o AuthModal oferece o botão "Entrar com este e-mail").
+export const EMAIL_EXISTS_MESSAGE = 'Este e-mail já tem conta no Seu Neco.';
+
+// Traduz os erros do Supabase Auth para português simples.
+export function traduzirErroAuth(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes('already registered') || m.includes('already been registered')) return EMAIL_EXISTS_MESSAGE;
+  if (m.includes('password should be at least')) return 'Crie uma senha com pelo menos 6 letras ou números.';
+  if (m.includes('invalid login credentials')) return 'E-mail ou senha incorretos. Confira e tente de novo.';
+  if (m.includes('email not confirmed')) return 'Confirme seu e-mail antes de entrar. Procure a mensagem na sua caixa de entrada.';
+  if (m.includes('invalid email')) return 'Digite um e-mail válido, por exemplo: nome@exemplo.com';
+  return msg;
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
+  // true quando a pessoa chegou pelo link de redefinicao de senha: precisa criar a nova senha antes de usar o app.
+  // Inicia true se a página foi aberta pelo link de redefinição (mesmo após recarregar).
+  const [recoveryPending, setRecoveryPending] = useState<boolean>(() => hasPendingRecovery());
   const [profile, setProfile] = useState<DbProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -103,7 +123,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Escutar mudanças de autenticação (login, logout, refresh de token)
       const {
         data: { subscription },
-      } = supabase.auth.onAuthStateChange(async (_event, currentSession) => {
+      } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
+        if (event === 'PASSWORD_RECOVERY') setRecoveryPending(true);
         if (!mounted) return;
         setSession(currentSession);
         setUser(currentSession?.user ?? null);
@@ -155,6 +176,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Login com Google (OAuth). Redireciona o navegador para o Google; o retorno chega ao app já logado.
+  const signInWithGoogle = async (): Promise<{ error: string | null }> => {
+    if (!isSupabaseConfigured() || !supabase) {
+      return { error: 'Serviço de autenticação não configurado.' };
+    }
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) return { error: error.message };
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || 'Não foi possível entrar com o Google.' };
+    }
+  };
+
   const signUp = async (
     email: string,
     pass: string,
@@ -182,7 +220,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               'Limite temporário de cadastros atingido no Supabase. Aguarde alguns instantes ou faça login.',
           };
         }
-        return { error: error.message };
+        return { error: traduzirErroAuth(error.message) };
       }
 
       if (data.user) {
@@ -194,6 +232,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Conclui a redefinicao: grava a nova senha e libera o app.
+  const completePasswordRecovery = async (newPassword: string): Promise<{ error: string | null }> => {
+    if (!isSupabaseConfigured() || !supabase) {
+      return { error: 'Serviço de autenticação não configurado.' };
+    }
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) return { error: error.message };
+      clearPendingRecovery();
+      setRecoveryPending(false);
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || 'Não foi possível salvar a nova senha.' };
+    }
+  };
+
   const signOut = async () => {
     if (isSupabaseConfigured() && supabase) {
       await supabase.auth.signOut();
@@ -201,6 +255,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
     setSession(null);
     setProfile(null);
+    clearPendingRecovery();
+    setRecoveryPending(false);
   };
 
   const resetPassword = async (email: string): Promise<{ error: string | null }> => {
@@ -250,6 +306,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         signUp,
         signOut,
         resetPassword,
+        signInWithGoogle,
+        recoveryPending,
+        completePasswordRecovery,
         refreshProfile,
       }}
     >

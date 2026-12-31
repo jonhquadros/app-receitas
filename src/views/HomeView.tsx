@@ -3,6 +3,7 @@ import { Search, History, Coffee, GlassWater, Leaf, Droplets, HeartHandshake, Ch
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
 import { useRecentRecipes } from '../context/RecentRecipesContext';
+import { useAuth } from '../context/AuthContext';
 
 interface HomeViewProps {
   recipes: Recipe[];
@@ -92,6 +93,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
     },
   ];
 
+  const { profile } = useAuth();
+  const primeiroNome = profile?.nome?.trim().split(' ')[0] ?? '';
+
   return (
     <div className="space-y-6 pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
       {/* Welcome & Seu Neco Greeting Header */}
@@ -101,7 +105,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
         <div>
           <h1 className="text-[24px] sm:text-[26px] font-bold text-stone-900 dark:text-stone-100 leading-tight">
-            Olá! O que você quer preparar hoje?
+            {primeiroNome ? `Olá, ${primeiroNome}! O que você quer preparar hoje?` : 'Olá! O que você quer preparar hoje?'}
           </h1>
           <p className="text-[15px] text-stone-600 dark:text-stone-400 mt-0.5">
             Bem-vindo ao acervo de receitas naturais do Seu Neco.
@@ -128,6 +132,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="flex items-center justify-center gap-3 py-10 text-emerald-700 dark:text-emerald-400" aria-live="polite">
           <div className="w-5 h-5 rounded-full border-2 border-emerald-200 border-t-emerald-700 dark:border-emerald-900 dark:border-t-emerald-400 animate-spin" />
           <span className="text-[15px] font-semibold">Carregando suas receitas...</span>
+        </div>
+      )}
+
+      {/* Featured Recipe Of The Day */}
+      {recipeOfDay && (
+        <div className="space-y-2">
+          <h2 className="text-[20px] font-bold text-stone-900 dark:text-stone-100 px-1">
+            Receita do dia
+          </h2>
+          <RecipeCard recipe={recipeOfDay} onSelect={onSelectRecipe} featured />
         </div>
       )}
 
@@ -173,16 +187,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             ))}
           </div>
-        </div>
-      )}
-
-      {/* Featured Recipe Of The Day */}
-      {recipeOfDay && (
-        <div className="space-y-2">
-          <h2 className="text-[20px] font-bold text-stone-900 dark:text-stone-100 px-1">
-            Receita do dia
-          </h2>
-          <RecipeCard recipe={recipeOfDay} onSelect={onSelectRecipe} featured />
         </div>
       )}
 

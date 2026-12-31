@@ -19,7 +19,6 @@ export interface Recipe {
   seuNecoTips: string[];
   attention: string;
   isRecipeOfDay?: boolean;
-  isPreview?: boolean;
 }
 
 export type ThemeMode = 'light' | 'dark' | 'system';

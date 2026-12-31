@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useDeferredValue, useRef, useMemo } from 'react';
 import { Search, X, Clock, Filter, Sparkles, Check } from 'lucide-react';
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
@@ -7,6 +7,10 @@ interface SearchViewProps {
   recipes: Recipe[];
   initialCategory?: string;
   initialQuery?: string;
+  initialTime?: TimeFilter;
+  onQueryChange?: (query: string) => void;
+  onCategoryChange?: (category: string) => void;
+  onTimeChange?: (time: TimeFilter) => void;
   onSelectRecipe: (recipe: Recipe) => void;
 }
 
@@ -25,15 +29,70 @@ export function cleanForFuzzy(str: string): string {
   return normalizeSearchText(str).replace(/[^a-z0-9]/g, '');
 }
 
+// Linguagem do dia a dia -> palavras que aparecem nas receitas. Só ajusta a busca;
+// não faz promessa de efeito. Chaves sem acento e em minúsculas.
+const SINONIMOS: Record<string, string[]> = {
+  'relaxar': ['camomila', 'erva-cidreira', 'melissa', 'valeriana', 'lavanda', 'maracuja', 'calmante'],
+  'calma': ['camomila', 'erva-cidreira', 'melissa', 'valeriana', 'lavanda', 'maracuja', 'calmante'],
+  'dormir': ['sono', 'valeriana', 'camomila', 'melissa', 'erva-cidreira', 'lavanda', 'maracuja'],
+  'sono': ['valeriana', 'camomila', 'melissa', 'erva-cidreira', 'lavanda', 'maracuja'],
+  'noite': ['noturna', 'camomila', 'erva-cidreira', 'valeriana', 'melissa'],
+  'manha': ['cafe', 'energia', 'suco'],
+  'cafe': ['cafe', 'energia'],
+  'energia': ['energia', 'gengibre', 'cafe'],
+  'gelada': ['gelad', 'fria'],
+  'geladinha': ['gelad', 'fria'],
+  'quente': ['quente', 'infusao', 'cha'],
+  'refrescante': ['gelad', 'fria', 'limao', 'hortela'],
+  'pra relaxar': ['camomila', 'erva-cidreira', 'melissa', 'valeriana', 'lavanda', 'maracuja', 'calmante'],
+  'suco da manha': ['suco', 'cafe', 'energia'],
+};
+
+// Termos da busca depois de expandir a linguagem do dia a dia.
+function expandirTermos(q: string): string[] {
+  const termos = new Set<string>([q]);
+  q.split(/\s+/).forEach((palavra) => {
+    (SINONIMOS[palavra] || []).forEach((t) => termos.add(normalizeSearchText(t)));
+  });
+  Object.keys(SINONIMOS).forEach((frase) => {
+    if (frase.includes(' ') && q.includes(frase)) {
+      SINONIMOS[frase].forEach((t) => termos.add(normalizeSearchText(t)));
+    }
+  });
+  return [...termos];
+}
+
+export type OrdemBusca = 'relevancia' | 'rapido' | 'facil';
+
 export const SearchView: React.FC<SearchViewProps> = ({
   recipes,
   initialCategory = '',
   initialQuery = '',
+  initialTime = 'all',
+  onQueryChange,
+  onCategoryChange,
+  onTimeChange,
   onSelectRecipe,
 }) => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [selectedTime, setSelectedTime] = useState<TimeFilter>('all');
+  const [selectedTime, setSelectedTime] = useState<TimeFilter>(initialTime);
+  const [ordem, setOrdem] = useState<OrdemBusca>('relevancia');
+  // O campo responde na hora; a lista é recalculada logo depois (evita travar a digitação no celular).
+  const queryDef = useDeferredValue(searchQuery);
+
+  // Guarda o termo e os filtros só ao sair da busca (ex.: ao abrir uma receita), e não a cada letra.
+  // Enviar a cada letra fazia o App redesenhar a tela e o celular perdia caracteres.
+  const valoresRef = useRef({ searchQuery, selectedCategory, selectedTime });
+  valoresRef.current = { searchQuery, selectedCategory, selectedTime };
+  useEffect(() => {
+    return () => {
+      const v = valoresRef.current;
+      onQueryChange?.(v.searchQuery);
+      onCategoryChange?.(v.selectedCategory);
+      onTimeChange?.(v.selectedTime);
+    };
+  }, []);
 
   useEffect(() => {
     if (initialCategory) setSelectedCategory(initialCategory);
@@ -58,62 +117,110 @@ export const SearchView: React.FC<SearchViewProps> = ({
     { id: '30', label: 'Até 30 min', desc: 'Completas' },
   ];
 
-  const normalizedQuery = normalizeSearchText(searchQuery);
+  const normalizedQuery = normalizeSearchText(queryDef);
   const hasMinQuery = normalizedQuery.length >= 2;
 
-  const filteredRecipes = recipes.filter((recipe) => {
-    // 1. Filtro de Categoria
-    const categoryMatch =
-      !selectedCategory ||
-      selectedCategory === 'Todas' ||
-      recipe.category === selectedCategory ||
-      recipe.categoryDisplay.toLowerCase().includes(selectedCategory.toLowerCase());
+  // Expande a frase em termos uma vez por busca (não a cada receita).
+  const termosBusca = useMemo(
+    () => (hasMinQuery ? expandirTermos(normalizedQuery) : []),
+    [hasMinQuery, normalizedQuery]
+  );
+  const fuzzyQuery = useMemo(() => cleanForFuzzy(queryDef), [queryDef]);
 
-    // 2. Filtro de Tempo (até 10 min / até 30 min)
-    let timeMatch = true;
-    if (selectedTime === '10') {
-      timeMatch = recipe.totalMinutes <= 10;
-    } else if (selectedTime === '30') {
-      timeMatch = recipe.totalMinutes <= 30;
+  // Texto de cada receita preparado uma vez só (muda apenas quando a lista muda).
+  const indice = useMemo(
+    () =>
+      recipes.map((r) => ({
+        r,
+        title: normalizeSearchText(r.title),
+        code: normalizeSearchText(r.code),
+        category: normalizeSearchText(r.categoryDisplay),
+        use: normalizeSearchText(r.traditionalUse),
+        ing: r.ingredients.map((i) => normalizeSearchText(i)),
+        tips: r.seuNecoTips.map((t) => normalizeSearchText(t)),
+        subs: normalizeSearchText(r.substitutions || ''),
+        titleF: cleanForFuzzy(r.title),
+        categoryF: cleanForFuzzy(r.categoryDisplay),
+        useF: cleanForFuzzy(r.traditionalUse),
+        ingF: r.ingredients.map((i) => cleanForFuzzy(i)),
+      })),
+    [recipes]
+  );
+
+  type ItemIndice = (typeof indice)[number];
+
+  // Motivos e pontuação de uma receita para a busca atual.
+  const avaliar = (x: ItemIndice) => {
+    const tem = (t: string) => termosBusca.some((term) => t.includes(term));
+    const motivos: string[] = [];
+    let pontos = 0;
+    if (tem(x.title)) { motivos.push('nome'); pontos += 3; }
+    if (tem(x.category)) { motivos.push('tipo de bebida'); pontos += 2; }
+    if (x.ing.some(tem)) { motivos.push('ingrediente'); pontos += 1; }
+    if (tem(x.use)) { motivos.push('uso tradicional'); pontos += 1; }
+    if (x.tips.some(tem)) motivos.push('dica');
+    const combina =
+      tem(x.title) ||
+      tem(x.code) ||
+      tem(x.category) ||
+      tem(x.use) ||
+      x.ing.some(tem) ||
+      x.tips.some(tem) ||
+      tem(x.subs) ||
+      (fuzzyQuery.length > 0 &&
+        (x.titleF.includes(fuzzyQuery) ||
+          x.categoryF.includes(fuzzyQuery) ||
+          x.useF.includes(fuzzyQuery) ||
+          x.ingF.some((i) => i.includes(fuzzyQuery))));
+    return { combina, motivos, pontos };
+  };
+
+  // Filtra, pontua e ordena em uma só passagem.
+  const resultados = useMemo(() => {
+    const saida: { r: Recipe; motivos: string[]; pontos: number }[] = [];
+    for (const x of indice) {
+      const r = x.r;
+
+      // 1. Categoria
+      const categoryMatch =
+        !selectedCategory ||
+        selectedCategory === 'Todas' ||
+        r.category === selectedCategory ||
+        r.categoryDisplay.toLowerCase().includes(selectedCategory.toLowerCase());
+      if (!categoryMatch) continue;
+
+      // 2. Tempo (até 10 / até 30 min)
+      if (selectedTime === '10' && r.totalMinutes > 10) continue;
+      if (selectedTime === '30' && r.totalMinutes > 30) continue;
+
+      // 3. Texto da busca
+      if (!hasMinQuery) {
+        saida.push({ r, motivos: [], pontos: 0 });
+        continue;
+      }
+      const av = avaliar(x);
+      if (!av.combina) continue;
+      saida.push({ r, motivos: av.motivos, pontos: av.pontos });
     }
 
-    if (!categoryMatch || !timeMatch) return false;
+    saida.sort((a, b) => {
+      if (ordem === 'rapido') return a.r.totalMinutes - b.r.totalMinutes;
+      if (ordem === 'facil')
+        return a.r.ingredients.length + a.r.steps.length - (b.r.ingredients.length + b.r.steps.length);
+      return hasMinQuery ? b.pontos - a.pontos : 0;
+    });
+    return saida;
+    // avaliar depende apenas de termosBusca e fuzzyQuery, já listados abaixo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indice, termosBusca, fuzzyQuery, hasMinQuery, selectedCategory, selectedTime, ordem]);
 
-    // 3. Busca por texto a partir de 2 letras tolerando acentos
-    if (!hasMinQuery) {
-      return true; // Exibe as receitas da categoria/tempo se ainda não digitou 2 letras
-    }
+  const filteredRecipes = resultados.map((x) => x.r);
 
-    const normTitle = normalizeSearchText(recipe.title);
-    const normCode = normalizeSearchText(recipe.code);
-    const normCategory = normalizeSearchText(recipe.categoryDisplay);
-    const normUse = normalizeSearchText(recipe.traditionalUse);
-    const normIngredients = recipe.ingredients.some((ing) =>
-      normalizeSearchText(ing).includes(normalizedQuery)
-    );
-    const normTips = recipe.seuNecoTips.some((tip) =>
-      normalizeSearchText(tip).includes(normalizedQuery)
-    );
-    const normSubstitutions = normalizeSearchText(recipe.substitutions || '');
-
-    const fuzzyQuery = cleanForFuzzy(searchQuery);
-    const fuzzyMatch =
-      cleanForFuzzy(recipe.title).includes(fuzzyQuery) ||
-      cleanForFuzzy(recipe.categoryDisplay).includes(fuzzyQuery) ||
-      cleanForFuzzy(recipe.traditionalUse).includes(fuzzyQuery) ||
-      recipe.ingredients.some((ing) => cleanForFuzzy(ing).includes(fuzzyQuery));
-
-    return (
-      normTitle.includes(normalizedQuery) ||
-      normCode.includes(normalizedQuery) ||
-      normCategory.includes(normalizedQuery) ||
-      normUse.includes(normalizedQuery) ||
-      normIngredients ||
-      normTips ||
-      normSubstitutions.includes(normalizedQuery) ||
-      fuzzyMatch
-    );
-  });
+  // Mostra os primeiros resultados; o restante aparece sob demanda.
+  const [mostrar, setMostrar] = useState(40);
+  useEffect(() => {
+    setMostrar(40);
+  }, [queryDef, selectedCategory, selectedTime, ordem]);
 
   return (
     <div className="space-y-6 pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
@@ -225,6 +332,34 @@ export const SearchView: React.FC<SearchViewProps> = ({
           </div>
         </div>
 
+        {/* Ordem dos resultados */}
+        <div className="space-y-2">
+          <p className="text-[15px] font-bold text-stone-700 dark:text-stone-300">Ordenar por</p>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                { id: 'relevancia', label: 'Mais relevante' },
+                { id: 'rapido', label: 'Mais rápido' },
+                { id: 'facil', label: 'Mais fácil' },
+              ] as { id: OrdemBusca; label: string }[]
+            ).map((op) => (
+              <button
+                key={op.id}
+                type="button"
+                aria-pressed={ordem === op.id}
+                onClick={() => setOrdem(op.id)}
+                className={`min-h-[44px] px-4 rounded-xl text-[15px] font-bold transition-colors ${
+                  ordem === op.id
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-300 dark:border-stone-700'
+                }`}
+              >
+                {op.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Clear Filters Button if any active */}
         {(selectedCategory || selectedTime !== 'all' || searchQuery) && (
           <div className="pt-2 text-right">
@@ -259,9 +394,25 @@ export const SearchView: React.FC<SearchViewProps> = ({
 
         {filteredRecipes.length > 0 ? (
           <div className="grid grid-cols-1 gap-3.5 scroll-smooth">
-            {filteredRecipes.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} onSelect={onSelectRecipe} />
+            {resultados.slice(0, mostrar).map(({ r: recipe, motivos }) => (
+              <div key={recipe.id} className="space-y-1.5">
+                <RecipeCard recipe={recipe} onSelect={onSelectRecipe} />
+                {motivos.length > 0 && (
+                  <p className="text-[14px] text-stone-600 dark:text-stone-400 px-1">
+                    Apareceu por: {motivos.join(', ')}
+                  </p>
+                )}
+              </div>
             ))}
+            {resultados.length > mostrar && (
+              <button
+                type="button"
+                onClick={() => setMostrar((m) => m + 40)}
+                className="w-full min-h-[52px] rounded-2xl border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 dark:hover:bg-emerald-950/30"
+              >
+                Ver mais {Math.min(40, resultados.length - mostrar)} receitas
+              </button>
+            )}
           </div>
         ) : (
           <div className="p-8 text-center rounded-3xl bg-white dark:bg-[#1E2220] border-2 border-stone-200 dark:border-stone-800 space-y-4">

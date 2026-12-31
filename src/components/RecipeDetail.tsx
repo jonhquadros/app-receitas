@@ -17,6 +17,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Recipe } from '../types/recipe';
+import { adicionarIngredientes } from '../utils/minhaLista';
 import { useFavorites } from '../context/FavoritesContext';
 import { useFontSize } from '../context/FontSizeContext';
 import { FontSizeControls } from './FontSizeControls';
@@ -34,7 +35,33 @@ interface RecipeDetailProps {
   onBack: () => void;
 }
 
+// Texto enviado pelo WhatsApp: título, dados, ingredientes e modo de preparo.
+// Se a mensagem ficar longa demais para o link, corta os passos e avisa.
+function textoWhatsApp(recipe: Recipe): string {
+  const ingredientes = recipe.ingredients.map((i) => `• ${i}`).join('\n');
+  const passos = recipe.steps.map((p, idx) => `${idx + 1}. ${p}`);
+  const montar = (lista: string[], aviso: string) =>
+    [
+      `*${recipe.title}*`,
+      `${recipe.categoryDisplay} · ${recipe.totalTimeDisplay} · ${recipe.yield}`,
+      '',
+      '*Ingredientes:*',
+      ingredientes,
+      '',
+      '*Modo de preparo:*',
+      ...lista,
+      aviso,
+      '',
+      'Receita do Seu Neco. Veja no app Receitas do Seu Neco.',
+      'As informações são tradicionais e não substituem orientação de profissional de saúde.',
+    ].join('\n');
+  const completo = montar(passos, '');
+  if (completo.length <= 2500) return completo;
+  return montar(passos.slice(0, 5), '… (passos completos no app)');
+}
+
 export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) => {
+  const [mensagemLista, setMensagemLista] = useState<string | null>(null);
   const { isFavorite, toggleFavorite } = useFavorites();
   const { getTextSizeClass } = useFontSize();
   const [showStepByStep, setShowStepByStep] = useState(false);
@@ -60,6 +87,8 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
   const [isTermsPrivacyOpen, setIsTermsPrivacyOpen] = useState(false);
 
   const favorited = isFavorite(recipe.id);
+  // true só logo depois de salvar, para o coração pulsar uma vez.
+  const [justSaved, setJustSaved] = useState(false);
 
   const toggleIngredientCheck = (index: number) => {
     setCheckedIngredients((prev) => ({
@@ -74,9 +103,47 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
   const stepClass = getTextSizeClass('step');
 
   return (
-    <div className="pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6 space-y-6">
+    <div className="recipe-print pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6 space-y-6">
+      {/* Ações: enviar para alguém e imprimir (não aparecem na impressão) */}
+      <div className="no-print flex flex-wrap gap-3">
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(recipe))}`}
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[16px] flex items-center justify-center text-center px-3 transition-colors"
+        >
+          Enviar pelo WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => {
+            (async () => {
+              try {
+                const n = await adicionarIngredientes(recipe.title, recipe.ingredients);
+                setMensagemLista(n > 0 ? `${n} ingrediente(s) adicionado(s) à sua lista.` : 'Esses ingredientes já estão na sua lista.');
+              } catch (e: any) {
+                setMensagemLista(e?.message || 'Não foi possível salvar. Tente de novo.');
+              }
+              setTimeout(() => setMensagemLista(null), 3500);
+            })();
+          }}
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
+        >
+          Adicionar à lista de compras
+        </button>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="flex-1 min-w-[160px] min-h-[52px] rounded-2xl bg-white dark:bg-[#1E2220] border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 transition-colors"
+        >
+          Imprimir receita
+        </button>
+      </div>
+      {mensagemLista && (
+        <p role="status" className="no-print text-[16px] font-bold text-emerald-800 dark:text-emerald-300">{mensagemLista}</p>
+      )}
       {/* Top Header Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-2">
         <button
           onClick={onBack}
           className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-bold min-h-[52px] active:scale-95 transition-all"
@@ -92,7 +159,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
 
           {/* Favorite Button */}
           <button
-            onClick={() => toggleFavorite(recipe.id)}
+            onClick={() => { if (!favorited) setJustSaved(true); toggleFavorite(recipe.id); }}
             className={`shrink-0 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded-2xl min-h-[52px] font-bold transition-all active:scale-95 ${
               favorited
                 ? 'bg-red-100 text-red-700 dark:bg-red-950/70 dark:text-red-300 border border-red-300 dark:border-red-800'
@@ -101,7 +168,8 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
             aria-label={favorited ? 'Remover receita dos favoritos' : 'Salvar receita nos favoritos'}
           >
             <Heart
-              className={`w-5 h-5 ${
+              onAnimationEnd={() => setJustSaved(false)}
+              className={`w-5 h-5 transition-colors duration-200 ${justSaved ? 'neco-heart-pulse' : ''} ${
                 favorited ? 'fill-red-500 text-red-500' : 'stroke-[2.2]'
               }`}
             />
@@ -418,6 +486,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({ recipe, onBack }) =>
         <StepByStepModal
           recipeTitle={recipe.title}
           steps={recipe.steps}
+          ingredients={recipe.ingredients}
           onClose={() => setShowStepByStep(false)}
         />
       )}

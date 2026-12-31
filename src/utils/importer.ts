@@ -149,7 +149,7 @@ export function parseRecipesCSV(csvText: string): BatchRecipeItem[] {
       armazenamento: row.armazenamento || '',
       substituicoes: row.substituicoes || null,
       atencao: row.atencao || '',
-      is_preview: row.is_preview === 'true' || row.is_preview === true,
+      is_preview: false,
       ingredientes: parseList(row.ingredientes),
       utensilios: parseList(row.utensilios),
       modo_preparo: parseList(row.modo_preparo),
@@ -261,7 +261,7 @@ export async function importRecipesBatch(
             armazenamento: item.armazenamento.trim(),
             substituicoes: item.substituicoes ? item.substituicoes.trim() : null,
             atencao: item.atencao.trim(),
-            is_preview: item.is_preview ?? false,
+            is_preview: false,
           },
           { onConflict: 'numero' }
         )
