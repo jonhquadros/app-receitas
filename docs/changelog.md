@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-30 — Busca mais rápida em frases longas
+- `SearchView.tsx`: o texto de cada receita é preparado uma vez (não a cada letra). A expansão da frase e a pontuação são calculadas uma vez por busca. Filtro, pontuação e ordenação passam a acontecer numa só passagem.
+- Resultados mostrados em lotes de 40, com o botão "Ver mais" para o restante.
+- Pendente: teste no preview, em celular.
+
 ## 2026-12-30 — Busca: termo guardado só ao sair (correção do celular)
 - `SearchView.tsx`: o termo e os filtros não são mais enviados ao App a cada letra. São guardados ao sair da busca, por exemplo ao abrir uma receita. Isso evita que o celular perca letras na digitação.
 - Pendente: teste no preview, em celular.

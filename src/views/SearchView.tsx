@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useDeferredValue, useRef } from 'react';
+import React, { useState, useEffect, useDeferredValue, useRef, useMemo } from 'react';
 import { Search, X, Clock, Filter, Sparkles, Check } from 'lucide-react';
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
@@ -120,73 +120,107 @@ export const SearchView: React.FC<SearchViewProps> = ({
   const normalizedQuery = normalizeSearchText(queryDef);
   const hasMinQuery = normalizedQuery.length >= 2;
 
-  const termosBusca = hasMinQuery ? expandirTermos(normalizedQuery) : [];
-  const casa = (texto: string) => termosBusca.some((t) => normalizeSearchText(texto).includes(t));
+  // Expande a frase em termos uma vez por busca (não a cada receita).
+  const termosBusca = useMemo(
+    () => (hasMinQuery ? expandirTermos(normalizedQuery) : []),
+    [hasMinQuery, normalizedQuery]
+  );
+  const fuzzyQuery = useMemo(() => cleanForFuzzy(queryDef), [queryDef]);
 
-  // Por que cada receita apareceu (mostrado abaixo do resultado)
-  const motivosDe = (recipe: (typeof recipes)[number]): string[] => {
-    const m: string[] = [];
-    if (casa(recipe.title)) m.push('nome');
-    if (casa(recipe.categoryDisplay)) m.push('tipo de bebida');
-    if (recipe.ingredients.some((i) => casa(i))) m.push('ingrediente');
-    if (casa(recipe.traditionalUse)) m.push('uso tradicional');
-    if (recipe.seuNecoTips.some((t) => casa(t))) m.push('dica');
-    return m;
+  // Texto de cada receita preparado uma vez só (muda apenas quando a lista muda).
+  const indice = useMemo(
+    () =>
+      recipes.map((r) => ({
+        r,
+        title: normalizeSearchText(r.title),
+        code: normalizeSearchText(r.code),
+        category: normalizeSearchText(r.categoryDisplay),
+        use: normalizeSearchText(r.traditionalUse),
+        ing: r.ingredients.map((i) => normalizeSearchText(i)),
+        tips: r.seuNecoTips.map((t) => normalizeSearchText(t)),
+        subs: normalizeSearchText(r.substitutions || ''),
+        titleF: cleanForFuzzy(r.title),
+        categoryF: cleanForFuzzy(r.categoryDisplay),
+        useF: cleanForFuzzy(r.traditionalUse),
+        ingF: r.ingredients.map((i) => cleanForFuzzy(i)),
+      })),
+    [recipes]
+  );
+
+  type ItemIndice = (typeof indice)[number];
+
+  // Motivos e pontuação de uma receita para a busca atual.
+  const avaliar = (x: ItemIndice) => {
+    const tem = (t: string) => termosBusca.some((term) => t.includes(term));
+    const motivos: string[] = [];
+    let pontos = 0;
+    if (tem(x.title)) { motivos.push('nome'); pontos += 3; }
+    if (tem(x.category)) { motivos.push('tipo de bebida'); pontos += 2; }
+    if (x.ing.some(tem)) { motivos.push('ingrediente'); pontos += 1; }
+    if (tem(x.use)) { motivos.push('uso tradicional'); pontos += 1; }
+    if (x.tips.some(tem)) motivos.push('dica');
+    const combina =
+      tem(x.title) ||
+      tem(x.code) ||
+      tem(x.category) ||
+      tem(x.use) ||
+      x.ing.some(tem) ||
+      x.tips.some(tem) ||
+      tem(x.subs) ||
+      (fuzzyQuery.length > 0 &&
+        (x.titleF.includes(fuzzyQuery) ||
+          x.categoryF.includes(fuzzyQuery) ||
+          x.useF.includes(fuzzyQuery) ||
+          x.ingF.some((i) => i.includes(fuzzyQuery))));
+    return { combina, motivos, pontos };
   };
 
-  // Pontuação para a ordem "mais relevante": nome vale mais que o resto
-  const pontuacao = (recipe: (typeof recipes)[number]) =>
-    (casa(recipe.title) ? 3 : 0) +
-    (casa(recipe.categoryDisplay) ? 2 : 0) +
-    (recipe.ingredients.some((i) => casa(i)) ? 1 : 0) +
-    (casa(recipe.traditionalUse) ? 1 : 0);
+  // Filtra, pontua e ordena em uma só passagem.
+  const resultados = useMemo(() => {
+    const saida: { r: Recipe; motivos: string[]; pontos: number }[] = [];
+    for (const x of indice) {
+      const r = x.r;
 
-  const filteredRecipes = recipes.filter((recipe) => {
-    // 1. Filtro de Categoria
-    const categoryMatch =
-      !selectedCategory ||
-      selectedCategory === 'Todas' ||
-      recipe.category === selectedCategory ||
-      recipe.categoryDisplay.toLowerCase().includes(selectedCategory.toLowerCase());
+      // 1. Categoria
+      const categoryMatch =
+        !selectedCategory ||
+        selectedCategory === 'Todas' ||
+        r.category === selectedCategory ||
+        r.categoryDisplay.toLowerCase().includes(selectedCategory.toLowerCase());
+      if (!categoryMatch) continue;
 
-    // 2. Filtro de Tempo (até 10 min / até 30 min)
-    let timeMatch = true;
-    if (selectedTime === '10') {
-      timeMatch = recipe.totalMinutes <= 10;
-    } else if (selectedTime === '30') {
-      timeMatch = recipe.totalMinutes <= 30;
+      // 2. Tempo (até 10 / até 30 min)
+      if (selectedTime === '10' && r.totalMinutes > 10) continue;
+      if (selectedTime === '30' && r.totalMinutes > 30) continue;
+
+      // 3. Texto da busca
+      if (!hasMinQuery) {
+        saida.push({ r, motivos: [], pontos: 0 });
+        continue;
+      }
+      const av = avaliar(x);
+      if (!av.combina) continue;
+      saida.push({ r, motivos: av.motivos, pontos: av.pontos });
     }
 
-    if (!categoryMatch || !timeMatch) return false;
+    saida.sort((a, b) => {
+      if (ordem === 'rapido') return a.r.totalMinutes - b.r.totalMinutes;
+      if (ordem === 'facil')
+        return a.r.ingredients.length + a.r.steps.length - (b.r.ingredients.length + b.r.steps.length);
+      return hasMinQuery ? b.pontos - a.pontos : 0;
+    });
+    return saida;
+    // avaliar depende apenas de termosBusca e fuzzyQuery, já listados abaixo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indice, termosBusca, fuzzyQuery, hasMinQuery, selectedCategory, selectedTime, ordem]);
 
-    // 3. Busca por texto (a partir de 2 letras, tolerando acentos e linguagem do dia a dia)
-    if (!hasMinQuery) return true;
+  const filteredRecipes = resultados.map((x) => x.r);
 
-    const fuzzyQuery = cleanForFuzzy(queryDef);
-    const fuzzyMatch =
-      cleanForFuzzy(recipe.title).includes(fuzzyQuery) ||
-      cleanForFuzzy(recipe.categoryDisplay).includes(fuzzyQuery) ||
-      cleanForFuzzy(recipe.traditionalUse).includes(fuzzyQuery) ||
-      recipe.ingredients.some((ing) => cleanForFuzzy(ing).includes(fuzzyQuery));
-
-    return (
-      casa(recipe.title) ||
-      casa(recipe.code) ||
-      casa(recipe.categoryDisplay) ||
-      casa(recipe.traditionalUse) ||
-      recipe.ingredients.some((ing) => casa(ing)) ||
-      recipe.seuNecoTips.some((tip) => casa(tip)) ||
-      casa(recipe.substitutions || '') ||
-      fuzzyMatch
-    );
-  });
-
-  const resultados = [...filteredRecipes].sort((a, b) => {
-    if (ordem === 'rapido') return a.totalMinutes - b.totalMinutes;
-    if (ordem === 'facil')
-      return a.ingredients.length + a.steps.length - (b.ingredients.length + b.steps.length);
-    return hasMinQuery ? pontuacao(b) - pontuacao(a) : 0;
-  });
+  // Mostra os primeiros resultados; o restante aparece sob demanda.
+  const [mostrar, setMostrar] = useState(40);
+  useEffect(() => {
+    setMostrar(40);
+  }, [queryDef, selectedCategory, selectedTime, ordem]);
 
   return (
     <div className="space-y-6 pb-32 max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
@@ -360,19 +394,25 @@ export const SearchView: React.FC<SearchViewProps> = ({
 
         {filteredRecipes.length > 0 ? (
           <div className="grid grid-cols-1 gap-3.5 scroll-smooth">
-            {resultados.map((recipe) => {
-              const motivos = hasMinQuery ? motivosDe(recipe) : [];
-              return (
-                <div key={recipe.id} className="space-y-1.5">
-                  <RecipeCard recipe={recipe} onSelect={onSelectRecipe} />
-                  {motivos.length > 0 && (
-                    <p className="text-[14px] text-stone-600 dark:text-stone-400 px-1">
-                      Apareceu por: {motivos.join(', ')}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            {resultados.slice(0, mostrar).map(({ r: recipe, motivos }) => (
+              <div key={recipe.id} className="space-y-1.5">
+                <RecipeCard recipe={recipe} onSelect={onSelectRecipe} />
+                {motivos.length > 0 && (
+                  <p className="text-[14px] text-stone-600 dark:text-stone-400 px-1">
+                    Apareceu por: {motivos.join(', ')}
+                  </p>
+                )}
+              </div>
+            ))}
+            {resultados.length > mostrar && (
+              <button
+                type="button"
+                onClick={() => setMostrar((m) => m + 40)}
+                className="w-full min-h-[52px] rounded-2xl border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold text-[16px] hover:bg-emerald-50 dark:hover:bg-emerald-950/30"
+              >
+                Ver mais {Math.min(40, resultados.length - mostrar)} receitas
+              </button>
+            )}
           </div>
         ) : (
           <div className="p-8 text-center rounded-3xl bg-white dark:bg-[#1E2220] border-2 border-stone-200 dark:border-stone-800 space-y-4">
