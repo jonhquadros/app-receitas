@@ -211,7 +211,7 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 text-white overflow-hidden animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex flex-col p-4 sm:p-6 text-white overflow-y-auto animate-in fade-in duration-200">
       {/* Top Header */}
       <div className="flex items-center justify-between pb-4 border-b border-stone-800">
         <div className="max-w-[80%]">
@@ -256,7 +256,7 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
       )}
 
       {/* Center Step Content */}
-      <div className="flex-1 flex flex-col justify-center my-auto max-w-xl mx-auto w-full py-6">
+      <div className="flex flex-col justify-center max-w-xl mx-auto w-full py-6">
         {/* Step Indicator Badge */}
         <div className="flex items-center justify-between mb-6">
           <span className="inline-flex items-center px-4 py-2 rounded-2xl text-[16px] font-bold bg-emerald-900/80 text-emerald-300 border border-emerald-600/50">
@@ -408,7 +408,7 @@ export const StepByStepModal: React.FC<StepByStepModalProps> = ({
       </div>
 
       {/* Bottom Navigation Buttons */}
-      <div className="pt-4 border-t border-stone-800 max-w-xl mx-auto w-full grid grid-cols-2 gap-4">
+      <div className="sticky bottom-0 z-10 bg-stone-950 pt-4 pb-[max(env(safe-area-inset-bottom),1rem)] border-t border-stone-800 max-w-xl mx-auto w-full grid grid-cols-2 gap-4">
         <button
           onClick={handlePrev}
           disabled={isFirst}

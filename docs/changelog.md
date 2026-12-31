@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-30 — Correções no celular: busca travando e modo passo a passo cortado
+- `SearchView.tsx`: o campo de busca responde na hora e os resultados são recalculados logo depois (`useDeferredValue`). Evita letras fora de ordem no celular.
+- `StepByStepModal.tsx`: o conteúdo do modo passo a passo rola na tela, e a faixa com Anterior e Próximo fica fixa na parte de baixo, mesmo com cronômetro e ingredientes abertos.
+- Pendente: teste no preview, em celular.
+
 ## 2026-12-29 — Plano do modo guiado concluído
 - Etapas 1 (cronômetro), 2 (metade e dobro) e 3 (ouvir o passo e tela acesa) testadas no preview e aprovadas.
 - Próxima etapa a definir (não há etapa 4 neste plano).

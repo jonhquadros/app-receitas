@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useDeferredValue } from 'react';
 import { Search, X, Clock, Filter, Sparkles, Check } from 'lucide-react';
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
@@ -78,6 +78,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedTime, setSelectedTime] = useState<TimeFilter>(initialTime);
   const [ordem, setOrdem] = useState<OrdemBusca>('relevancia');
+  // O campo responde na hora; a lista é recalculada logo depois (evita travar a digitação no celular).
+  const queryDef = useDeferredValue(searchQuery);
 
   // Avisa o App a cada mudança: ao voltar de uma receita, a busca reabre com o mesmo termo e filtros.
   useEffect(() => { onQueryChange?.(searchQuery); }, [searchQuery]);
@@ -107,7 +109,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
     { id: '30', label: 'Até 30 min', desc: 'Completas' },
   ];
 
-  const normalizedQuery = normalizeSearchText(searchQuery);
+  const normalizedQuery = normalizeSearchText(queryDef);
   const hasMinQuery = normalizedQuery.length >= 2;
 
   const termosBusca = hasMinQuery ? expandirTermos(normalizedQuery) : [];
@@ -152,7 +154,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
     // 3. Busca por texto (a partir de 2 letras, tolerando acentos e linguagem do dia a dia)
     if (!hasMinQuery) return true;
 
-    const fuzzyQuery = cleanForFuzzy(searchQuery);
+    const fuzzyQuery = cleanForFuzzy(queryDef);
     const fuzzyMatch =
       cleanForFuzzy(recipe.title).includes(fuzzyQuery) ||
       cleanForFuzzy(recipe.categoryDisplay).includes(fuzzyQuery) ||
