@@ -2,6 +2,10 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-30 — Busca: termo guardado só ao sair (correção do celular)
+- `SearchView.tsx`: o termo e os filtros não são mais enviados ao App a cada letra. São guardados ao sair da busca, por exemplo ao abrir uma receita. Isso evita que o celular perca letras na digitação.
+- Pendente: teste no preview, em celular.
+
 ## 2026-12-30 — Correções no celular: busca travando e modo passo a passo cortado
 - `SearchView.tsx`: o campo de busca responde na hora e os resultados são recalculados logo depois (`useDeferredValue`). Evita letras fora de ordem no celular.
 - `StepByStepModal.tsx`: o conteúdo do modo passo a passo rola na tela, e a faixa com Anterior e Próximo fica fixa na parte de baixo, mesmo com cronômetro e ingredientes abertos.

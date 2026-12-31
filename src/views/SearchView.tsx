@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useDeferredValue } from 'react';
+import React, { useState, useEffect, useDeferredValue, useRef } from 'react';
 import { Search, X, Clock, Filter, Sparkles, Check } from 'lucide-react';
 import { Recipe } from '../types/recipe';
 import { RecipeCard } from '../components/RecipeCard';
@@ -81,10 +81,18 @@ export const SearchView: React.FC<SearchViewProps> = ({
   // O campo responde na hora; a lista é recalculada logo depois (evita travar a digitação no celular).
   const queryDef = useDeferredValue(searchQuery);
 
-  // Avisa o App a cada mudança: ao voltar de uma receita, a busca reabre com o mesmo termo e filtros.
-  useEffect(() => { onQueryChange?.(searchQuery); }, [searchQuery]);
-  useEffect(() => { onCategoryChange?.(selectedCategory); }, [selectedCategory]);
-  useEffect(() => { onTimeChange?.(selectedTime); }, [selectedTime]);
+  // Guarda o termo e os filtros só ao sair da busca (ex.: ao abrir uma receita), e não a cada letra.
+  // Enviar a cada letra fazia o App redesenhar a tela e o celular perdia caracteres.
+  const valoresRef = useRef({ searchQuery, selectedCategory, selectedTime });
+  valoresRef.current = { searchQuery, selectedCategory, selectedTime };
+  useEffect(() => {
+    return () => {
+      const v = valoresRef.current;
+      onQueryChange?.(v.searchQuery);
+      onCategoryChange?.(v.selectedCategory);
+      onTimeChange?.(v.selectedTime);
+    };
+  }, []);
 
   useEffect(() => {
     if (initialCategory) setSelectedCategory(initialCategory);
