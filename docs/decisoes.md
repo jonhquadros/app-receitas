@@ -43,5 +43,7 @@ Formato: data, decisão, motivo e quem decidiu. Decisões técnicas e de produto
 | 2026-12-29 | Lista de compras guardada no aparelho, a partir de botão dentro da receita. | Decisão do cliente. Sem sincronização entre aparelhos por enquanto. | Cliente |
 | 2026-12-29 | Sem alteração em "detox" e na linguagem de uso tradicional. | Decisão do cliente. | Cliente |
 
+| 2026-12-30 | Expansão para app completo de alimentação (comidas, planejamento, nutrição) adiada. Só depois de clientes ativos e faturamento. Foco atual: melhorias do app de receitas atuais. | Decisão do cliente. Plano de referência em `plano-app-alimentacao.md`. | Cliente |
+
 ## Decisões pendentes
 Ver [pendencias.md](pendencias.md), seção "Decisões em aberto".

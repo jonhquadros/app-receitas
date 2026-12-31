@@ -97,3 +97,11 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - [ ] Endereço público sem proteção da Vercel (item 9). Cliente.
 - [ ] Conferir preço e número de receitas no preview (item 10). Cliente.
 - [ ] Itens 11 a 22 do documento de correções.
+
+## Foco atual (30/12/2026)
+- [x] Busca mais útil, celular responsivo, busca em frases longas (validados no Redmi Note 10).
+- [ ] Favoritos com anotação e sincronização com a conta (item 2 da revisão de busca/favoritos).
+- [ ] Auditoria e limpeza do Guia de Ingredientes (item 3): aguarda aprovação da lista.
+- [ ] Fotos reais: cliente envia as imagens.
+- [ ] Painel de assinaturas e métricas do admin: plano próprio.
+- [ ] Expansão para alimentação: **adiada** (ver decisoes.md).
