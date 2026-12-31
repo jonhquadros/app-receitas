@@ -2,6 +2,11 @@
 
 Registro cronológico do que foi alterado no projeto, do que foi decidido e do que foi só planejado. Entradas mais recentes no topo.
 
+## 2026-12-30 — Auditoria do Guia de Ingredientes (sem alteração)
+- Criado `docs/auditoria-guia-ingredientes.md`: erro "MELÂNCIA" em um título, dois nomes duplicados ignorando acento, cerca de 20 plantas em partes diferentes, 67 nomes em caixa alta, 22 itens com verbos de efeito no uso.
+- Dicas quase não se repetem (485 de 486). Avisos de segurança são mantidos.
+- Pendente: decisões da seção 6 do documento.
+
 ## 2026-12-30 — Foco no app de receitas atuais
 - Testes de busca no Redmi Note 10 (Chrome) aprovados: digitação, frases longas, "Ver mais" e ordenação.
 - Expansão para app de alimentação adiada até haver clientes ativos e faturamento (decisão registrada em `decisoes.md`).

@@ -105,3 +105,7 @@ Estado em 15/12/2026, commit `a139f4c`. Marcar [x] só depois de testar, não s�
 - [ ] Fotos reais: cliente envia as imagens.
 - [ ] Painel de assinaturas e métricas do admin: plano próprio.
 - [ ] Expansão para alimentação: **adiada** (ver decisoes.md).
+
+## Guia de Ingredientes (ver docs/auditoria-guia-ingredientes.md)
+- [x] Auditoria concluída. Aguarda aprovação das decisões da seção 6.
+- [ ] Revisão de saúde dos 22 itens com verbos de efeito e plantas de uso externo (profissional de saúde).
